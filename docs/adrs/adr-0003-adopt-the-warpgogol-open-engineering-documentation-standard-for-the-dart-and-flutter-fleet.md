@@ -1,0 +1,74 @@
+---
+id: ADR-0003
+title: "Adopt the Warpgogol Open Engineering documentation standard for the Dart and Flutter fleet"
+# Lifecycle:
+#   proposed → reviewing → accepted → implemented
+#   any → superseded (requires supersededBy)
+#   any → rejected
+status: proposed
+scope: workspace
+decider: architecture
+createdAt: 2026-12-13
+updatedAt: 2026-12-13
+implementedAt:
+closedAt:
+supersedes: []
+supersededBy:
+related:
+  - ADR-0001
+  - ADR-0002
+# Set by the deciding human together with the status change.
+# Draft scaffolds must keep this empty; do not prefill a default identity.
+# Format: human:<handle>
+reviewers: []
+---
+
+# ADR-0003: Adopt the Warpgogol Open Engineering documentation standard for the Dart and Flutter fleet
+
+## Context
+
+The Dart/Flutter product fleet is now presented under the verified pub.dev publisher `warpgogol.com`, while most package documentation still reflects the pre-transfer personal-open-source style: decorative covers, broad badge rows, community calls to action, incomplete compatibility claims, and manually maintained marketing language. `flutter_image_converter` is the first reference product because it is already transferred to the verified publisher, has a small but non-trivial API surface, and exposes the documentation problems clearly: its README matrix omits parts of the real API, its `pubspec.yaml` description promises a removed Base64 capability, and its CI badge currently has no backing workflow runs.
+
+The fleet already uses Fresher as a documentation maintenance mechanism, with product-facing templates in `products/dart_flutter_fresher`. A hand-edited exemplary README would therefore be fragile: the next template application could overwrite it. The standard must be template-first, but the first iteration must not expand Fresher core. Rendering constraints also matter: pub.dev does not reliably render SVG or `<picture>` elements, GitHub and pub.dev require absolute URLs for repository-hosted images in published package documentation, and neither platform should be treated as the only consumer.
+
+The verification model was deliberately simplified during design review. This decision does not introduce an automatic verification record, does not extend Fresher with dynamic verification variables, and does not place publication dates inside README files. Trust is created by live badges, honest claims, working CI, and a small verification section that describes what CI actually checks.
+
+## Decision
+
+Adopt the Warpgogol Open Engineering documentation standard as the workspace-level documentation convention for Dart/Flutter packages, with `flutter_image_converter` as the reference implementation and `docs/specs/warpgogol-readme-standard/` as the normative specification.
+
+- The standard covers the human-facing documentation surface: `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `STYLEGUIDE.md`, `CODE_OF_CONDUCT.md`, and `example/README.md`.
+- The first implementation workstream is limited to the reference README, conversion-map assets, a complete conversion matrix, a package-shipped AI skill validated by `skills_lint`, corrected package metadata, and CI on Flutter stable across Ubuntu, macOS, and Windows.
+- The first implementation explicitly excludes pub.dev publication, mass fleet rollout, GitHub repository migration, Fresher core changes, automatic verification records, package renames, and import-path changes.
+
+## Justification
+
+The README is treated as an engineering interface for developer-consumers rather than as a personal project page. This favors exact capability statements, reproducible quick starts, complete compatibility information, and evidence-backed verification claims over decorative branding. The standard still preserves a restrained Warpgogol identity through the top imprint, the fixed closing signature, and a useful conversion map, but these elements must not compete with practical documentation.
+
+A template-first implementation through `dart_flutter_fresher` is necessary because manual edits in generated products do not survive template reapplication. Fresher remains the distribution mechanism, while the current Fresher core is deliberately left unchanged. This avoids coupling the first documentation iteration to a redesign of the generator.
+
+Several alternatives were rejected: a one-off hand-edited README would not be repeatable; the full Open Engineering infrastructure would be too broad for the first workstream; automatic verification records inside immutable package README files create a publication-order paradox; SVG-only diagrams are unreliable on pub.dev; Mermaid is not portable across both GitHub and pub.dev; and removing the Fresher provenance marker would hide the generated nature of the documentation.
+
+This is recorded as an ADR rather than an RFC because it is a workspace-local documentation convention for this product fleet. It does not add a Forge command, change a DNA invariant, alter the Forge runtime, or establish a cross-business contract.
+
+## Consequences
+
+- Positive: the fleet gains one documented, repeatable documentation shape; generated package documentation can be audited against a normative spec; the reference package stops making claims contradicted by its code; consumers receive both deterministic setup instructions and copyable AI-agent prompts.
+- Positive: badges are reduced to live evidence-bearing signals, with compatibility metadata separated from vanity metrics.
+- Negative: implementation touches three coordinated layers — `dart_flutter_fresher` templates, the `flutter_image_converter` product, and workspace governance documentation — so the first workstream is larger than a single README rewrite.
+- Negative: generated documentation becomes more dependent on template quality; errors in templates can propagate across products when rollout eventually happens.
+- Technical debt: GitHub organization migration, pub.dev republication, mass rollout, coverage enforcement, and any future verification-evidence registry are postponed as separate decisions.
+
+## Evolution
+
+Revisit this decision when any of the following occur: the fleet needs documentation for non-Dart products; Fresher core is redesigned to support generated dynamic variables; Warpgogol adopts a proof or evidence registry that can carry post-publication verification; the GitHub organization migration changes canonical repository URLs; or the README standard is extended from package documentation to larger systems where the fixed signature phrase `Small tools` becomes misleading.
+
+Implementation evidence should reference the first generated `flutter_image_converter` documentation set, the updated `dart_flutter_fresher` templates, the package skill validation, and the matrix CI run once the ADR is implemented.
+
+## Acceptance criteria
+
+- [ ] AC-1: THE `docs/specs/warpgogol-readme-standard/README.md` artifact SHALL define the mandatory README section order for Dart/Flutter packages.
+- [ ] AC-2: THE `products/dart_flutter_fresher` templates SHALL generate the reference README structure without decorative hero imagery.
+- [ ] AC-3: THE `products/flutter_image_converter/README.md` artifact SHALL be generated from the Fresher templates.
+- [ ] AC-4: THE `products/flutter_image_converter/skills/` artifact SHALL contain a package-prefixed skill validated by `skills_lint`.
+- [ ] AC-5: THE `products/flutter_image_converter/.github/workflows/` artifact SHALL run package verification on Flutter stable across Ubuntu, macOS, Windows.
