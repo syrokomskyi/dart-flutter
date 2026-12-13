@@ -346,3 +346,7 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - Follow the closest `AGENTS.md` for workspace or directory details.
 <!-- forge:custom -->
 <!-- Add workspace-specific guidance below this line. Everything below is preserved on regeneration. -->
+
+## Cross-product implementation baselines
+
+- Before implementing a delayed cross-product plan, re-read the current product repositories and compare them with the handoff/spec assumptions. Parallel or operator-driven product commits may land after exploration; treat prior file-state summaries as leads, not current truth.
