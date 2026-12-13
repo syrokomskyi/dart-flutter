@@ -100,21 +100,6 @@ products:
     remote: git@github.com:syrokomskyi/fairy_journey.git
     profile: forge-shell
     status: active
-  - id: flame
-    path: products/flame
-    remote: git@github.com:syrokomskyi/flame.git
-    profile: forge-shell
-    status: active
-  - id: flame-spine
-    path: products/flame-spine
-    remote: git@github.com:syrokomskyi/flame_spine.git
-    profile: forge-shell
-    status: active
-  - id: flutter-flame-helpers
-    path: products/flutter-flame-helpers
-    remote: git@github.com:syrokomskyi/flutter_flame_helpers.git
-    profile: forge-shell
-    status: active
   - id: flutter-grpc-demo
     path: products/flutter-grpc-demo
     remote: git@github.com:syrokomskyi/flutter_grpc_demo.git
@@ -208,16 +193,6 @@ products:
   - id: ri
     path: products/ri
     remote: git@github.com:syrokomskyi/ri.git
-    profile: forge-shell
-    status: active
-  - id: spine-core
-    path: products/spine-core
-    remote: git@github.com:syrokomskyi/spine_core.git
-    profile: forge-shell
-    status: active
-  - id: spine-flutter
-    path: products/spine-flutter
-    remote: git@github.com:syrokomskyi/spine_flutter.git
     profile: forge-shell
     status: active
   - id: sportfun
