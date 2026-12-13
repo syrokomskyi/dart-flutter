@@ -4,12 +4,16 @@ Curated project context (RFC-0664). This file is versioned — daily logs in `da
 
 ## Current focus
 
-<!-- What is being worked on right now. One to three bullets max. -->
+- Warpgogol README Standard: ADR-0003 is `accepted` (reviewer `human:signmotion`, commit `7af42c2`); spec `warpgogol-readme-standard` remains `vendored`.
+- A parallel implementation queue exists at `docs/queues/session-20261213-2241.yaml`; treat implementation state as potentially live and re-read it before acting.
+- At this session close, parallel implementation work was visible through control-plane commits `2523fca..7af42c2` and uncommitted `pubspec.yaml` edits in `products/flutter_image_converter` and `products/fresher`; do not overwrite them.
+- Continuation context is in `docs/handoffs/handoff-2026-12-13-session-warpgogol-readme-standard.md`.
 
 ## Decisions in flight
 
-<!-- Decisions under discussion but not yet final. -->
+- Whether and when spec `warpgogol-readme-standard` transitions from `vendored` to accepted/integrated status.
+- Before implementation or resume, reconcile the spec with foreign/parallel `flutter_image_converter` commits `4d81d53` and `303cddb` plus any newer control-plane/product commits.
 
 ## Environment notes
 
-<!-- Tool versions, environment quirks, known issues. -->
+- Direct business-control-plane mode: run Forge commands from `C:/projects/dart-flutter`; product repositories may be ahead of their remotes and may change in parallel.
