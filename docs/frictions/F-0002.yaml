@@ -1,0 +1,16 @@
+id: F-0002
+created: 2026-12-13
+session: 2026-12-13-19-55-00-6aadfb
+category: tooling
+friction: docs.archive moved implemented ADR files but exited nonzero because
+  evidence-channel bookkeeping rejected the archive pathspec as a foreign index
+  write, forcing manual recovery and classification.
+signature: docs archive evidence refusal after move
+measure: Fix docs.archive evidence-channel bookkeeping for archive moves and add
+  a regression probe covering implemented ADR archival.
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-13

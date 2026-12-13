@@ -1,0 +1,18 @@
+id: F-0004
+created: 2026-12-13
+session: 2026-12-13-19-55-00-6aadfb
+category: environment
+friction: friction.add and friction.validate initially returned Unknown command
+  even though the installed Forge package contained the friction module; minutes
+  later the same commands succeeded after node_modules/.bin/forge pointed at a
+  newer patched pnpm path. The exact relinking cause was not proven.
+signature: forge shim transiently misses friction commands
+measure: Add a doctor or CLI diagnostic that verifies the active forge shim,
+  package realpath, and command-registry consistency when a documented command
+  is unknown.
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-13

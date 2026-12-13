@@ -1,0 +1,16 @@
+id: F-0001
+created: 2026-12-13
+session: 2026-12-13-19-55-00-6aadfb
+category: tooling
+friction: Creating an authored spec package required reverse-engineering
+  forge/spec@1 and integrity hashing from installed Forge sources because no
+  authoring scaffold or minimal example exists.
+signature: authored spec package lacks scaffold
+measure: Add a Forge spec authoring scaffold command that emits forge-spec.yaml,
+  integrity.yaml, amendments/, and a minimal README skeleton.
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-13

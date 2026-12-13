@@ -1,0 +1,16 @@
+id: F-0003
+created: 2026-12-13
+session: 2026-12-13-19-55-00-6aadfb
+category: environment
+friction: Session-end clean-tree checks surfaced unattributed pubspec.lock and
+  analysis_options.yaml modifications in sibling product repositories, forcing
+  manual classification and leaving uncertainty about parallel or orphaned work.
+signature: unattributed product lockfile dirt
+measure: Add a fleet hygiene reconciliation command that classifies
+  product-local dirty files by probable generator, owning session, and safe next
+  action before session end.
+measureKind: code-change
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-13

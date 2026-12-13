@@ -1,0 +1,18 @@
+id: F-0005
+created: 2026-12-13
+session: 2026-12-13-19-55-00-6aadfb
+category: tooling
+friction: session.save generated invalid frontmatter by extracting upstream
+  Forge RFC ids that do not exist in this repository and noisy URL fragments as
+  related artifacts; session.validate then failed with ten SES-03 errors,
+  requiring manual metadata cleanup before the session could be committed.
+signature: session save extracts foreign rfc noise
+measure: Teach session.save metadata extraction to validate RFC ids against the
+  current workspace, filter URL/transcript noise, and refuse or emit warnings
+  when extracted references do not resolve.
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-13

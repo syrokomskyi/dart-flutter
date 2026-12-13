@@ -1,0 +1,18 @@
+id: F-0006
+created: 2026-12-13
+session: 2026-12-13-19-55-00-6aadfb
+category: tooling
+friction: Multiple Forge commands during session-end persistence emitted
+  telemetry write budget warnings with uncertain outcome even though the primary
+  commands passed, adding noise and making telemetry durability ambiguous on
+  Windows.
+signature: telemetry write budget uncertain
+measure: Make command telemetry writes asynchronous or queued with deterministic
+  flush semantics, and surface persistent telemetry-health failures in doctor
+  instead of warning on ordinary command output.
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-13
