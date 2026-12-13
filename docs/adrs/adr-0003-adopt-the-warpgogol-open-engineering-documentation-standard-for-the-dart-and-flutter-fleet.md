@@ -68,8 +68,8 @@ Implementation evidence should reference the first generated `flutter_image_conv
 
 ## Acceptance criteria
 
-- [ ] AC-1: THE `docs/specs/warpgogol-readme-standard/README.md` artifact SHALL define the mandatory README section order for Dart/Flutter packages.
-- [ ] AC-2: THE `products/dart_flutter_fresher` templates SHALL generate the reference README structure without decorative hero imagery.
-- [ ] AC-3: THE `products/flutter_image_converter/README.md` artifact SHALL be generated from the Fresher templates.
-- [ ] AC-4: THE `products/flutter_image_converter/skills/` artifact SHALL contain a package-prefixed skill validated by `skills_lint`.
-- [ ] AC-5: THE `products/flutter_image_converter/.github/workflows/` artifact SHALL run package verification on Flutter stable across Ubuntu, macOS, Windows.
+- [x] AC-1: THE `docs/specs/warpgogol-readme-standard/README.md` artifact SHALL define the mandatory README section order for Dart/Flutter packages. (evidence: `docs/specs/warpgogol-readme-standard/README.md` §5; REVIEW-CODE-2026-12-14-02 confirms the mandatory section order)
+- [x] AC-2: THE `products/dart_flutter_fresher` templates SHALL generate the reference README structure without decorative hero imagery. (evidence: template commits `41c7bca` and `a5f3a83`; REVIEW-CODE-2026-12-14-02 confirms the no-changes Fresher projection)
+- [x] AC-3: THE `products/flutter_image_converter/README.md` artifact SHALL be generated from the Fresher templates. (evidence: product commit `959770d`; REVIEW-CODE-2026-12-14-02 confirms the generated README matches the template projection)
+- [x] AC-4: THE `products/flutter_image_converter/skills/` artifact SHALL contain a package-prefixed skill validated by `skills_lint`. (evidence: `products/flutter_image_converter/skills/flutter-image-converter-image-conversion/SKILL.md`; REVIEW-CODE-2026-12-14-02 mechanical floor records `Skill is valid`)
+- [x] AC-5: THE `products/flutter_image_converter/.github/workflows/` artifact SHALL run package verification on Flutter stable across Ubuntu, macOS, Windows. (evidence: `products/flutter_image_converter/.github/workflows/flutter-ci.yml` defines stable Flutter verification jobs for Ubuntu, macOS, and Windows; REVIEW-CODE-2026-12-14-02 confirms the verification text matches the workflow)
