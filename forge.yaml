@@ -1,0 +1,71 @@
+schema: forge/config@1
+project:
+  name: dart-flutter
+  stack: []
+  packageManager: pnpm
+paths:
+  rfcsDir: docs/rfcs
+  adrsDir: docs/adrs
+  plansDir: docs/plans
+  auditsDir: docs/audits
+  specsDir: docs/specs
+  skillsDir: .agents/skills
+  sessionsDir: docs/sessions
+bindings:
+  schema: forge/bindings@1
+  commands:
+    validateRfc: pnpm exec forge rfc.validate --id {id} --json
+    validateAdr: pnpm exec forge adr.validate --id {id} --json
+    implementStamp: pnpm exec forge rfc.implement.stamp --id {id}
+      --implementation-commit {commit}
+    adrImplementStamp: pnpm exec forge adr.implement.stamp --id {id}
+      --implementation-commit {commit}
+    typecheck: null
+    test: null
+    scopedBuild: null
+    specValidate: pnpm exec forge spec.validate --spec={id} --json
+    sessionSave: pnpm exec forge session.save --json
+    validate: null
+    produce: null
+    verify: null
+    preview: null
+    lint: null
+    verifyReproduction: null
+    outcomeBuild: null
+    outcomeServe: null
+    checkRun: null
+  paths:
+    invariantsFile: null
+    compassDocs: []
+    reviewsDir: docs/reviews
+    handoffsDir: docs/handoffs
+    sessionsDir: docs/sessions
+    correctnessManifest: null
+  terminology: {}
+  compass: {}
+forge:
+  syncedVersion: 11.3.1
+outcomeSurfaces: []
+loopMetrics: []
+policy:
+  mutable:
+    - project
+    - forge
+    - moves
+  additive:
+    - bindings
+    - paths
+    - loopMetrics
+  freezeFiles:
+    - hooks/**
+    - .github/workflows/**
+    - .github/CODEOWNERS
+    - .forge/pinned.yaml
+profile: forge-shell
+business:
+  schema: forge/business@1
+  role: business-control-plane
+  mode: direct
+  forgeVersion: 11.3.1
+  productsDir: products
+  roster: system/products.yaml

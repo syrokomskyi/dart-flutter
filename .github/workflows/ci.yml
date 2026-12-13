@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    name: Lint, type-check, test
+    env:
+      TZ: UTC
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Forge doctor
+        run: pnpm exec forge doctor
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Test
+        run: pnpm test
+
+# Windows CI (optional — uncomment if Windows checks are needed):
+#
+#   windows-ci:
+#     runs-on: windows-latest
+#     name: Lint, type-check, test (Windows)
+#     env:
+#       GIT_CONFIG_COUNT: 1
+#       GIT_CONFIG_KEY_0: core.longpaths
+#       GIT_CONFIG_VALUE_0: "true"
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v5
+#       - name: Enable Corepack
+#         run: corepack enable
+#       - name: Setup Node.js
+#         uses: actions/setup-node@v5
+#         with:
+#           node-version: "24"
+#           cache: "pnpm"
+#       - name: Install dependencies
+#         run: pnpm install --frozen-lockfile
+#       - name: Format check
+#         run: pnpm format:check
+#       - name: Test
+#         run: pnpm test
+#
+# The GIT_CONFIG_COUNT env block MUST be set before the checkout step
+# so git can handle long file paths during clone on Windows.
+# Do not add Windows to the matrix "just in case" — it requires
+# separate path-length and platform-specific dependency verification.

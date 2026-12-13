@@ -1,0 +1,297 @@
+schema: forge/business-roster@1
+products:
+  - id: wfile
+    path: products/wfile
+    remote: git@github.com:syrokomskyi/wfile.git
+    profile: forge-shell
+    status: active
+  - id: stagexl-spine
+    path: products/stagexl-spine
+    remote: git@github.com:syrokomskyi/StageXL_Spine.git
+    profile: forge-shell
+    status: active
+  - id: a-ction
+    path: products/a-ction
+    remote: git@github.com:syrokomskyi/a_ction.git
+    profile: forge-shell
+    status: active
+  - id: ai-gen
+    path: products/ai-gen
+    remote: git@github.com:syrokomskyi/ai_gen.git
+    profile: forge-shell
+    status: active
+  - id: aide-builder
+    path: products/aide-builder
+    remote: git@github.com:syrokomskyi/aide_builder.git
+    profile: forge-shell
+    status: active
+  - id: animation-tools
+    path: products/animation-tools
+    remote: git@github.com:syrokomskyi/animation_tools.git
+    profile: forge-shell
+    status: active
+  - id: astronomical-measurements
+    path: products/astronomical-measurements
+    remote: git@github.com:syrokomskyi/astronomical_measurements.git
+    profile: forge-shell
+    status: active
+  - id: base-server
+    path: products/base-server
+    remote: git@github.com:syrokomskyi/base_server.git
+    profile: forge-shell
+    status: active
+  - id: business-card
+    path: products/business-card
+    remote: git@github.com:syrokomskyi/business_card.git
+    profile: forge-shell
+    status: active
+  - id: cross-file-manager
+    path: products/cross-file-manager
+    remote: git@github.com:syrokomskyi/cross_file_manager.git
+    profile: forge-shell
+    status: active
+  - id: dart-company-lints
+    path: products/dart-company-lints
+    remote: git@github.com:syrokomskyi/dart_company_lints.git
+    profile: forge-shell
+    status: active
+  - id: dart-flutter-fresher
+    path: products/dart-flutter-fresher
+    remote: git@github.com:syrokomskyi/dart_flutter_fresher.git
+    profile: forge-shell
+    status: active
+  - id: dart-helpers
+    path: products/dart-helpers
+    remote: git@github.com:syrokomskyi/dart_helpers.git
+    profile: forge-shell
+    status: active
+  - id: dart-tiledmap
+    path: products/dart-tiledmap
+    remote: git@github.com:syrokomskyi/dart_tiledmap.git
+    profile: forge-shell
+    status: active
+  - id: datapipe
+    path: products/datapipe
+    remote: git@github.com:syrokomskyi/datapipe.git
+    profile: forge-shell
+    status: active
+  - id: domain-aim
+    path: products/domain-aim
+    remote: git@github.com:syrokomskyi/domain_aim.git
+    profile: forge-shell
+    status: active
+  - id: domain-available
+    path: products/domain-available
+    remote: git@github.com:syrokomskyi/domain_available.git
+    profile: forge-shell
+    status: active
+  - id: domain-price
+    path: products/domain-price
+    remote: git@github.com:syrokomskyi/domain_price.git
+    profile: forge-shell
+    status: active
+  - id: ecs-flame-oxygen
+    path: products/ecs-flame-oxygen
+    remote: git@github.com:syrokomskyi/ecs_flame_oxygen.git
+    profile: forge-shell
+    status: active
+  - id: fairy-journey
+    path: products/fairy-journey
+    remote: git@github.com:syrokomskyi/fairy_journey.git
+    profile: forge-shell
+    status: active
+  - id: flame
+    path: products/flame
+    remote: git@github.com:syrokomskyi/flame.git
+    profile: forge-shell
+    status: active
+  - id: flame-spine
+    path: products/flame-spine
+    remote: git@github.com:syrokomskyi/flame_spine.git
+    profile: forge-shell
+    status: active
+  - id: flutter-flame-helpers
+    path: products/flutter-flame-helpers
+    remote: git@github.com:syrokomskyi/flutter_flame_helpers.git
+    profile: forge-shell
+    status: active
+  - id: flutter-grpc-demo
+    path: products/flutter-grpc-demo
+    remote: git@github.com:syrokomskyi/flutter_grpc_demo.git
+    profile: forge-shell
+    status: active
+  - id: flutter-helpers
+    path: products/flutter-helpers
+    remote: git@github.com:syrokomskyi/flutter_helpers.git
+    profile: forge-shell
+    status: active
+  - id: flutter-image-converter
+    path: products/flutter-image-converter
+    remote: git@github.com:syrokomskyi/flutter_image_converter.git
+    profile: forge-shell
+    status: active
+  - id: fresher
+    path: products/fresher
+    remote: git@github.com:syrokomskyi/fresher.git
+    profile: forge-shell
+    status: active
+  - id: game-souls-angel
+    path: products/game-souls-angel
+    remote: git@github.com:syrokomskyi/game_souls_angel.git
+    profile: forge-shell
+    status: active
+  - id: happiness
+    path: products/happiness
+    remote: git@github.com:syrokomskyi/happiness.git
+    profile: forge-shell
+    status: active
+  - id: id-gen
+    path: products/id-gen
+    remote: git@github.com:syrokomskyi/id_gen.git
+    profile: forge-shell
+    status: active
+  - id: inspiring-courses
+    path: products/inspiring-courses
+    remote: git@github.com:syrokomskyi/inspiring-courses.git
+    profile: forge-shell
+    status: active
+  - id: json-dart
+    path: products/json-dart
+    remote: git@github.com:syrokomskyi/json_dart.git
+    profile: forge-shell
+    status: active
+  - id: magic-draw
+    path: products/magic-draw
+    remote: git@github.com:syrokomskyi/magic_draw.git
+    profile: forge-shell
+    status: active
+  - id: melos
+    path: products/melos
+    remote: git@github.com:syrokomskyi/melos.git
+    profile: forge-shell
+    status: active
+  - id: path-cell
+    path: products/path-cell
+    remote: git@github.com:syrokomskyi/path_cell.git
+    profile: forge-shell
+    status: active
+  - id: path-cell-api
+    path: products/path-cell-api
+    remote: git@github.com:syrokomskyi/path_cell_api.git
+    profile: forge-shell
+    status: active
+  - id: path-cell-server
+    path: products/path-cell-server
+    remote: git@github.com:syrokomskyi/path_cell_server.git
+    profile: forge-shell
+    status: active
+  - id: path-move
+    path: products/path-move
+    remote: git@github.com:syrokomskyi/path_move.git
+    profile: forge-shell
+    status: active
+  - id: publish-tools
+    path: products/publish-tools
+    remote: git@github.com:syrokomskyi/publish_tools.git
+    profile: forge-shell
+    status: active
+  - id: pure-dart-ui
+    path: products/pure-dart-ui
+    remote: git@github.com:syrokomskyi/pure_dart_ui.git
+    profile: forge-shell
+    status: active
+  - id: replace-palette
+    path: products/replace-palette
+    remote: git@github.com:syrokomskyi/replace_palette.git
+    profile: forge-shell
+    status: active
+  - id: ri
+    path: products/ri
+    remote: git@github.com:syrokomskyi/ri.git
+    profile: forge-shell
+    status: active
+  - id: spine-core
+    path: products/spine-core
+    remote: git@github.com:syrokomskyi/spine_core.git
+    profile: forge-shell
+    status: active
+  - id: spine-flutter
+    path: products/spine-flutter
+    remote: git@github.com:syrokomskyi/spine_flutter.git
+    profile: forge-shell
+    status: active
+  - id: sportfun
+    path: products/sportfun
+    remote: git@github.com:syrokomskyi/sportfun.git
+    profile: forge-shell
+    status: active
+  - id: spritewidget
+    path: products/spritewidget
+    remote: git@github.com:syrokomskyi/spritewidget.git
+    profile: forge-shell
+    status: active
+  - id: stacked-card-carousel
+    path: products/stacked-card-carousel
+    remote: git@github.com:syrokomskyi/stacked_card_carousel.git
+    profile: forge-shell
+    status: active
+  - id: subject-chat
+    path: products/subject-chat
+    remote: git@github.com:syrokomskyi/subject_chat.git
+    profile: forge-shell
+    status: active
+  - id: theater
+    path: products/theater
+    remote: git@github.com:syrokomskyi/theater.git
+    profile: forge-shell
+    status: active
+  - id: thematic-images
+    path: products/thematic-images
+    remote: git@github.com:syrokomskyi/thematic_images.git
+    profile: forge-shell
+    status: active
+  - id: thematic-names
+    path: products/thematic-names
+    remote: git@github.com:syrokomskyi/thematic_names.git
+    profile: forge-shell
+    status: active
+  - id: tiled-dart
+    path: products/tiled-dart
+    remote: git@github.com:syrokomskyi/tiled.dart.git
+    profile: forge-shell
+    status: active
+  - id: title-widget
+    path: products/title-widget
+    remote: git@github.com:syrokomskyi/title_widget.git
+    profile: forge-shell
+    status: active
+  - id: uni-color-model
+    path: products/uni-color-model
+    remote: git@github.com:syrokomskyi/uni_color_model.git
+    profile: forge-shell
+    status: active
+  - id: uni-color-name
+    path: products/uni-color-name
+    remote: git@github.com:syrokomskyi/uni_color_name.git
+    profile: forge-shell
+    status: active
+  - id: uni-color-palette
+    path: products/uni-color-palette
+    remote: git@github.com:syrokomskyi/uni_color_palette.git
+    profile: forge-shell
+    status: active
+  - id: universe
+    path: products/universe
+    remote: git@github.com:syrokomskyi/universe.git
+    profile: forge-shell
+    status: active
+  - id: unloading-socials
+    path: products/unloading-socials
+    remote: git@github.com:syrokomskyi/unloading_socials.git
+    profile: forge-shell
+    status: active
+  - id: vast-world
+    path: products/vast-world
+    remote: git@github.com:syrokomskyi/vast_world.git
+    profile: forge-shell
+    status: active
