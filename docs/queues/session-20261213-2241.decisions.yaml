@@ -1,0 +1,10 @@
+id: session-20261213-2241.decisions
+queue: session-20261213-2241
+createdAt: 2026-12-13
+baseline:
+  capturedAt: 2026-12-13T22:02:49Z
+  failures:
+    - kind: validator
+      name: compass.docs.validate
+      detail: "fails before product evaluation because system/products.yaml violates forge/business-roster@1 id regex for snake_case product ids (BIZ-TARGET-03)"
+items: []
