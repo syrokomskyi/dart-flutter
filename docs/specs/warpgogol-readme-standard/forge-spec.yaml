@@ -1,0 +1,81 @@
+schema: forge/spec@1
+id: warpgogol-readme-standard
+title: Warpgogol README Standard
+version: 0.1.0
+status: vendored
+reviewers: []
+sourceNote: authored in-repo from the operator-approved grilling record for ADR-0003; not an external vendored specification package
+vendoredAt: 2026-12-13
+documents:
+  standard: README.md
+decisions:
+  - id: D-001
+    title: README is a developer-consumer engineering interface
+    status: accepted
+    rationale: The README must optimize accurate adoption and evaluation by package consumers rather than personal branding or marketing presentation.
+  - id: D-002
+    title: Documentation generation is Fresher-template-first
+    status: accepted
+    rationale: Manual README edits in Fresher-managed products are fragile because template reapplication can overwrite them; the standard must be projected through dart_flutter_fresher.
+  - id: D-003
+    title: Fresher core remains unchanged in the first iteration
+    status: accepted
+    rationale: Extending the generator would broaden the workstream beyond the documentation standard and is unnecessary after the verification model was simplified.
+  - id: D-004
+    title: Verification uses live evidence rather than embedded generated records
+    status: accepted
+    rationale: An immutable package README cannot honestly contain the CI result for its own unpublished commit; trust must come from live badges, working CI, and restrained factual claims.
+  - id: D-005
+    title: The first screen is restrained and consumer-first
+    status: accepted
+    rationale: No package-name H1, decorative cover, demo screenshots, emoji, or marketing superlatives should compete with the opening capability statement.
+  - id: D-006
+    title: Badge v1 uses a two-tier evidence system
+    status: accepted
+    rationale: Core badges are limited to pub version, CI status, and pub points; compatibility metadata may form a second row, while vanity and unaudited badges are excluded.
+  - id: D-007
+    title: Fresher provenance remains visible but demoted
+    status: accepted
+    rationale: The provenance badge honestly marks generated documentation, but it is infrastructure metadata rather than first-screen consumer evidence.
+  - id: D-008
+    title: Quick start precedes the conversion map
+    status: accepted
+    rationale: The consumer should reach a working integration path before inspecting the complete conversion topology.
+  - id: D-009
+    title: Quick start includes copyable AI-agent prompts plus deterministic fallback
+    status: accepted
+    rationale: AI-agent prompts reflect modern package adoption workflows, while deterministic commands remain the precise and reproducible baseline.
+  - id: D-010
+    title: The conversion diagram is orientation, while the Markdown matrix is authoritative
+    status: accepted
+    rationale: The schema helps navigation, but exact support claims must survive text rendering and must include the real List<int> and synchronous API surface.
+  - id: D-011
+    title: Diagram assets use SVG source plus WebP render
+    status: accepted
+    rationale: SVG is editable but unreliable on pub.dev; WebP is portable when referenced through an absolute URL, and Mermaid is not portable across both target platforms.
+  - id: D-012
+    title: The canonical repository remains syrokomskyi for this iteration
+    status: accepted
+    rationale: GitHub organization migration is a separate future decision; the older signmotion path must not be canonized.
+  - id: D-013
+    title: Attribution separates original authorship from current maintenance
+    status: accepted
+    rationale: The documentation must preserve license and historical accuracy while making the current Warpgogol maintenance responsibility explicit.
+  - id: D-014
+    title: The closing signature is fixed verbatim
+    status: accepted
+    rationale: A stable signature provides recognizable Open Engineering identity without interfering with practical documentation.
+  - id: D-015
+    title: Emoji are excluded from the documentation voice
+    status: accepted
+    rationale: Emoji create rendering inconsistency and visual noise without adding engineering information.
+  - id: D-016
+    title: The first migration covers human-facing template documents only
+    status: accepted
+    rationale: README, CONTRIBUTING, SECURITY, STYLEGUIDE, CODE_OF_CONDUCT, and example/README affect consumers directly; repository/process configuration requires separate treatment.
+  - id: D-017
+    title: Reference CI uses Flutter stable across three desktop host platforms
+    status: accepted
+    rationale: The package is Flutter-based and host-independent in principle, but file-system, asset, and decoding behavior justify Ubuntu, macOS, and Windows verification without requiring mobile integration tests.
+rfcs: []
+waves: []
