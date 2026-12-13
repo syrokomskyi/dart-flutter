@@ -6,7 +6,7 @@ Curated project context (RFC-0664). This file is versioned — daily logs in `da
 
 - Warpgogol README Standard: ADR-0003 is `accepted` (reviewer `human:signmotion`, commit `7af42c2`); spec `warpgogol-readme-standard` remains `vendored`.
 - A parallel implementation queue exists at `docs/queues/session-20261213-2241.yaml`; treat implementation state as potentially live and re-read it before acting.
-- At this session close, parallel implementation work was visible through control-plane commits `2523fca..7af42c2` and uncommitted `pubspec.yaml` edits in `products/flutter_image_converter` and `products/fresher`; do not overwrite them.
+- At this session close, parallel work was visible through control-plane commits `2523fca..7af42c2`, live README-template edits in `products/dart_flutter_fresher`, and dirty trees across most of the product fleet; treat fleet state as actively changing and do not overwrite foreign edits.
 - Continuation context is in `docs/handoffs/handoff-2026-12-13-session-warpgogol-readme-standard.md`.
 
 ## Decisions in flight
