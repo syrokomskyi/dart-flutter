@@ -69,3 +69,7 @@ business:
   forgeVersion: 11.3.1
   productsDir: products
   roster: system/products.yaml
+  validation:
+    surfaces:
+      - id: doctor
+        run: pnpm exec forge doctor
