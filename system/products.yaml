@@ -125,11 +125,6 @@ products:
     remote: git@github.com:syrokomskyi/game_souls_angel.git
     profile: forge-shell
     status: active
-  - id: happiness
-    path: products/happiness
-    remote: git@github.com:syrokomskyi/happiness.git
-    profile: forge-shell
-    status: active
   - id: id-gen
     path: products/id-gen
     remote: git@github.com:syrokomskyi/id_gen.git
@@ -188,11 +183,6 @@ products:
   - id: replace-palette
     path: products/replace-palette
     remote: git@github.com:syrokomskyi/replace_palette.git
-    profile: forge-shell
-    status: active
-  - id: ri
-    path: products/ri
-    remote: git@github.com:syrokomskyi/ri.git
     profile: forge-shell
     status: active
   - id: sportfun
