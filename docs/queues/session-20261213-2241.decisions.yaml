@@ -6,5 +6,21 @@ baseline:
   failures:
     - kind: validator
       name: compass.docs.validate
-      detail: "fails before product evaluation because system/products.yaml violates forge/business-roster@1 id regex for snake_case product ids (BIZ-TARGET-03)"
-items: []
+      detail: fails before product evaluation because system/products.yaml violates
+        forge/business-roster@1 id regex for snake_case product ids
+        (BIZ-TARGET-03)
+policies: []
+items:
+  - id: Q-1
+    doc: ADR-0003
+    stage: implement
+    question: Which reviewer identity should be recorded when ADR-0003 is accepted,
+      given that the ADR template names only the human:<handle> format and no
+      default reviewer?
+    resolutionPath: profile
+    options: []
+    status: auto-resolved
+    answer: Use human:signmotion, inferred from the operator's git identity and
+      GitHub account; no operator decision window is needed for this procedural
+      metadata.
+    answeredAt: 2026-12-13
