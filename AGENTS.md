@@ -350,3 +350,8 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 ## Cross-product implementation baselines
 
 - Before implementing a delayed cross-product plan, re-read the current product repositories and compare them with the handoff/spec assumptions. Parallel or operator-driven product commits may land after exploration; treat prior file-state summaries as leads, not current truth.
+
+## Dart/Flutter documentation standard
+
+- ADR-0003 and `docs/specs/warpgogol-readme-standard/README.md` govern package README files and the supporting human-facing documents for Dart/Flutter products.
+- Treat generated product documentation as template-owned: change `products/dart_flutter_fresher` inputs and re-apply Fresher instead of hand-editing generated README or supporting-document instances.
