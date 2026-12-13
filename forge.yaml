@@ -69,6 +69,11 @@ business:
   forgeVersion: 11.3.1
   productsDir: products
   roster: system/products.yaml
+  documents:
+    rfc:
+      schema: warpgogol/business-rfc@1
+      template: system/templates/business-rfc.md
+      rulebook: system/templates/business-rfc.rulebook.yaml
   validation:
     surfaces:
       - id: doctor

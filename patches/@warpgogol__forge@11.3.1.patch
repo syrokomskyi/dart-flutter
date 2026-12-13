@@ -1,0 +1,53 @@
+diff --git a/dist/src/utils/verifier-git.js b/dist/src/utils/verifier-git.js
+index 5adc9039c174ac1aa5a978d0fe9e1e2aa71e6888..9076ab26e1efcb39278c64fae16f9a4f13499492 100644
+--- a/dist/src/utils/verifier-git.js
++++ b/dist/src/utils/verifier-git.js
+@@ -3243,6 +3243,10 @@ function enumerateTreeFiles(root) {
+         }
+         for (const e of entries) {
+             const er = rel === "" ? e.name : `${rel}/${e.name}`;
++            // Forge lock heartbeat artifacts: holder-self churn, symmetric
++            // exclusion keeps capture and reprove consistent.
++            if (e.name.includes(".lock.heartbeat."))
++                continue;
+             if (e.isDirectory()) {
+                 stack.push(er);
+                 continue;
+@@ -5084,6 +5088,13 @@ export function armEvidenceWindowWatch(repoRoot, preflight, ignore, extraFiles,
+     const record = (abs) => {
+         if (ignore?.(abs) === true)
+             return;
++        // A forge lock's own heartbeat artifacts (<lock>.heartbeat.<gen>[.tmp])
++        // churn by design while the holder's critical section consults —
++        // holder-own lock internals no git consult can resolve (`*.lock` is
++        // unownable ref syntax regardless), so the events carry no verdict
++        // signal and starve the flux ride-out on slow Windows filesystems.
++        if (/\.lock\.heartbeat\.[^\/]+(\.tmp)?$/.test(abs))
++            return;
+         // A barriered file's OWN chmod fires IN_ATTRIB on its containing
+         // dir's watch — the mechanism condemning itself (CX-r39-C1: dir
+         // watches now arm before the barrier runs). The event adds nothing
+@@ -5094,7 +5105,10 @@ export function armEvidenceWindowWatch(repoRoot, preflight, ignore, extraFiles,
+             return;
+         appendEvent(abs);
+     };
++    const armedDirTargets = new Set();
+     const arm = (target, nameFilter, isFile = false) => {
++        if (!isFile)
++            armedDirTargets.add(target);
+         if (failed)
+             return;
+         try {
+@@ -5112,6 +5126,12 @@ export function armEvidenceWindowWatch(repoRoot, preflight, ignore, extraFiles,
+                     : nameFilter !== undefined && path.isAbsolute(name)
+                         ? name
+                         : path.join(target, name);
++                // Windows: RDCW reports directory-entry metadata cascades
++                // (mtime bumps from operations on entries INSIDE) as `change`
++                // events on the dir itself — a noise class Linux inotify never
++                // emits. Content ops on files still surface as file-path events.
++                if (_t === "change" && armedDirTargets.has(abs))
++                    return;
+                 record(abs);
+             }));
+         }

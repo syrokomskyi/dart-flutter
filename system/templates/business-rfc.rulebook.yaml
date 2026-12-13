@@ -1,0 +1,23 @@
+schema: forge/document-rulebook@1
+idPattern: "^BRFC-\\d{4}$"
+frontmatter:
+  required:
+    - id
+    - status
+  allowed:
+    - id
+    - title
+    - status
+    - schema
+  values:
+    status:
+      - draft
+      - proposed
+      - accepted
+      - implemented
+      - rejected
+      - superseded
+sections:
+  required:
+    - "## Context"
+    - "## Decision"
