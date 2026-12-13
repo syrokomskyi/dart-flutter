@@ -1,3 +1,23 @@
+diff --git a/dist/os/queue/queue.module.js b/dist/os/queue/queue.module.js
+index 023dd957a8d58978b696062d0c820052a060096b..36371638ff15e303e30a38e7cbfbf06fc318e691 100644
+--- a/dist/os/queue/queue.module.js
++++ b/dist/os/queue/queue.module.js
+@@ -39,6 +39,7 @@ export async function createForgeQueueModule() {
+                     "--question) or --entry-file for a full entry object.",
+                 scope: "workspace",
+                 contract: "queue",
++                topology: { controlPlane: "allow" },
+                 rules: [
+                     { id: "QUEUE-01", severity: "error" },
+                     { id: "QUEUE-05", severity: "error" },
+@@ -113,6 +114,7 @@ export async function createForgeQueueModule() {
+                     "Required flags: `--file`.",
+                 scope: "workspace",
+                 contract: "queue",
++                topology: { controlPlane: "allow" },
+                 rules: [
+                     { id: "QUEUE-01", severity: "error" },
+                     { id: "QUEUE-02", severity: "error" },
 diff --git a/dist/src/utils/verifier-git.js b/dist/src/utils/verifier-git.js
 index 5adc9039c174ac1aa5a978d0fe9e1e2aa71e6888..9076ab26e1efcb39278c64fae16f9a4f13499492 100644
 --- a/dist/src/utils/verifier-git.js
@@ -51,3 +71,23 @@ index 5adc9039c174ac1aa5a978d0fe9e1e2aa71e6888..9076ab26e1efcb39278c64fae16f9a4f
                  record(abs);
              }));
          }
+diff --git a/os/queue/queue.module.ts b/os/queue/queue.module.ts
+index d2a6f6780064840f473115961872b96534990d5f..c6ddf0c84495d1d15d5575a118c2a46d11f59512 100644
+--- a/os/queue/queue.module.ts
++++ b/os/queue/queue.module.ts
+@@ -43,6 +43,7 @@ export async function createForgeQueueModule(): Promise<ForgeModule> {
+           "--question) or --entry-file for a full entry object.",
+         scope: "workspace",
+         contract: "queue",
++        topology: { controlPlane: "allow" },
+         rules: [
+           { id: "QUEUE-01", severity: "error" },
+           { id: "QUEUE-05", severity: "error" },
+@@ -121,6 +122,7 @@ export async function createForgeQueueModule(): Promise<ForgeModule> {
+           "Required flags: `--file`.",
+         scope: "workspace",
+         contract: "queue",
++        topology: { controlPlane: "allow" },
+         rules: [
+           { id: "QUEUE-01", severity: "error" },
+           { id: "QUEUE-02", severity: "error" },

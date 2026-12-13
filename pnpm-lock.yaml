@@ -6,7 +6,7 @@ settings:
 
 patchedDependencies:
   '@warpgogol/forge@11.3.1':
-    hash: dc2400dd2d40c983be14aa8c6384e69300d317ccf9cf7cd2bf0d481362d3ffe3
+    hash: 24f8181db7bf037f06e2b9a46f256557a26cfa8114bef8815ed4886985225daa
     path: patches/@warpgogol__forge@11.3.1.patch
 
 importers:
@@ -15,7 +15,7 @@ importers:
     devDependencies:
       '@warpgogol/forge':
         specifier: ^11.3.1
-        version: 11.3.1(patch_hash=dc2400dd2d40c983be14aa8c6384e69300d317ccf9cf7cd2bf0d481362d3ffe3)
+        version: 11.3.1(patch_hash=24f8181db7bf037f06e2b9a46f256557a26cfa8114bef8815ed4886985225daa)
       prettier:
         specifier: ^3.10.2
         version: 3.10.2
@@ -1541,7 +1541,7 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@warpgogol/forge@11.3.1(patch_hash=dc2400dd2d40c983be14aa8c6384e69300d317ccf9cf7cd2bf0d481362d3ffe3)':
+  '@warpgogol/forge@11.3.1(patch_hash=24f8181db7bf037f06e2b9a46f256557a26cfa8114bef8815ed4886985225daa)':
     dependencies:
       '@aws-sdk/client-s3': 3.1189.0
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
