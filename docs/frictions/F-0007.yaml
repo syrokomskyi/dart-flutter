@@ -1,0 +1,18 @@
+id: F-0007
+created: 2026-12-13
+session: 2026-12-13-19-55-00-6aadfb
+category: process
+friction: Session retro routes operator insights to .agents/operator-profile.md
+  while the repository gitignores that file for privacy; the closing protocol
+  and operator expectation require recorded insights to be committed, forcing a
+  manual judgment about force-adding a private-by-default file.
+signature: operator profile commit policy contradiction
+measure: "Clarify the operator-profile contract: split public committable
+  preferences from private local notes or state explicitly when force-adding the
+  profile is permitted."
+measureKind: skill-step
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-13
