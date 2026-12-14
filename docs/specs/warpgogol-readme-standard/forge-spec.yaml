@@ -1,7 +1,7 @@
 schema: forge/spec@1
 id: warpgogol-readme-standard
 title: Warpgogol README Standard
-version: 0.1.0
+version: 0.2.0
 status: vendored
 reviewers: []
 sourceNote: authored in-repo from the operator-approved grilling record for ADR-0003; not an external vendored specification package
@@ -77,5 +77,13 @@ decisions:
     title: Reference CI uses Flutter stable across three desktop host platforms
     status: accepted
     rationale: The package is Flutter-based and host-independent in principle, but file-system, asset, and decoding behavior justify Ubuntu, macOS, and Windows verification without requiring mobile integration tests.
+  - id: D-018
+    title: Signature uses the warpgogol registered-sign link with a middle-dot lowercase open engineering suffix
+    status: accepted
+    rationale: The operator unified the header and footer brand lines into a single verbatim form [warpgogol®](https://warpgogol.com) · open engineering, replacing both earlier variants.
+  - id: D-019
+    title: Prompts are single-line blockquotes with purpose captions, authored per package
+    status: accepted
+    rationale: Fenced code blocks scroll horizontally on GitHub and pub.dev, while a single-line blockquote wraps visually yet still copies as one line; captions before each prompt disambiguate the integration prompt from the concrete recipe, and the recipe must be generated or authored individually for each package.
 rfcs: []
 waves: []

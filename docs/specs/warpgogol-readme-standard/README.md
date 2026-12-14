@@ -76,10 +76,10 @@ The README **MUST NOT** begin with an H1 repeating the package name. Both GitHub
 
 ### 6.2 Engineering imprint
 
-The canonical rendered form is `**warpgogol.** / open engineering`, where `warpgogol.` is the link text and `https://warpgogol.com` is the link target. The first line **MUST** use this exact Markdown form:
+The canonical rendered form is `warpgogol® · open engineering`, where `warpgogol®` is the link text and `https://warpgogol.com` is the link target. The first line **MUST** use this exact Markdown form:
 
 ```markdown
-[**warpgogol.**](https://warpgogol.com) / open engineering
+[warpgogol®](https://warpgogol.com) · open engineering
 ```
 
 ### 6.3 Opening statement
@@ -158,7 +158,7 @@ A compliant quick start has two layers:
 
 ### 8.1 AI-agent prompts
 
-The README **MUST** provide copyable prompts as fenced `text` blocks. Prompts **MUST NOT** assume files or project state that the user has not declared. They should refer to an existing asset or explicitly permit the agent to make required project changes.
+The README **MUST** provide copyable prompts. Each prompt is a single line in the Markdown source and **MUST** be presented as a blockquote, not as a fenced code block: fenced blocks render with horizontal scrolling on GitHub and pub.dev, while a blockquote wraps visually and copying still yields the original single-line prompt. Each prompt **MUST** be preceded by a short caption stating its purpose, because the two prompts otherwise read as near-duplicates. Prompts **MUST NOT** assume files or project state that the user has not declared. They should refer to an existing asset or explicitly permit the agent to make required project changes.
 
 For `flutter_image_converter`, the integration prompt is fixed verbatim as:
 
@@ -172,7 +172,7 @@ The concrete recipe prompt is fixed verbatim as:
 Convert an existing image asset to a `ui.Image` with `flutter_image_converter` and display it in a Flutter app. Load the asset as an `AssetImage`, await `.uiImage`, render the result, and make any required asset declarations.
 ```
 
-These prompts are fixed inputs for the reference implementation. Other packages should follow the same two-prompt pattern: one integration prompt and one concrete recipe prompt.
+These prompts are fixed inputs for the reference implementation. Other packages **MUST** follow the same two-prompt pattern: one integration prompt and one concrete recipe prompt. The integration prompt is generic; the concrete recipe prompt is package-specific and **MUST** be authored or generated individually for each package — a verbatim reuse of another package's recipe is non-compliant.
 
 ### 8.2 Deterministic setup
 
@@ -286,7 +286,7 @@ The closing signature is permanent for this standard and **MUST** use exactly:
 
 Read the source. Run the tests. Decide for yourself.
 
-[**warpgogol.**](https://warpgogol.com) · Open Engineering
+[warpgogol®](https://warpgogol.com) · open engineering
 ```
 
 The closing signature **MUST NOT** be localized, expanded, or decorated with emoji.
