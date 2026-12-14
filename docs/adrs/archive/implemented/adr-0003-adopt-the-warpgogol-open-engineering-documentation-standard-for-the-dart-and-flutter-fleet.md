@@ -57,6 +57,12 @@ The operator accepted the external documentation-review pilot for `flutter_image
 
 The pilot implementation remains limited to `flutter_image_converter`. Fleet rollout, pub.dev republication, GitHub organization migration, image lifecycle code fixes, reproduction tests for externally reported lifecycle defects, minimum Dart/Flutter version verification, and broader publication-metadata synchronization remain separate workstreams.
 
+## Amendment 2026-12-14 — v0.3.1 signature separator
+
+The operator directed that the middle dot in the opening and closing brand lines be replaced with the Warpgogol Engineering Mark and that the mark be slightly smaller. The specification is therefore amended to version 0.3.1: the reference signature composition is `[warpgogol®](https://warpgogol.com) <inline orange mark> open engineering`, and the reference mark is a 10×10 px PNG in marker orange `#f36000`.
+
+This supersedes the v0.3.0 treatment of the mark as an optional prefix that preserved the textual middle-dot signature. The linked text, link target, capitalization, registered sign, and lowercase `open engineering` suffix remain fixed.
+
 ## Justification
 
 The README is treated as an engineering interface for developer-consumers rather than as a personal project page. This favors exact capability statements, reproducible quick starts, complete compatibility information, and evidence-backed verification claims over decorative branding. The standard still preserves a restrained Warpgogol identity through the top imprint, the fixed closing signature, and a useful conversion map, but these elements must not compete with practical documentation.

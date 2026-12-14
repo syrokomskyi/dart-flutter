@@ -1,7 +1,7 @@
 schema: forge/spec@1
 id: warpgogol-readme-standard
 title: Warpgogol README Standard
-version: 0.3.0
+version: 0.3.1
 status: accepted
 reviewers:
   - human:signmotion
@@ -63,9 +63,9 @@ decisions:
     status: accepted
     rationale: The documentation must preserve license and historical accuracy while making the current Warpgogol maintenance responsibility explicit.
   - id: D-014
-    title: The closing signature text is fixed verbatim
+    title: The closing signature composition is fixed verbatim
     status: accepted
-    rationale: A stable textual signature provides recognizable Open Engineering identity without interfering with practical documentation; the small Engineering Mark may precede it without changing the text.
+    rationale: A stable signature composition provides recognizable Open Engineering identity without interfering with practical documentation; the small Engineering Mark is the fixed separator before the open engineering suffix.
   - id: D-015
     title: Emoji are excluded from the documentation voice
     status: accepted
@@ -79,9 +79,9 @@ decisions:
     status: accepted
     rationale: The package is Flutter-based and host-independent in principle, but file-system, asset, and decoding behavior justify Ubuntu, macOS, and Windows verification without requiring mobile integration tests.
   - id: D-018
-    title: Signature uses the warpgogol registered-sign link with a middle-dot lowercase open engineering suffix
+    title: Signature uses the warpgogol registered-sign link, an inline orange mark, and a lowercase open engineering suffix
     status: accepted
-    rationale: The operator unified the header and footer brand lines into the verbatim textual form [warpgogol®](https://warpgogol.com) · open engineering; v0.3 preserves that text and permits only the small Engineering Mark immediately before it.
+    rationale: The operator unified the header and footer brand lines and then directed that the middle dot be replaced by the small orange Engineering Mark; v0.3.1 fixes the composition [warpgogol®](https://warpgogol.com) <mark> open engineering, with the mark reduced to 10×10 px in the reference implementation.
   - id: D-019
     title: Prompts are fenced text blocks with purpose captions and acceptance criteria
     status: accepted

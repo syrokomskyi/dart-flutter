@@ -1,7 +1,7 @@
 # Warpgogol README Standard
 
 Status: accepted  
-Version: 0.3.0  
+Version: 0.3.1  
 Applies to: Dart and Flutter packages in the Warpgogol product fleet  
 Reference implementation: `flutter_image_converter`  
 Decision record: ADR-0003
@@ -81,23 +81,28 @@ The README **MUST NOT** begin with an H1 repeating the package name. Both GitHub
 
 ### 6.2 Engineering imprint
 
-The canonical textual form is `warpgogol® · open engineering`, where `warpgogol®` is the link text and `https://warpgogol.com` is the link target. The linked text portion **MUST** use this exact Markdown form:
+The canonical linked-text portion is `warpgogol®`, where `warpgogol®` is the link text and `https://warpgogol.com` is the link target. The linked text portion **MUST** use this exact Markdown form:
 
 ```markdown
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com)
 ```
 
-When no visual mark is used, the first line **MUST** be exactly that Markdown form.
+In v0.3.1, the Engineering Mark replaces the middle dot as the separator before `open engineering`. For the `flutter_image_converter` reference implementation, the opening and closing imprint line **MUST** use this exact composite form:
 
-A small square Engineering Mark **MAY** immediately precede the textual imprint on the same line. For the v0.3 `flutter_image_converter` reference implementation, the mark is required in the opening and closing imprint lines. When used, the mark:
+```markdown
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/warpgogol-mark.png) open engineering
+```
+
+When used, the mark:
 
 - must be a repository-owned PNG;
 - must use the Warpgogol marker orange `#f36000`;
-- must remain a small inline sign, not a logo, badge, cover, or banner;
+- must be 10×10 px in the `flutter_image_converter` reference implementation;
+- must remain a small inline separator, not a logo, badge, cover, banner, or prefix symbol;
 - should use empty Markdown alt text because it is decorative beside the textual brand;
 - must be referenced through an absolute `raw.githubusercontent.com` URL in generated package README files so pub.dev can render it.
 
-The mark **MUST NOT** alter the linked text, link target, middle dot, capitalization, or registered sign.
+The mark **MUST NOT** alter the linked text, link target, capitalization, or registered sign. The middle dot **MUST NOT** be used in the v0.3.1 opening and closing imprint lines. Products that have not explicitly adopted the v0.3 composition may retain the legacy textual imprint during migration, but that legacy form is not v0.3.1-compliant.
 
 ### 6.3 Opening statement
 
@@ -344,17 +349,17 @@ Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 ```
 
-The textual closing signature is permanent for this standard and **MUST** use exactly:
+The closing signature is permanent for this standard. For the `flutter_image_converter` reference implementation it **MUST** use exactly:
 
 ```markdown
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/warpgogol-mark.png) open engineering
 ```
 
-When the Engineering Mark described in §6.2 is used, it may immediately precede the final brand line in the opening and closing imprint positions. The mark does not change the required textual signature. The closing signature **MUST NOT** otherwise be localized, expanded, decorated with emoji, or replaced by a larger logo.
+The Engineering Mark described in §6.2 is the separator before `open engineering`, not an optional prefix. Other products adopting v0.3.1 use the same composition with their own canonical absolute mark URL. The closing signature **MUST NOT** otherwise be localized, expanded, decorated with emoji, or replaced by a larger logo.
 
 ## 15. Current implementation scope boundary
 
@@ -395,7 +400,7 @@ The v0.3 pilot excludes:
 A v0.3 README implementation is compliant only when all of the following are true:
 
 - [ ] It does not open with a package-name H1.
-- [ ] The first line carries the required textual engineering imprint, with the Engineering Mark prepended when the product adopts the mark.
+- [ ] The first line carries the required engineering imprint, with the Engineering Mark replacing the middle dot as the separator.
 - [ ] The opening statement is accurate and does not advertise removed capabilities.
 - [ ] An API fingerprint is present.
 - [ ] Core badges are limited to pub version, CI status, and pub points.
@@ -411,7 +416,7 @@ A v0.3 README implementation is compliant only when all of the following are tru
 - [ ] The package skill is present and validated when the package ships one.
 - [ ] Attribution uses the fixed original-author/current-maintainer form.
 - [ ] The Fresher provenance marker appears only in the lower colophon zone.
-- [ ] The closing signature text is verbatim, apart from the permitted Engineering Mark placement.
+- [ ] The closing signature composition is verbatim, including the Engineering Mark separator.
 - [ ] No emoji are used.
 
 ## 17. Evolution
