@@ -91,7 +91,7 @@ When no visual mark is used, the first line **MUST** be exactly that Markdown fo
 
 A small square Engineering Mark **MAY** immediately precede the textual imprint on the same line. For the v0.3 `flutter_image_converter` reference implementation, the mark is required in the opening and closing imprint lines. When used, the mark:
 
-- must be a repository-owned transparent PNG;
+- must be a repository-owned PNG;
 - must use the Warpgogol marker orange `#f36000`;
 - must remain a small inline sign, not a logo, badge, cover, or banner;
 - should use empty Markdown alt text because it is decorative beside the textual brand;
