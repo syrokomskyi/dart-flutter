@@ -1,0 +1,18 @@
+id: F-0026
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: self
+friction: The first Flutter parity harness run failed because it compared raw
+  hashCode values across real dart:ui and the pure-Dart mirror even though their
+  ColorSpace enum types are distinct runtime types; the invalid assertion cost a
+  diagnosis and harness rewrite before the meaningful 13/13 parity pass.
+signature: cross-library parity assertion uses implementation identity
+measure: "Behavioral rule landed in AGENTS.md: mirror parity harnesses compare
+  semantic observables inside each library type system, not raw hashCode, enum
+  object identity, or private runtime helpers across libraries."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

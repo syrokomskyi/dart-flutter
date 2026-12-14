@@ -1,0 +1,20 @@
+id: F-0027
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: docs
+friction: The first review round found that adapted Flutter dart:ui sources were
+  being distributed without the full Flutter BSD license text and complete
+  copyright attribution; correction required a license file, source headers,
+  README overlay input, regeneration, and a second review round.
+signature: flutter source port misses license attribution
+measure: "Behavioral rule landed in AGENTS.md and product compliance artifacts
+  landed: vendor LICENSE-FLUTTER, preserve Flutter Authors headers in derived
+  files, and distinguish product MIT scaffolding from adapted Flutter BSD
+  portions in generated docs."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - products/pure_dart_ui/LICENSE-FLUTTER
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

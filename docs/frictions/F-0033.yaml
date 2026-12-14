@@ -1,0 +1,18 @@
+id: F-0033
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: tooling
+friction: friction.add rejected owner dart_flutter_fresher as not kebab-case
+  even though ADR-0002 restored snake_case product ids for this Dart fleet;
+  product ownership could not be recorded until the work was reassigned to the
+  single-word fresher tool product.
+signature: friction owner validation rejects snake case fleet product ids
+measure: Align friction.add owner validation with business roster product ids
+  instead of enforcing generic kebab-case, or add per-business naming-alphabet
+  configuration.
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-14

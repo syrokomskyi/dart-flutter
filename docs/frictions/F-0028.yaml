@@ -1,0 +1,18 @@
+id: F-0028
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: docs
+friction: The generated pure_dart_ui README capability map omitted exported
+  ColorSpace.extendedSRGB even though the implementation exposed it;
+  documentation and code disagreed until review caught the drift and the fresher
+  overlay was corrected.
+signature: generated capability map drifts from exported api
+measure: Teach Fresher or its validation workflow to compare capability-map
+  inputs against the exported package API, or add a mechanical API-sync
+  checklist for overlay updates.
+measureKind: code-change
+owner: fresher
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-14

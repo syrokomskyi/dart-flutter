@@ -1,0 +1,17 @@
+id: F-0032
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: tooling
+friction: fo-idea-create-adr instructed a path-scoped ecosystem.commit
+  invocation, but this Forge shell reports unknown command ecosystem.commit; the
+  ADR commit required a manual fallback after the command failure.
+signature: skill references unavailable ecosystem commit command
+measure: Capability-probe ecosystem.commit in skills or register the
+  command/binding in forge-shell projects, with an automatic plain-git fallback
+  path.
+measureKind: skill-step
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-14

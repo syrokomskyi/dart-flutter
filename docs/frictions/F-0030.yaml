@@ -1,0 +1,18 @@
+id: F-0030
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: environment
+friction: An AGENTS.md edit made by this session was swept into a parallel
+  session commit before this session could commit it, and additional
+  unattributed fresher overlay edits appeared during retro; shared-control-plane
+  parallelism made authorship and commit boundaries ambiguous.
+signature: parallel sessions sweep dirty control plane edits
+measure: Add Forge session-owned dirty-file attribution and commit exclusion or
+  a control-plane editing lock so one session cannot sweep another session's
+  uncommitted instruction-layer edits.
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-14

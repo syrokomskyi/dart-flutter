@@ -1,0 +1,18 @@
+id: F-0029
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: process
+friction: Local commit 7283a92 coupled the Flutter mirror implementation with an
+  independent fresher documentation regeneration, forcing an operator decision
+  about whether to rewrite history and leaving a permanent mixed-workstream
+  commit.
+signature: mixed workstream commit couples behavior and generated docs
+measure: Teach step-commit or commit preparation to classify behavior changes,
+  generated documentation projections, and independent workstreams before
+  staging, then require or propose split commits.
+measureKind: skill-step
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-14

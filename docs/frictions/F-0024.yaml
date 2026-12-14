@@ -1,0 +1,19 @@
+id: F-0024
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: environment
+friction: "Python helper scripts on Windows git-bash failed in three ways: MSYS
+  /c paths were not valid Windows paths for Python, embedded backslashes
+  produced a string syntax error, and cp1252 stdout raised UnicodeEncodeError
+  for non-ASCII diagnostics; each failure cost a retry before verification could
+  continue."
+signature: windows python shell impedance mismatch
+measure: "Behavioral rule landed in AGENTS.md MSYS shell hazards: use C:/ paths
+  or forward slashes, raw strings for Windows paths, python rather than python3,
+  and explicit UTF-8 stdout reconfiguration for non-ASCII output."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

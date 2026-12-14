@@ -1,0 +1,18 @@
+id: F-0031
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: tooling
+friction: The grilling QA log for this session was written under .agents/skills,
+  but that runtime twin is gitignored; attempting to commit the evidence failed
+  with pathspec did not match, so the decision log is not durable in the
+  business repository.
+signature: grilling qa logs land in gitignored runtime twin
+measure: Move grilling QA logs to a versioned docs or active memory location, or
+  change the grilling contract to state explicitly that they are ephemeral
+  runtime evidence.
+measureKind: skill-step
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-14

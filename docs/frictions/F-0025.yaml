@@ -1,0 +1,18 @@
+id: F-0025
+created: 2026-12-14
+session: 2026-12-14-15-25-00-cda5ca
+category: self
+friction: A scripted header transformation nearly truncated geometry.dart and
+  lerp.dart to their inserted headers; the damage was caught only when git diff
+  --stat showed almost a thousand unexpected deletions, forcing restoration from
+  git and a narrower reapplication.
+signature: scripted source transformation truncates files before diff check
+measure: "Behavioral rule landed in AGENTS.md: after scripted multi-file source
+  transformations, inspect git diff --stat and line counts before continuing,
+  and treat disproportionate deletion as corruption."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14
