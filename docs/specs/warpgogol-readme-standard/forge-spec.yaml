@@ -1,11 +1,11 @@
 schema: forge/spec@1
 id: warpgogol-readme-standard
 title: Warpgogol README Standard
-version: 0.3.1
+version: 0.3.2
 status: accepted
 reviewers:
   - human:signmotion
-sourceNote: authored in-repo from the operator-approved grilling record for ADR-0003; amended to v0.3.0 from the operator-approved flutter_image_converter README pilot
+sourceNote: authored in-repo from the operator-approved grilling record for ADR-0003; amended through operator-approved flutter_image_converter README pilot iterations
 vendoredAt: 2026-12-13
 documents:
   standard: README.md
@@ -53,7 +53,7 @@ decisions:
   - id: D-011
     title: Diagram assets use SVG source plus WebP render
     status: accepted
-    rationale: SVG is editable but unreliable on pub.dev; WebP is portable when referenced through an absolute URL, and Mermaid is not portable across both target platforms.
+    rationale: SVG is editable but unreliable on pub.dev; WebP is portable when referenced through an absolute URL, and Mermaid is not portable across both target platforms. Brand lines inside diagram assets use the same Engineering Mark separator composition, with native vector shapes in the editable SVG source.
   - id: D-012
     title: The canonical repository remains syrokomskyi for this iteration
     status: accepted
@@ -81,7 +81,7 @@ decisions:
   - id: D-018
     title: Signature uses the warpgogol registered-sign link, an inline orange mark, and a lowercase open engineering suffix
     status: accepted
-    rationale: The operator unified the header and footer brand lines and then directed that the middle dot be replaced by the small orange Engineering Mark; v0.3.1 fixes the composition [warpgogol®](https://warpgogol.com) <mark> open engineering, with the mark reduced to 10×10 px in the reference implementation.
+    rationale: The operator unified the header and footer brand lines and then directed that the middle dot be replaced by the small orange Engineering Mark; v0.3.1 fixes the composition [warpgogol®](https://warpgogol.com) <mark> open engineering, with the mark reduced to 10×10 px in the README reference implementation and scaled proportionally inside diagram assets.
   - id: D-019
     title: Prompts are fenced text blocks with purpose captions and acceptance criteria
     status: accepted

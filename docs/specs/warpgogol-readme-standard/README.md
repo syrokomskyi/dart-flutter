@@ -1,7 +1,7 @@
 # Warpgogol README Standard
 
 Status: accepted  
-Version: 0.3.1  
+Version: 0.3.2  
 Applies to: Dart and Flutter packages in the Warpgogol product fleet  
 Reference implementation: `flutter_image_converter`  
 Decision record: ADR-0003
@@ -249,6 +249,8 @@ The conversion map has two artifacts:
 
 The SVG source is the editable origin. The WebP render is the portable display artifact because pub.dev does not reliably render SVG or `<picture>` elements. Mermaid **MUST NOT** be used as the only source of the diagram because it is not portable across GitHub and pub.dev.
 
+If the diagram carries a Warpgogol brand line, it **MUST** use the same signature composition as the opening and closing imprint lines: the `warpgogol®` brand text comes first, the Engineering Mark replaces the middle dot as the separator, and the lowercase `open engineering` suffix follows it. Inside an editable SVG source, the separator **MUST** be a native vector rectangle rather than an embedded raster image, sized proportionally to the caption text. In the `flutter_image_converter` reference diagram, the caption uses 11px text and a 7×7 px `#f36000` rectangle.
+
 The diagram is an orientation aid only. Conversion documentation uses two authoritative text levels:
 
 1. a compact direction-level matrix in the README;
@@ -411,6 +413,7 @@ A v0.3 README implementation is compliant only when all of the following are tru
 - [ ] Deterministic setup commands remain present and the minimal example is reproducible without undeclared project state.
 - [ ] The README compact matrix is direction-level and links to the full member-level reference where one exists.
 - [ ] The visual diagram has an editable SVG source and a portable WebP render.
+- [ ] Any brand line inside the visual diagram uses the Engineering Mark separator rather than the middle dot.
 - [ ] Contracts and limitations disclose material byte, error, resource, performance, and platform boundaries.
 - [ ] Verification claims match the actual CI configuration and do not hide material negative boundaries.
 - [ ] The package skill is present and validated when the package ships one.
