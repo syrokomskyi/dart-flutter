@@ -1,0 +1,18 @@
+id: F-0013
+created: 2026-12-14
+session: 2026-12-13-22-41-00-7f9870
+category: tooling
+friction: After a successful adr.implement.stamp the .adr-locks directory keeps
+  the lock file plus a released marker file untracked forever by design,
+  surfacing as permanent dirt in every clean-tree check and forcing per-session
+  classification of whether to commit, ignore, or delete them.
+signature: stamp lock terminal residue pollutes worktree
+measure: "Define and implement the terminal disposition of released stamp locks
+  in Forge: auto-clean on successful stamp, or a documented gitignore contract,
+  so clean-tree checks stay meaningful."
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-14

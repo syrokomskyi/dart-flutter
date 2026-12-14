@@ -1,0 +1,24 @@
+id: F-0009
+created: 2026-12-14
+session: 2026-12-13-22-41-00-7f9870
+category: tooling
+friction: "adr.implement.stamp refused with EVIDENCE-REFUSED/ADR-IMP-04 for
+  hours although the ADR file was genuinely clean: on Windows the verifier pins
+  a named temp copy of the git index, git status opportunistically refreshes
+  that copy, and the armed window watch misreads the verifier's own write as
+  foreign surface mutation. The same class of self-mutation refusal hit
+  friction.add id reservation (own lock heartbeat counted as foreign) and
+  docs.archive bookkeeping. Diagnosis required deep source archaeology in
+  implement-stamp.js and verifier-git.js plus sterile-clone control probes."
+signature: windows evidence verifier self-mutation false positive
+measure: "Fix verifier-git on Windows: pin the held index with fd/inode
+  semantics or suppress the opportunistic refresh inside evidence reads (e.g.
+  set GIT_OPTIONAL_LOCKS=0 in the verifier's own child env), and never count
+  self-inflicted writes (held index copy refresh, own lock heartbeats) as
+  foreign mutation."
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-14

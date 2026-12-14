@@ -1,0 +1,18 @@
+id: F-0019
+created: 2026-12-14
+session: 2026-12-13-22-41-00-7f9870
+category: self
+friction: A retry loop scripted around friction.add tested the JSON field
+  status==ok while the command reports pass/fail; every successful write was
+  misread as failure, producing ten duplicate friction records that had to be
+  manually deduplicated.
+signature: unverified cli status vocabulary duplicate writes
+measure: "Rule added to AGENTS.md: verify the real status vocabulary with one
+  manual run before scripting retries, and probe the landed effect instead of
+  trusting the interpreted status."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

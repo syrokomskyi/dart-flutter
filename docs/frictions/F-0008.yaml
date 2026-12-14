@@ -1,0 +1,16 @@
+id: F-0008
+created: 2026-12-14
+session: 2026-12-13-22-41-00-7f9870
+category: self
+friction: A diagnostic linked worktree created earlier for stamp debugging was
+  left registered; the Windows topology proof could not resolve it and evidence
+  reads refused the whole repository until the worktree was manually removed.
+signature: diagnostic worktree residue blocks evidence operations
+measure: "Rule added to AGENTS.md: remove diagnostic linked worktrees
+  immediately after the probe that needed them."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14
