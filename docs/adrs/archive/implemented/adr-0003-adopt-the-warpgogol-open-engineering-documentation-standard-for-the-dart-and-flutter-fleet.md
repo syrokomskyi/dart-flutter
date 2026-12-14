@@ -63,6 +63,12 @@ The operator directed that the middle dot in the opening and closing brand lines
 
 This supersedes the v0.3.0 treatment of the mark as an optional prefix that preserved the textual middle-dot signature. The linked text, link target, capitalization, registered sign, and lowercase `open engineering` suffix remain fixed.
 
+## Amendment 2026-12-14 — v0.3.3 Fresher fleet rollout
+
+The operator directed rollout of the accepted README standard beyond the `flutter_image_converter` reference product. The specification is therefore amended to version 0.3.3. The mechanical rollout scope is the inventory of Dart and Flutter products that had product-specific Fresher overlays in `dart_flutter_fresher` at rollout time; products outside that inventory still require overlays or equivalent generated inputs before adoption.
+
+This amendment supersedes the earlier pilot-scope exclusion of mass rollout only for that Fresher-maintained inventory. Fresher core remains unchanged, generated README maintenance remains template-first, and the fixed verbatim reference identity strings are not altered by the rollout.
+
 ## Justification
 
 The README is treated as an engineering interface for developer-consumers rather than as a personal project page. This favors exact capability statements, reproducible quick starts, complete compatibility information, and evidence-backed verification claims over decorative branding. The standard still preserves a restrained Warpgogol identity through the top imprint, the fixed closing signature, and a useful conversion map, but these elements must not compete with practical documentation.

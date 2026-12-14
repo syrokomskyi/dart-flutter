@@ -1,7 +1,7 @@
 # Warpgogol README Standard
 
 Status: accepted  
-Version: 0.3.2  
+Version: 0.3.3  
 Applies to: Dart and Flutter packages in the Warpgogol product fleet  
 Reference implementation: `flutter_image_converter`  
 Decision record: ADR-0003
@@ -35,7 +35,7 @@ This standard covers the human-facing documentation surface:
 
 The current migration does **not** cover repository or process configuration files such as `CODEOWNERS`, markdownlint configuration, pull-request templates, editor settings, or CI implementation details beyond the verification claims made in documentation.
 
-The v0.3 implementation is limited to `flutter_image_converter` as the reference product. Mass rollout to the rest of the fleet is a separate workstream.
+The v0.3 implementation initially used `flutter_image_converter` as the reference product. Version 0.3.3 extends the implementation to the Dart and Flutter products that had product-specific Fresher overlays in `dart_flutter_fresher` at rollout time. Products outside that Fresher overlay inventory remain outside the mechanical rollout until they receive overlays or equivalent generated inputs.
 
 ## 4. Generation authority
 
@@ -71,7 +71,7 @@ For `flutter_image_converter`, the capability-map heading is `Conversion map`. O
 
 Sections that genuinely do not apply to a product may be omitted only when the omission does not hide a material limitation. `Contracts and limitations` replaces the narrower v0.2 `Platform notes and limitations` heading because byte contracts, resource ownership, error behavior, and performance boundaries are not platform notes.
 
-During migration, generic Fresher defaults may preserve the v0.2 layout for products that have not explicitly adopted the v0.3 composition. That is a rollout safeguard, not evidence of v0.3 compliance.
+As of v0.3.3, products mechanically maintained through `dart_flutter_fresher` use the v0.3 composition. New products entering that maintenance system **MUST** adopt the composition through Fresher inputs rather than manual README edits; products outside the Fresher overlay inventory remain outside the mechanical rollout.
 
 ## 6. First screen
 
@@ -292,6 +292,8 @@ A compliant README **SHOULD** contain a short `Verification` section describing 
 
 The section **MUST NOT** claim that these checks pass unless CI is actually configured to run them. It **MUST NOT** claim platform-specific behavior that has not been tested.
 
+For fleet products, the verification text **MUST** describe the workflow that actually exists rather than copying the reference implementation. The current generated baseline is Dart stable on Ubuntu for pure Dart packages and Flutter stable across Ubuntu, macOS, and Windows for Flutter packages. Product-specific workflow differences override those baselines.
+
 When material to consumer trust, the section **SHOULD** also state the negative verification boundary. For the current `flutter_image_converter` implementation, the README explicitly states that CI does not run Android, iOS, or web runtime tests, does not measure coverage, and does not test the lower Dart SDK bound or a minimum Flutter version. Live workflow runs are the evidence source; immutable timestamps and durations are not copied into the README.
 
 ## 11. Package-shipped AI skill
@@ -365,10 +367,10 @@ The Engineering Mark described in §6.2 is the separator before `open engineerin
 
 ## 15. Current implementation scope boundary
 
-The v0.3 `flutter_image_converter` pilot includes:
+The v0.3 `flutter_image_converter` reference implementation includes:
 
 - reference README generation through `dart_flutter_fresher` templates;
-- composition-scoped template inputs that preserve the previous default layout for products that have not adopted v0.3;
+- composition-scoped template inputs;
 - opening tagline and API fingerprint;
 - a self-contained deterministic quick start;
 - fenced agent prompts with acceptance criteria;
@@ -383,10 +385,18 @@ The v0.3 `flutter_image_converter` pilot includes:
 - CI on Flutter stable across Ubuntu, macOS, and Windows;
 - migration of the human-facing template documents listed in section 3.
 
-The v0.3 pilot excludes:
+The v0.3.3 fleet rollout includes:
 
-- publishing a new version to pub.dev;
-- mass rollout to other products;
+- generalized v0.3 composition for the Dart and Flutter products that had product-specific Fresher overlays at rollout time;
+- product-specific API fingerprints, recipe prompts, capability statements, contracts, import blocks, and deterministic quick-start examples;
+- the repository-owned Engineering Mark in each rolled-out product;
+- per-product generated README commits;
+- no Fresher core change.
+
+The v0.3 implementation still excludes:
+
+- publishing new versions to pub.dev;
+- mechanical rollout to products outside the Fresher overlay inventory;
 - image lifecycle or resource-management code fixes;
 - reproduction tests for the externally reported image lifecycle defects;
 - verification of minimum Dart or Flutter versions;
@@ -411,8 +421,8 @@ A v0.3 README implementation is compliant only when all of the following are tru
 - [ ] `For coding agents` appears inside quick start before deterministic setup.
 - [ ] Copyable AI-agent prompts use fenced `text` blocks, purpose captions, and acceptance criteria.
 - [ ] Deterministic setup commands remain present and the minimal example is reproducible without undeclared project state.
-- [ ] The README compact matrix is direction-level and links to the full member-level reference where one exists.
-- [ ] The visual diagram has an editable SVG source and a portable WebP render.
+- [ ] For conversion packages, the README compact matrix is direction-level and links to the full member-level reference where one exists.
+- [ ] When the product uses a visual diagram, the diagram has an editable SVG source and a portable WebP render.
 - [ ] Any brand line inside the visual diagram uses the Engineering Mark separator rather than the middle dot.
 - [ ] Contracts and limitations disclose material byte, error, resource, performance, and platform boundaries.
 - [ ] Verification claims match the actual CI configuration and do not hide material negative boundaries.
@@ -426,7 +436,7 @@ A v0.3 README implementation is compliant only when all of the following are tru
 
 This specification may evolve when:
 
-- a second package implementation exposes missing generality in the standard;
+- fleet implementations expose missing generality in the standard;
 - Warpgogol adopts a verification-evidence registry;
 - coverage measurement becomes enforced fleet-wide;
 - GitHub repository migration changes canonical links;

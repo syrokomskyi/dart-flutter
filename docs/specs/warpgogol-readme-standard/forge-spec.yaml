@@ -1,11 +1,11 @@
 schema: forge/spec@1
 id: warpgogol-readme-standard
 title: Warpgogol README Standard
-version: 0.3.2
+version: 0.3.3
 status: accepted
 reviewers:
   - human:signmotion
-sourceNote: authored in-repo from the operator-approved grilling record for ADR-0003; amended through operator-approved flutter_image_converter README pilot iterations
+sourceNote: authored in-repo from the operator-approved grilling record for ADR-0003; amended through operator-approved flutter_image_converter README pilot iterations and the operator-directed Fresher fleet rollout
 vendoredAt: 2026-12-13
 documents:
   standard: README.md
@@ -92,7 +92,11 @@ decisions:
     rationale: A few lines of real public API demonstrate the essence of the package better than decorative branding and give each product individual identity inside the shared documentation standard.
   - id: D-021
     title: The v0.3 layout is composition-scoped per product during migration
+    status: amended
+    rationale: Composition scoping was the correct pilot safeguard because it prevented accidental fleet rollout while keeping templates as the machine-applied projection of the standard. In v0.3.3 the operator authorized rollout to the Fresher-maintained inventory, so the safeguard no longer blocks products that have product-specific Fresher inputs; D-022 records the rollout scope.
+  - id: D-022
+    title: v0.3.3 rolls the standard out to Fresher-maintained fleet products
     status: accepted
-    rationale: Generic Fresher fragments preserve the previous default layout until a product explicitly adopts v0.3, preventing accidental fleet rollout while keeping templates as the machine-applied projection of the standard.
+    rationale: The operator explicitly directed rollout beyond the reference implementation. The mechanically supported scope is the inventory of Dart and Flutter products with product-specific Fresher overlays in dart_flutter_fresher at rollout time; products outside that inventory require overlays or equivalent generated inputs before adoption.
 rfcs: []
 waves: []
