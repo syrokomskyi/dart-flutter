@@ -1,0 +1,16 @@
+id: F-0037
+created: 2026-12-14
+session: 2026-12-14-18-40-00-f60af5
+category: environment
+friction: Python subprocess with a bare dart argv entry failed on Windows even
+  though dart worked in the shell, forcing a retry through the shell before
+  Fresher verification could run.
+signature: windows python subprocess misses dart shim
+measure: "Behavioral rule landed in AGENTS.md MSYS hazards: invoke dart.bat or
+  flutter.bat explicitly, or run through the shell."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

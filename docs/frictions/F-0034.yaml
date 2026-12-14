@@ -1,0 +1,17 @@
+id: F-0034
+created: 2026-12-14
+session: 2026-12-14-18-40-00-f60af5
+category: self
+friction: A foreign parallel commit landed between the original commit and git
+  commit --amend, so the amend mixed two specification lines into a foreign
+  review commit and required a no-rewrite recovery decision.
+signature: parallel head movement invalidates amend target
+measure: "Behavioral rule landed in AGENTS.md commit policy: re-verify HEAD
+  immediately before amend and prefer a new corrective commit in the shared
+  control plane."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

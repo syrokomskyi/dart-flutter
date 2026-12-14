@@ -1,0 +1,15 @@
+id: F-0036
+created: 2026-12-14
+session: 2026-12-14-18-40-00-f60af5
+category: environment
+friction: MCP Playwright refused file URLs for the local SVG, requiring a
+  temporary HTTP server and cleanup before the WebP render could be produced.
+signature: playwright file protocol blocks local asset rendering
+measure: "Behavioral rule landed in AGENTS.md documentation standard: serve
+  assets through 127.0.0.1 and screenshot the svg element."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

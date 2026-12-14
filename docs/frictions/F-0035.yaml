@@ -1,0 +1,16 @@
+id: F-0035
+created: 2026-12-14
+session: 2026-12-14-18-40-00-f60af5
+category: docs
+friction: The specification package documented ingest amendments but did not
+  state how accepted authored specs evolve, forcing reverse-engineering before
+  the v0.3.x updates.
+signature: spec evolution channel unclear
+measure: "Behavioral rule landed in AGENTS.md documentation standard: update
+  spec README, forge-spec decisions, integrity hash atomically and validate."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

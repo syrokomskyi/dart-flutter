@@ -1,0 +1,17 @@
+id: F-0038
+created: 2026-12-14
+session: 2026-12-14-18-40-00-f60af5
+category: self
+friction: The first v0.3.0 draft described the Engineering Mark as transparent
+  even though the actual PNG was opaque, requiring a specification correction
+  after mechanical inspection.
+signature: unverified visual asset property enters normative spec
+measure: "Behavioral rule landed in AGENTS.md documentation standard: inspect
+  dimensions, color, alpha, bytes, and generated render before codifying visual
+  asset constraints."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14
