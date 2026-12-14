@@ -307,6 +307,7 @@ In the creative register, the agent commits changes automatically after each com
 - **Auto-commit does not skip verification** — the agent still runs typecheck/build before committing. Auto-commit means the agent does not ask for permission, not that it skips quality checks.
 - **Auto-commit does not fire in companion mode** — companion mode is pure creative exploration without code changes, so there is nothing to commit.
 - **Auto-commit applies to forge projects** (bootstrapped projects using `forge project.create` or `forge business.create`).
+- In this multi-agent control plane, commit instruction-layer edits immediately after making them. Leaving them dirty even briefly lets a parallel session sweep them into an unrelated commit; if that happens, verify the content in HEAD and record the ownership anomaly rather than reverting the foreign commit.
 
 <!-- forge:end behavioral-layer -->
 
@@ -386,7 +387,7 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 
 - Before implementing a delayed cross-product plan, re-read the current product repositories and compare them with the handoff/spec assumptions. Parallel or operator-driven product commits may land after exploration; treat prior file-state summaries as leads, not current truth.
 - Pure-Dart ports of Flutter engine sources are derivative distributions: vendor the full Flutter BSD license text in the product, preserve the Flutter Authors copyright header in every derived source file, and make generated package documentation distinguish the product license from the adapted Flutter license.
-- When validating a pure-Dart `dart:ui` mirror, use a scratch Flutter test harness outside the committed package surface to compare behavior against the real `dart:ui`; do not add a Flutter SDK dependency to the pure-Dart package merely for parity verification.
+- When validating a pure-Dart `dart:ui` mirror, use a scratch Flutter test harness outside the committed package surface to compare behavior against the real `dart:ui`; do not add a Flutter SDK dependency to the pure-Dart package merely for parity verification. Compare semantic observables inside each library's own type system — raw `hashCode` values, enum object identity, and private runtime helpers are not valid cross-library equality assertions.
 
 ## Dart/Flutter documentation standard
 
@@ -401,3 +402,5 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - Git pathspecs containing `+` directories (the fresher overlay layout) can be distorted by MSYS argument conversion when passed to `git add`/`git commit` pathspecs. If a correct path is rejected, retry with `MSYS_NO_PATHCONV=1` and quote the pathspec; verify staged content with `git status` rather than assuming the add landed.
 - Compose multi-file or multi-part content writes through a single python script file (written with the write tool, then executed once) — never chains of inline heredocs in one shell command. Inline composition fails silently: stray text inside a heredoc body or a mistyped delimiter corrupts every following write in the same command, and the corruption surfaces as inexplicable syntax errors in the written files. Re-verify landed content after writing, as with any MSYS write.
 - `python3` does not exist on Windows git-bash — a `python3 ... || python ...` fallback chain does not fall back cleanly: the first failure can hand the script to an interactive REPL that consumes stdin and loops errors indefinitely. Use `python` directly and probe `--version` once per session if unsure.
+- Python invoked from git-bash is still a Windows program: it does not understand MSYS `/c/...` paths, bare backslashes in embedded source are escape sequences, and stdout may be cp1252. Use `C:/...` paths or forward slashes, prefer raw strings for Windows paths, and call `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` before printing non-ASCII diagnostics.
+- After any scripted multi-file source transformation, inspect `git diff --stat` plus line counts before continuing. Treat disproportionate deletion as transformation corruption, restore from git, and reapply with a narrower script; a zero exit code proves only that the script ran, not that it preserved content.
