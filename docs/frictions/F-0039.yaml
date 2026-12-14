@@ -1,0 +1,18 @@
+id: F-0039
+created: 2026-12-14
+session: 2026-12-14-18-40-00-f60af5
+category: environment
+friction: The pushed documentation-assets commit produced a failing CI run
+  because the macOS job was cancelled after about fifteen minutes without
+  executing steps while Ubuntu and Windows passed, repeating the macOS queue
+  pattern and forcing manual interpretation of the badge state.
+signature: github macos job cancelled before runner start
+measure: Investigate the generated workflow macOS runner label and cancellation
+  behavior in
+  products/dart_flutter_fresher/flutter/+/.github/workflows/flutter-ci.yml; make
+  macOS execution deterministic or document explicit rerun criteria.
+measureKind: code-change
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-14
