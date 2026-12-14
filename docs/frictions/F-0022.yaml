@@ -1,0 +1,19 @@
+id: F-0022
+created: 2026-12-14
+session: 2026-12-14-15-20-00-f7b6bb
+category: self
+friction: "Composing multi-file content as chains of inline bash heredocs
+  corrupted writes twice in one session: stray text inside a heredoc body
+  mangled a partial, and a complex python heredoc failed mid-write with a
+  truncated-token syntax error; each failure cost detection and rewrite
+  round-trips."
+signature: inline heredoc composition corrupts multi-part writes
+measure: "Behavioral rule landed in AGENTS.md section 'MSYS shell hazards on
+  Windows': compose multi-part writes through a single script file, never inline
+  heredoc chains; no python3 fallback chains on Windows."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

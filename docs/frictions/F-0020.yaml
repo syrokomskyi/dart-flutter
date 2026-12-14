@@ -9,8 +9,9 @@ signature: msys utf8 corrupts console display and heredoc writes
 measure: "Behavioral rule landed in AGENTS.md section 'MSYS shell hazards on
   Windows': verify bytes programmatically, write non-ASCII via write tool or
   python, re-verify landed byte counts."
+measureKind: docs-rule
 artifacts:
   - AGENTS.md
 status: addressed
-recurrences: 0
+recurrences: 1
 lastSeen: 2026-12-14

@@ -9,6 +9,7 @@ signature: msys path conversion distorts plus-directory git pathspecs
 measure: "Behavioral rule landed in AGENTS.md section 'MSYS shell hazards on
   Windows': retry with MSYS_NO_PATHCONV=1, quote pathspecs, verify staged
   content via git status."
+measureKind: docs-rule
 artifacts:
   - AGENTS.md
 status: addressed

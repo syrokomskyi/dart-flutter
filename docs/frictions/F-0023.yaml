@@ -1,0 +1,18 @@
+id: F-0023
+created: 2026-12-14
+session: 2026-12-14-15-20-00-f7b6bb
+category: tooling
+friction: A fresher --no-changes verification sweep over the fleet deleted
+  pubspec.lock in id_gen as a documented-but-surprising side effect; the dry run
+  is meant to be read-only, and the deletion surfaced only in a manual
+  post-sweep audit.
+signature: fresher dry run deletes product lockfiles
+measure: "Behavioral rule landed in AGENTS.md fleet verification section: after
+  any fresher dry-run sweep, audit git status across products for lockfile
+  deletions and restore them before reporting."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14
