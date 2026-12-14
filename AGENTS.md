@@ -347,6 +347,15 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 <!-- forge:custom -->
 <!-- Add workspace-specific guidance below this line. Everything below is preserved on regeneration. -->
 
+## Fleet verification harness pitfalls (learned 2026-12)
+
+- `pub` is not on PATH in git-bash on Windows; always use `dart pub get`. Silent `pub get` failures inside sweeps produce stale-resolution analysis — false cleans and false residuals.
+- Target list files written by Python on Windows carry CRLF; strip CR bytes before using them in bash loops (sed -i 's/\r$//'). A trailing CR in a target name makes the directory-exists check fail silently and skips analysis entirely while still writing progress markers.
+- `dart analyze` issue lines have inconsistent leading whitespace by severity; capture with flexible leading whitespace and merge stdout+stderr (2>&1).
+- Never run parallel `dart fix` over overlapping package roots (e.g. a product root and its nested packages in different workers) — concurrent edits concatenate tokens and duplicate imports. Shard strictly by product and serialize within a product.
+- `dart fix` removal of unused or unnecessary imports is unreliable for extension-only imports (e.g. json_dart, device_extension) — the analyzer does not track extension usage through re-exports correctly. Audit every removed import against actual extension usage before accepting.
+- Flutter 3.50 split material/cupertino into material_ui/cupertino_ui packages as nominally distinct copies. Types like ThemeData are not interchangeable across the boundary; packages compiled against legacy flutter/material.dart (e.g. flutter_markdown) need core-type-only adapters (TextTheme/Color cross freely) until the ecosystem migrates.
+
 ## Cross-product implementation baselines
 
 - Before implementing a delayed cross-product plan, re-read the current product repositories and compare them with the handoff/spec assumptions. Parallel or operator-driven product commits may land after exploration; treat prior file-state summaries as leads, not current truth.

@@ -5,11 +5,6 @@ products:
     remote: git@github.com:syrokomskyi/wfile.git
     profile: forge-shell
     status: active
-  - id: stagexl_spine
-    path: products/stagexl_spine
-    remote: git@github.com:syrokomskyi/StageXL_Spine.git
-    profile: forge-shell
-    status: active
   - id: a_ction
     path: products/a_ction
     remote: git@github.com:syrokomskyi/a_ction.git
@@ -190,19 +185,9 @@ products:
     remote: git@github.com:syrokomskyi/sportfun.git
     profile: forge-shell
     status: active
-  - id: spritewidget
-    path: products/spritewidget
-    remote: git@github.com:syrokomskyi/spritewidget.git
-    profile: forge-shell
-    status: active
   - id: stacked_card_carousel
     path: products/stacked_card_carousel
     remote: git@github.com:syrokomskyi/stacked_card_carousel.git
-    profile: forge-shell
-    status: active
-  - id: subject_chat
-    path: products/subject_chat
-    remote: git@github.com:syrokomskyi/subject_chat.git
     profile: forge-shell
     status: active
   - id: theater
