@@ -1,7 +1,7 @@
 # Warpgogol README Standard
 
-Status: authored draft  
-Version: 0.1.0  
+Status: accepted  
+Version: 0.3.0  
 Applies to: Dart and Flutter packages in the Warpgogol product fleet  
 Reference implementation: `flutter_image_converter`  
 Decision record: ADR-0003
@@ -33,9 +33,9 @@ This standard covers the human-facing documentation surface:
 - `CODE_OF_CONDUCT.md`
 - `example/README.md`
 
-The first migration does **not** cover repository or process configuration files such as `CODEOWNERS`, markdownlint configuration, pull-request templates, editor settings, or CI implementation details beyond the verification claims made in documentation.
+The current migration does **not** cover repository or process configuration files such as `CODEOWNERS`, markdownlint configuration, pull-request templates, editor settings, or CI implementation details beyond the verification claims made in documentation.
 
-The first implementation is limited to `flutter_image_converter` as the reference product. Mass rollout to the rest of the fleet is a separate workstream.
+The v0.3 implementation is limited to `flutter_image_converter` as the reference product. Mass rollout to the rest of the fleet is a separate workstream.
 
 ## 4. Generation authority
 
@@ -48,25 +48,30 @@ The first implementation is limited to `flutter_image_converter` as the referenc
 
 ## 5. Required README order
 
-A compliant README uses this order:
+A compliant v0.3 README uses this order:
 
 1. Engineering imprint
 2. Opening statement and important constraint
-3. Core badges and text links
-4. Quick start
-5. Capability or conversion map
-6. Usage
-7. Platform notes and limitations
-8. Verification
-9. Contributing
-10. Acknowledgements
-11. License and attribution
-12. Fresher provenance marker
-13. Closing signature
+3. API fingerprint
+4. Core badges and text links
+5. Quick start
+   1. For coding agents
+   2. Deterministic setup
+6. Capability or conversion map
+7. Usage
+8. Contracts and limitations
+9. Verification
+10. Contributing
+11. Acknowledgements
+12. License and attribution
+13. Fresher provenance marker
+14. Closing signature
 
 For `flutter_image_converter`, the capability-map heading is `Conversion map`. Other products may use a domain-appropriate heading, but the position in the document order is fixed.
 
-Sections that genuinely do not apply to a product may be omitted only when the omission does not hide a material limitation. For example, a package with no meaningful platform restrictions may keep `Platform notes and limitations` very short rather than inventing restrictions.
+Sections that genuinely do not apply to a product may be omitted only when the omission does not hide a material limitation. `Contracts and limitations` replaces the narrower v0.2 `Platform notes and limitations` heading because byte contracts, resource ownership, error behavior, and performance boundaries are not platform notes.
+
+During migration, generic Fresher defaults may preserve the v0.2 layout for products that have not explicitly adopted the v0.3 composition. That is a rollout safeguard, not evidence of v0.3 compliance.
 
 ## 6. First screen
 
@@ -76,15 +81,33 @@ The README **MUST NOT** begin with an H1 repeating the package name. Both GitHub
 
 ### 6.2 Engineering imprint
 
-The canonical rendered form is `warpgogol® · open engineering`, where `warpgogol®` is the link text and `https://warpgogol.com` is the link target. The first line **MUST** use this exact Markdown form:
+The canonical textual form is `warpgogol® · open engineering`, where `warpgogol®` is the link text and `https://warpgogol.com` is the link target. The linked text portion **MUST** use this exact Markdown form:
 
 ```markdown
 [warpgogol®](https://warpgogol.com) · open engineering
 ```
 
+When no visual mark is used, the first line **MUST** be exactly that Markdown form.
+
+A small square Engineering Mark **MAY** immediately precede the textual imprint on the same line. For the v0.3 `flutter_image_converter` reference implementation, the mark is required in the opening and closing imprint lines. When used, the mark:
+
+- must be a repository-owned transparent PNG;
+- must use the Warpgogol marker orange `#f36000`;
+- must remain a small inline sign, not a logo, badge, cover, or banner;
+- should use empty Markdown alt text because it is decorative beside the textual brand;
+- must be referenced through an absolute `raw.githubusercontent.com` URL in generated package README files so pub.dev can render it.
+
+The mark **MUST NOT** alter the linked text, link target, middle dot, capitalization, or registered sign.
+
 ### 6.3 Opening statement
 
-The first sentence for `flutter_image_converter` **MUST** be exactly:
+For `flutter_image_converter`, the product tagline is:
+
+```markdown
+One image. Multiple representations.
+```
+
+The capability statement for `flutter_image_converter` **MUST** be exactly:
 
 ```markdown
 Convert images between `image.Image`, `ui.Image`, `widget.Image`, `ImageProvider`, and `Uint8List` with extension methods.
@@ -100,7 +123,21 @@ The opening statement **MUST** describe real implemented capabilities. It **MUST
 
 If a material constraint exists, it **MUST** appear immediately after the opening statement in one short sentence. For a Flutter-only package, the constraint should be stated directly rather than implied.
 
-### 6.4 Text links
+### 6.4 API fingerprint
+
+A v0.3 README **MUST** include an API fingerprint: a small number of lines of real package API that show the essence of the tool before the badge rows. For `flutter_image_converter`, the fingerprint is required and uses this canonical form:
+
+```dart
+final provider = AssetImage('assets/example.webp');
+
+final uiImage = await provider.uiImage;
+final pngBytes = await provider.pngUint8List;
+final widgetImage = provider.widgetImageSync;
+```
+
+The fingerprint is an orientation artifact, not a substitute for the deterministic quick start. It **MUST** use real public API members, **MUST NOT** invent convenience behavior, and **SHOULD** fit in three to five meaningful lines. It does not need to be a complete runnable program; the deterministic quick start carries the reproducibility obligation.
+
+### 6.5 Text links
 
 The first screen **SHOULD** include compact text links to the package page, API reference, repository, and license. These links are navigational aids and must not become a second badge row.
 
@@ -145,7 +182,13 @@ Coverage badges are not part of v1. They may be reconsidered only when coverage 
 
 ### 7.4 Fresher provenance exception
 
-The Fresher provenance badge is retained as an exception, but it **MUST** appear in the lower colophon zone near the closing signature. It **MUST NOT** appear in the first-screen badge rows.
+Fresher provenance remains visible because it honestly marks generated documentation and cross-promotes the maintenance tool, but it is infrastructure metadata rather than first-screen consumer evidence. It **MUST** appear only in the lower colophon zone near the closing signature and **MUST NOT** appear in the first-screen badge rows.
+
+The v0.3 canonical form is restrained text rather than a large badge:
+
+```markdown
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
+```
 
 ## 8. Quick start
 
@@ -153,32 +196,44 @@ The Fresher provenance badge is retained as an exception, but it **MUST** appear
 
 A compliant quick start has two layers:
 
-1. AI-agent-assisted use
+1. For coding agents
 2. deterministic setup
 
 ### 8.1 AI-agent prompts
 
-The README **MUST** provide copyable prompts. Each prompt is a single line in the Markdown source and **MUST** be presented as a blockquote, not as a fenced code block: fenced blocks render with horizontal scrolling on GitHub and pub.dev, while a blockquote wraps visually and copying still yields the original single-line prompt. Each prompt **MUST** be preceded by a short caption stating its purpose, because the two prompts otherwise read as near-duplicates. Prompts **MUST NOT** assume files or project state that the user has not declared. They should refer to an existing asset or explicitly permit the agent to make required project changes.
+The README **MUST** provide copyable prompts under a `For coding agents` heading inside `Quick start`, before deterministic setup. Each prompt **MUST** be preceded by a short caption stating its purpose. Prompts **MUST** be fenced `text` blocks so supporting platforms expose their normal code-copy affordance. A prompt may be multi-line when that improves clarity.
+
+A compliant prompt contains both the task and acceptance criteria. At minimum, integration prompts should require the agent to inspect the installed package version and public API, preserve existing behavior, handle relevant failures and resource ownership, add or update a minimal working example and relevant tests, run static analysis and tests, and report the package version, changed files, and verification results.
+
+The prompt text **MUST NOT** assume undeclared files or project state. It should refer to an existing asset or explicitly permit the agent to make required project changes.
 
 For `flutter_image_converter`, the integration prompt is fixed verbatim as:
 
 ```text
-Add the Flutter package `flutter_image_converter` to this project. Use `package:flutter_image_converter/flutter_image_converter.dart` and the package's extension methods instead of handwritten conversion glue. Create a minimal working example and make any required `pubspec.yaml` or asset changes.
+Add `flutter_image_converter` to this Flutter project.
+
+Inspect the installed package version and public API. Replace equivalent handwritten image conversions where appropriate while preserving existing behavior. Handle conversion failures and image resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
 ```
 
 The concrete recipe prompt is fixed verbatim as:
 
 ```text
-Convert an existing image asset to a `ui.Image` with `flutter_image_converter` and display it in a Flutter app. Load the asset as an `AssetImage`, await `.uiImage`, render the result, and make any required asset declarations.
+Convert an existing image asset to a `ui.Image` with `flutter_image_converter` and display it in a Flutter app.
+
+Load the asset as an `AssetImage`, await `.uiImage`, render the result, and declare the asset in `pubspec.yaml`. Handle loading failures and image resource ownership. Add or update a minimal runnable example, then run static analysis and tests. Report the changed files and verification results.
 ```
 
 These prompts are fixed inputs for the reference implementation. Other packages **MUST** follow the same two-prompt pattern: one integration prompt and one concrete recipe prompt. The integration prompt is generic; the concrete recipe prompt is package-specific and **MUST** be authored or generated individually for each package — a verbatim reuse of another package's recipe is non-compliant.
 
 ### 8.2 Deterministic setup
 
-The quick start **MUST** retain deterministic commands as a fallback and as a machine-readable anchor, including package installation, import, and a minimal working use of the package API.
+The quick start **MUST** retain deterministic commands as a fallback and as a machine-readable anchor, including package installation, imports, and a minimal working use of the package API. It appears after the agent prompts.
 
-## 9. Conversion map and authoritative matrix
+The minimal use **MUST** be reproducible without undeclared project state. If a file asset cannot be assumed, the example must use embedded bytes, generated fixture data, or another self-contained input. For `flutter_image_converter`, the canonical smoke input is the embedded one-pixel PNG byte string used in the README quick start. A following real-asset example is encouraged, but it does not replace the self-contained smoke path.
+
+## 9. Conversion map and layered conversion reference
 
 For `flutter_image_converter`, the central visual is a conversion map. Decorative covers and demo screenshots **MUST NOT** be used in the README.
 
@@ -189,23 +244,29 @@ The conversion map has two artifacts:
 
 The SVG source is the editable origin. The WebP render is the portable display artifact because pub.dev does not reliably render SVG or `<picture>` elements. Mermaid **MUST NOT** be used as the only source of the diagram because it is not portable across GitHub and pub.dev.
 
-The diagram is an orientation aid only. The exact Markdown conversion matrix is the authoritative reference.
+The diagram is an orientation aid only. Conversion documentation uses two authoritative text levels:
 
-The matrix **MUST** represent the real API surface, including:
+1. a compact direction-level matrix in the README;
+2. a full member-level conversion reference in `docs/conversions.md`.
+
+The compact README matrix describes conversion directions with `A` for an asynchronous member, `S` for a synchronous member, and `—` for identity or no conversion member. It may collapse distinct byte representations into an `encoded bytes` column when that column is explicitly defined. It **MUST NOT** be presented as the complete member-level API reference.
+
+The full conversion reference **MUST** represent the real API surface, including:
 
 - `Uint8List` conversions;
 - `List<int>` conversions where they differ from `Uint8List`;
 - synchronous variants such as `imageImageSync`, `widgetImageSync`, `imageProviderSync`, and `pngUint8ListSync` where they exist;
 - asynchronous variants where they exist;
+- raw-byte and encoded-byte distinctions;
 - unsupported or absent directions stated as absent rather than implied.
 
-The README may remain an overview and link to generated API documentation for exhaustive member-level detail, but it **MUST NOT** present an incomplete matrix as complete.
+Generated API documentation remains the authority for exact type signatures. The README, conversion reference, diagram, and package skill **MUST NOT** contradict one another.
 
 ## 10. Verification
 
 This standard does not define an automatic verification record inside the README.
 
-The following are prohibited in v1:
+The following are prohibited in this standard:
 
 - automatically generated verification tables embedded in immutable package README files;
 - Fresher core extensions for dynamic verification variables;
@@ -224,6 +285,8 @@ A compliant README **SHOULD** contain a short `Verification` section describing 
 
 The section **MUST NOT** claim that these checks pass unless CI is actually configured to run them. It **MUST NOT** claim platform-specific behavior that has not been tested.
 
+When material to consumer trust, the section **SHOULD** also state the negative verification boundary. For the current `flutter_image_converter` implementation, the README explicitly states that CI does not run Android, iOS, or web runtime tests, does not measure coverage, and does not test the lower Dart SDK bound or a minimum Flutter version. Live workflow runs are the evidence source; immutable timestamps and durations are not copied into the README.
+
 ## 11. Package-shipped AI skill
 
 The reference package **MUST** ship a package-scoped AI skill under `skills/` following the Dart package skill mechanism.
@@ -234,6 +297,8 @@ The README prompts and the shipped skill have different roles:
 
 - README prompts are copyable quick-start entry points.
 - The shipped skill is the durable package-provided agent capability.
+
+The skill **MUST NOT** become an independent source of truth for API shape. It should point to the member-level conversion reference or generated API documentation for exact API surface and should carry operational rules: input selection, byte contracts, error handling, resource ownership, performance boundaries, and verification commands.
 
 ## 12. Supporting human-facing documents
 
@@ -279,7 +344,7 @@ Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 ```
 
-The closing signature is permanent for this standard and **MUST** use exactly:
+The textual closing signature is permanent for this standard and **MUST** use exactly:
 
 ```markdown
 **Small tools. Serious engineering.**
@@ -289,26 +354,37 @@ Read the source. Run the tests. Decide for yourself.
 [warpgogol®](https://warpgogol.com) · open engineering
 ```
 
-The closing signature **MUST NOT** be localized, expanded, or decorated with emoji.
+When the Engineering Mark described in §6.2 is used, it may immediately precede the final brand line in the opening and closing imprint positions. The mark does not change the required textual signature. The closing signature **MUST NOT** otherwise be localized, expanded, decorated with emoji, or replaced by a larger logo.
 
-## 15. First-implementation scope boundary
+## 15. Current implementation scope boundary
 
-The first implementation workstream includes:
+The v0.3 `flutter_image_converter` pilot includes:
 
 - reference README generation through `dart_flutter_fresher` templates;
+- composition-scoped template inputs that preserve the previous default layout for products that have not adopted v0.3;
+- opening tagline and API fingerprint;
+- a self-contained deterministic quick start;
+- fenced agent prompts with acceptance criteria;
 - conversion-map SVG source and WebP render;
-- complete conversion matrix including `List<int>` and synchronous variants;
+- a compact direction-level README matrix plus the full `docs/conversions.md` member-level reference;
+- explicit byte, static-dispatch, performance, error, timeout/cancellation, and resource-ownership contracts;
+- the inline Warpgogol Engineering Mark;
+- plain-text Fresher provenance;
 - package-shipped AI skill under `skills/`;
 - `skills_lint` validation in CI;
 - correction of inaccurate `pubspec.yaml` metadata;
 - CI on Flutter stable across Ubuntu, macOS, and Windows;
 - migration of the human-facing template documents listed in section 3.
 
-The first implementation workstream excludes:
+The v0.3 pilot excludes:
 
 - publishing a new version to pub.dev;
 - mass rollout to other products;
+- image lifecycle or resource-management code fixes;
+- reproduction tests for the externally reported image lifecycle defects;
+- verification of minimum Dart or Flutter versions;
 - GitHub repository or organization migration;
+- GitHub About, CHANGELOG, and pub.dev metadata synchronization beyond the existing accurate `pubspec.yaml` description;
 - Fresher core changes;
 - automatic verification records;
 - package renames;
@@ -316,23 +392,26 @@ The first implementation workstream excludes:
 
 ## 16. Compliance checklist
 
-A README implementation is compliant only when all of the following are true:
+A v0.3 README implementation is compliant only when all of the following are true:
 
 - [ ] It does not open with a package-name H1.
-- [ ] The first line is the required engineering imprint.
+- [ ] The first line carries the required textual engineering imprint, with the Engineering Mark prepended when the product adopts the mark.
 - [ ] The opening statement is accurate and does not advertise removed capabilities.
+- [ ] An API fingerprint is present.
 - [ ] Core badges are limited to pub version, CI status, and pub points.
 - [ ] Prohibited vanity and decorative badges are absent.
 - [ ] Quick start appears before the capability or conversion map.
-- [ ] Copyable AI-agent prompts are present.
-- [ ] Deterministic setup commands remain present.
-- [ ] The conversion or capability matrix is complete for the documented API categories.
+- [ ] `For coding agents` appears inside quick start before deterministic setup.
+- [ ] Copyable AI-agent prompts use fenced `text` blocks, purpose captions, and acceptance criteria.
+- [ ] Deterministic setup commands remain present and the minimal example is reproducible without undeclared project state.
+- [ ] The README compact matrix is direction-level and links to the full member-level reference where one exists.
 - [ ] The visual diagram has an editable SVG source and a portable WebP render.
-- [ ] Verification claims match the actual CI configuration.
+- [ ] Contracts and limitations disclose material byte, error, resource, performance, and platform boundaries.
+- [ ] Verification claims match the actual CI configuration and do not hide material negative boundaries.
 - [ ] The package skill is present and validated when the package ships one.
 - [ ] Attribution uses the fixed original-author/current-maintainer form.
 - [ ] The Fresher provenance marker appears only in the lower colophon zone.
-- [ ] The closing signature is verbatim.
+- [ ] The closing signature text is verbatim, apart from the permitted Engineering Mark placement.
 - [ ] No emoji are used.
 
 ## 17. Evolution

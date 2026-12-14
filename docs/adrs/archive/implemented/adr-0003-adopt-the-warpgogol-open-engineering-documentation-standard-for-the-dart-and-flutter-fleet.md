@@ -42,6 +42,21 @@ Adopt the Warpgogol Open Engineering documentation standard as the workspace-lev
 - The first implementation workstream is limited to the reference README, conversion-map assets, a complete conversion matrix, a package-shipped AI skill validated by `skills_lint`, corrected package metadata, and CI on Flutter stable across Ubuntu, macOS, and Windows.
 - The first implementation explicitly excludes pub.dev publication, mass fleet rollout, GitHub repository migration, Fresher core changes, automatic verification records, package renames, and import-path changes.
 
+## Amendment 2026-12-14 — v0.3 README pilot
+
+The operator accepted the external documentation-review pilot for `flutter_image_converter` and directed that the specification and this ADR be updated. `docs/specs/warpgogol-readme-standard/` version 0.3.0 is therefore the current normative projection of this decision. The v0.2 prompt and first-screen details in the original implementation are superseded as follows:
+
+- The first screen includes a product-specific API fingerprint: several lines of real public API that demonstrate the essence of the package without becoming a decorative cover.
+- Inside `Quick start`, `For coding agents` precedes deterministic setup. Agent prompts are fenced `text` blocks, may be multi-line, and must carry acceptance criteria covering API inspection, behavior preservation, failure and resource-ownership handling, tests, static analysis, and reporting.
+- The deterministic quick start must be reproducible without undeclared project state; the reference implementation uses an embedded one-pixel PNG smoke input before the practical asset example.
+- Conversion documentation is layered: the README carries a compact direction-level matrix, while `docs/conversions.md` carries the full member-level reference. Generated API documentation remains the exact signature authority.
+- The limitations section is broadened to `Contracts and limitations` so byte contracts, static extension dispatch, performance boundaries, error behavior, timeout/cancellation boundaries, and `ui.Image` ownership can be documented directly.
+- The Warpgogol Engineering Mark — a small square in marker orange `#f36000` — may immediately precede the opening and closing brand lines. The textual signature `[warpgogol®](https://warpgogol.com) · open engineering` remains fixed verbatim.
+- Fresher provenance remains visible but is reduced to restrained colophon text rather than a large badge.
+- Fresher core remains unchanged. The v0.3 layout is projected through composable template fragments; generic defaults preserve the previous layout for products that have not explicitly adopted v0.3.
+
+The pilot implementation remains limited to `flutter_image_converter`. Fleet rollout, pub.dev republication, GitHub organization migration, image lifecycle code fixes, reproduction tests for externally reported lifecycle defects, minimum Dart/Flutter version verification, and broader publication-metadata synchronization remain separate workstreams.
+
 ## Justification
 
 The README is treated as an engineering interface for developer-consumers rather than as a personal project page. This favors exact capability statements, reproducible quick starts, complete compatibility information, and evidence-backed verification claims over decorative branding. The standard still preserves a restrained Warpgogol identity through the top imprint, the fixed closing signature, and a useful conversion map, but these elements must not compete with practical documentation.
