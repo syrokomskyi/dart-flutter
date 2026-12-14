@@ -389,3 +389,9 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - ADR-0003 and `docs/specs/warpgogol-readme-standard/README.md` govern package README files and the supporting human-facing documents for Dart/Flutter products.
 - Treat generated product documentation as template-owned: change `products/dart_flutter_fresher` inputs and re-apply Fresher instead of hand-editing generated README or supporting-document instances.
 - The generated `.github/workflows/flutter-ci.yml` is template-owned the same way (flutter-level overlay `flutter/+/.github/workflows/`). Documentation freshness before publishing is a local ritual, not CI enforcement: regenerate through fresher and commit any diff before `dart pub publish` (see «Before publishing a package» in `products/dart_flutter_fresher/README.md`).
+
+## MSYS shell hazards on Windows (learned 2026-12)
+
+- Never trust the MSYS/git-bash console for visual verification of non-ASCII content: correct UTF-8 bytes in a file can render as U+FFFD replacement glyphs in the console. Verify bytes programmatically (python/hexdump or a byte-length check) instead of eyeballing shell output — a false alarm here costs real round-trips.
+- Never write non-ASCII or multibyte content through shell heredocs (`cat > file <<EOF`) on MSYS: the write can silently truncate mid-file (observed 82 of 125 lines landed). Use the write tool or python with explicit UTF-8 encoding for anything beyond plain ASCII, and re-verify the landed line/byte count after writing.
+- Git pathspecs containing `+` directories (the fresher overlay layout) can be distorted by MSYS argument conversion when passed to `git add`/`git commit` pathspecs. If a correct path is rejected, retry with `MSYS_NO_PATHCONV=1` and quote the pathspec; verify staged content with `git status` rather than assuming the add landed.

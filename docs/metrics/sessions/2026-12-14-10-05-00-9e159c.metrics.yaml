@@ -1,0 +1,14 @@
+sessionId: 2026-12-14-10-05-00-9e159c
+generatedAt: 2026-12-14T14:31:22.942Z
+date: 2026-12-14T09:05:00.000Z
+durationMs: 19260000
+approximateDurations: true
+documents: []
+skills:
+  - skill: fo-session-retro
+    approximateDurationMs: 0
+insights: null
+commits:
+  - 0908fd8
+  - bc9fb19
+  - 868beb3

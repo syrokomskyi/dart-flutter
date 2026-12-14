@@ -4,15 +4,16 @@ Curated project context (RFC-0664). This file is versioned — daily logs in `da
 
 ## Current focus
 
-- Warpgogol documentation standard: ADR-0003 is `implemented` — stamped 2026-12-14T01:38Z against implementation commit `5d7a352`, stamp commit `92b7354`, archived at `docs/adrs/archive/implemented/`. Queue `docs/queues/session-20261213-2241.yaml` validated `pass` with `next: none`; the pipeline is closed.
-- `products/flutter_image_converter` is the reference implementation (25 tests pass, `skills_lint` valid, two review rounds — second verdict approved). Template ownership lives in `products/dart_flutter_fresher`: change template inputs and re-apply Fresher, never hand-edit generated instances.
-- Deliberately deferred by operator constraint (still NOT done): pub.dev publication, fleet-wide rollout, GitHub organization migration, Fresher core modification, automatic verification record, package rename/import-path change.
-- Spec `warpgogol-readme-standard` remains `vendored`.
+- Warpgogol documentation standard: ADR-0003 `implemented` and archived; the spec was amended to v0.2.0 on 2026-12-14 (unified signature `[warpgogol®](https://warpgogol.com) · open engineering`, captioned single-line blockquote prompts, per-package concrete recipe MUST — decisions D-018/D-019). Spec remains `vendored`.
+- `products/flutter_image_converter` is the compliant reference instance; templates in `products/dart_flutter_fresher` are the single source of truth. Documentation freshness before publishing is a documented LOCAL ritual (`Before publishing a package` in the dart_flutter_fresher README) — a CI projection gate was implemented and deliberately reverted by operator decision; do not reintroduce.
+- NEXT WORKSTREAM: fleet-wide rollout, handed off at `docs/handoffs/handoff-2026-12-14-session-fleet-readme-standardization.md`. Key discovery: all overlays except flutter_image_converter use the legacy partial format (`description.md`/`root_sections.md`/`todo_list.md`) which the new template does not consume — rollout is per-product migration, not mere regeneration. Entry point: `json_dart`.
+- Deliberately deferred by operator constraint (still NOT done): pub.dev publication, GitHub organization migration, Fresher core modification, automatic verification record, package rename/import-path change.
+- Unpushed product commits as of 2026-12-14: dart_flutter_fresher `b1c911f`+`3e288c8` (net: README ritual section only), flutter_image_converter `27585df`+`8ad3c20` (net: zero).
 
 ## Decisions in flight
 
 - Whether and when spec `warpgogol-readme-standard` transitions from `vendored` to accepted/integrated status.
-- Timing and scope of a fleet-wide documentation rollout beyond `flutter_image_converter`.
+- Whether products without fresher overlays (12 of them — see handoff inventory) enter the rollout scope.
 
 ## Environment notes
 
