@@ -5,12 +5,12 @@ title: "Adopt the Warpgogol Open Engineering documentation standard for the Dart
 #   proposed → reviewing → accepted → implemented
 #   any → superseded (requires supersededBy)
 #   any → rejected
-status: accepted
+status: implemented
 scope: workspace
 decider: architecture
 createdAt: 2026-12-13
-updatedAt: 2026-12-13
-implementedAt:
+updatedAt: 2026-12-14
+implementedAt: 2026-12-14
 closedAt:
 supersedes: []
 supersededBy:
