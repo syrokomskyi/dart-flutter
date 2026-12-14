@@ -70,6 +70,18 @@ observations:
       `AwareJsonExtension.sjson` is not JSON. It returns `Map.toString()` output such as `{screen size: ...}`, which is not parseable by a JSON decoder, even though the property name and the `json_dart` import promise serialized JSON. The dependency already provides the intended `sjson` encoder extension.
     fix: >-
       Return the `json_dart` encoded representation and add a regression test that `jsonDecode(aware.sjson)` succeeds and preserves the expected keys.
+  - id: OBS-A-6
+    kind: finding
+    axis: A
+    severity: warning
+    status: open
+    location:
+      path: products/flutter_helpers/lib/src/extensions/device_extension.dart
+      line: 24
+    claim: >-
+      Both string extensions exported by the package define the same member names: `buildDeviceOrientation` and `isDeviceOrientation` exist once for `Orientation` and once for `DeviceOrientation`. Because both extensions are in scope through the package export, ordinary extension-member access is ambiguous and does not compile. The collision was confirmed by the new regression test compile errors; callers can only escape it through explicit extension application, which defeats the API's purpose.
+    fix: >-
+      Rename the `Orientation` string helpers to the non-colliding `buildOrientation`/`isOrientation` vocabulary, keep `buildDeviceOrientation`/`isDeviceOrientation` for the richer device enum, and cover both parse paths in tests.
   - id: OBS-C-1
     kind: finding
     axis: C
@@ -136,6 +148,7 @@ contractImpactSurfaces:
   - products/flutter_helpers/lib/src/extensions/size_extension.dart
   - products/flutter_helpers/lib/src/classes/aware.dart
   - products/flutter_helpers/lib/src/extensions/aware_json_extension.dart
+  - products/flutter_helpers/lib/src/extensions/device_extension.dart
   - products/flutter_helpers/lib/src/utils.dart
   - products/flutter_helpers/README.md
   - products/flutter_helpers/CHANGELOG.md
@@ -159,7 +172,7 @@ The mechanical floor is green, but important JSON/parsing contracts are either l
 
 ## Axis A — structural correctness
 
-OBS-A-1 through OBS-A-5. The central defects are contract-level: nullable JSON data is collapsed, curve serialization can silently change meaning, size parsing differs between debug and release, orientation normalization is asymmetric, and `sjson` is not valid JSON.
+OBS-A-1 through OBS-A-6. The central defects are contract-level: nullable JSON data is collapsed, curve serialization can silently change meaning, size parsing differs between debug and release, orientation normalization is asymmetric, `sjson` is not valid JSON, and the public string-orientation extension names collide.
 
 ## Axis B — DNA alignment
 
