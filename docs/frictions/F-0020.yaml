@@ -1,0 +1,16 @@
+id: F-0020
+created: 2026-12-14
+session: 2026-12-14-10-05-00-9e159c
+category: environment
+friction: MSYS console rendered correct UTF-8 file bytes as U+FFFD replacement
+  glyphs causing a false-alarm verification round-trip, and a shell heredoc
+  write of a 125-line UTF-8 handoff document silently truncated at 82 lines.
+signature: msys utf8 corrupts console display and heredoc writes
+measure: "Behavioral rule landed in AGENTS.md section 'MSYS shell hazards on
+  Windows': verify bytes programmatically, write non-ASCII via write tool or
+  python, re-verify landed byte counts."
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14

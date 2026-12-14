@@ -1,0 +1,16 @@
+id: F-0021
+created: 2026-12-14
+session: 2026-12-14-10-05-00-9e159c
+category: environment
+friction: MSYS argument conversion distorted git pathspecs containing the
+  fresher overlay '+' directories, rejecting correct paths on git add and
+  forcing a retry with path conversion disabled.
+signature: msys path conversion distorts plus-directory git pathspecs
+measure: "Behavioral rule landed in AGENTS.md section 'MSYS shell hazards on
+  Windows': retry with MSYS_NO_PATHCONV=1, quote pathspecs, verify staged
+  content via git status."
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-14
