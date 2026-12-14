@@ -388,3 +388,4 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 
 - ADR-0003 and `docs/specs/warpgogol-readme-standard/README.md` govern package README files and the supporting human-facing documents for Dart/Flutter products.
 - Treat generated product documentation as template-owned: change `products/dart_flutter_fresher` inputs and re-apply Fresher instead of hand-editing generated README or supporting-document instances.
+- The generated `.github/workflows/flutter-ci.yml` is template-owned the same way (flutter-level overlay `flutter/+/.github/workflows/`). Its `docs-projection` job regenerates the product through fresher in CI and fails on any diff — a red `docs-projection` means the product is stale against the published templates master or the templates moved without a product regeneration; fix by regenerating through fresher and committing, never by editing generated files.
