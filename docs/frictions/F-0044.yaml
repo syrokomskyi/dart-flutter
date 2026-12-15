@@ -1,0 +1,24 @@
+id: F-0044
+created: 2026-12-15
+session: 2026-12-15-13-30-00-a4df61
+category: tooling
+friction: "Evidence-verified governance commands (adr.implement.stamp,
+  docs.archive) failed for ~40 minutes in a quiet-but-shared repo: every forge
+  command in any parallel session appends telemetry to
+  .git/forge/telemetry/events and rides .git/forge/evidence-consult.lock, so
+  minute-long armed windows of the worktree-surface consult almost always span
+  foreign mutation; verdicts surface as ADR-IMP-04/archive bookkeeping refusals
+  that mask the evidence refusal. Diagnosis cost deep verifier-git forensics;
+  resolution came only from a client-side quiet-window retry loop."
+signature: evidence consults starve under multi-session telemetry lock churn
+measure: Give evidence consults a bounded quiet-window ride-out inside the
+  verifier itself (retry re-preflight while foreign churn settles, budgeted), or
+  exclude the machinery's own journal surface (.git/forge telemetry,
+  consult-lock artifacts) from the fingerprinted surface; make refusal
+  diagnostics name the contending paths. Complements F-0009 (self-mutation) —
+  this entry is the foreign-mutation dimension.
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-15

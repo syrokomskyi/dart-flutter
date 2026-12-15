@@ -10,10 +10,14 @@ friction: "Composing multi-file content as chains of inline bash heredocs
 signature: inline heredoc composition corrupts multi-part writes
 measure: "Behavioral rule landed in AGENTS.md section 'MSYS shell hazards on
   Windows': compose multi-part writes through a single script file, never inline
-  heredoc chains; no python3 fallback chains on Windows."
+  heredoc chains; no python3 fallback chains on Windows. Mechanical obligation:
+  encode the no-code-through-shell-heredoc discipline as a checklist item in
+  .agents/skills/windows-ai-tooling/SKILL.md so the rule stops depending on
+  agent memory — the recurrence happened while the rule was already written
+  down."
 measureKind: docs-rule
 artifacts:
   - AGENTS.md
-status: addressed
-recurrences: 0
-lastSeen: 2026-12-14
+status: escalated
+recurrences: 1
+lastSeen: 2026-12-15

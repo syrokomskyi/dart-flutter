@@ -1,0 +1,20 @@
+id: F-0045
+created: 2026-12-15
+session: 2026-12-15-13-30-00-a4df61
+category: self
+friction: "Diagnosing verifier-git.js by injecting log lines corrupted the
+  module twice: a statement inserted between a braceless if and its
+  single-statement body silently became the if-body, so reproveEvidenceSurface
+  returned false unconditionally in a way unrelated to the original failure —
+  costing a full restore-and-rediagnose cycle."
+signature: braceless-if injection corrupts dist control flow
+measure: "Behavioral rule landed in AGENTS.md 'Forge evidence verifier on
+  Windows': never inject between a braceless if and its body; restore pristine
+  dist files from the unpatched .pnpm copy; prefer wrap-by-rename over inline
+  injection."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-15
