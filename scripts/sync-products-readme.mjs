@@ -52,9 +52,15 @@ function loadInputs() {
   return { products: roster.products, descriptions };
 }
 
-function githubUrl(remote) {
+function githubUrl(remote, productId) {
   const ssh = /^git@github\.com:(.+)$/.exec(remote);
-  const path = ssh ? ssh[1] : remote.replace(/^https?:\/\/github\.com\//, "");
+  const https = /^https?:\/\/github\.com\/(.+)$/.exec(remote);
+  const path = (ssh ?? https)?.[1];
+  if (path === undefined) {
+    fail(
+      `remote of ${productId} is not a github.com remote: ${remote} — the table derives GitHub links and cannot render it`,
+    );
+  }
   return `https://github.com/${path.replace(/\.git$/, "")}`;
 }
 
@@ -85,7 +91,7 @@ function render({ products, descriptions }) {
     if (/[|\n\r]/.test(desc)) {
       fail(`description for ${p.id} must be a single line without pipe characters`);
     }
-    return `| [${p.id}](${githubUrl(p.remote)}) | ${desc} |`;
+    return `| [${p.id}](${githubUrl(p.remote, p.id)}) | ${desc} |`;
   });
 
   // Layout note: the leading and trailing empty strings are load-bearing.
