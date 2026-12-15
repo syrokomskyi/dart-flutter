@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0008
+contract: business-control-plane-governance
+need: "Provide a sanctioned routine Forge upgrade path under the RFC-1615 policy surface — leaf-level mutable policy grants, major-only business forgeVersion semantics, or an upgrade-aware isolated acceptance mechanism — so minor/patch runtime upgrades do not require either a mixed-weakening commit or a broad mutable grant for the whole business key."
+why: "Observed on the 11.6.1 upgrade here: correctness.gate --policy-only failed with frozen key business.forgeVersion changed after forge upgrade rewrote 11.3.1 to 11.6.1, even though enforcement consumes only the major component and forge.syncedVersion already tracks exact sync; scratch verification shows keeping the reviewed 11.3.1 baseline makes the gate pass without expanding policy authority."
+state: open

@@ -1,0 +1,23 @@
+id: F-0047
+created: 2026-12-15
+session: 2026-12-15-19-05-00-forge-upgrade
+category: tooling
+friction: "Upgrading Forge to 11.6.1 made correctness.gate --policy-only fail in
+  a clean Linux clone because forge upgrade rewrote the policy-frozen
+  business.forgeVersion key from 11.3.1 to 11.6.1. The failure is routine
+  upgrade churn rather than a real weakening: enforcement consumes only the
+  major component, forge.syncedVersion already tracks exact sync, and a mixed
+  dependency commit cannot use the isolated accept-weakening path."
+signature: forge upgrade version key trips policy gate
+measure: "Recorded the upstream capability gap in docs/outbox/OB-0008.yaml and
+  documented the local rule in AGENTS.md: keep business.forgeVersion on the
+  reviewed major baseline until upstream provides leaf-level or upgrade-aware
+  policy semantics."
+measureKind: external
+owner: forge
+artifacts:
+  - docs/outbox/OB-0008.yaml
+  - AGENTS.md
+status: open
+recurrences: 0
+lastSeen: 2026-12-15

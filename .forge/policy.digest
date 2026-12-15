@@ -1,7 +1,7 @@
 schema: forge/policy-bundle@1
-sha256: f843769fd63ceac41d9c48677e36c55051cd56688f2769f0f5fdbfea1491c2b5
+sha256: e0e7de521d3ab0bb3871b58707c754a8924e155e44f03b95c9b6a7a6362a8ed6
 attestedBy: operator:signmotion
-attestedAt: 2026-12-15T18:55:06.684Z
+attestedAt: 2026-12-15T15:54:35.444Z
 covers:
   - .forge/pinned.yaml
   - .github/CODEOWNERS
