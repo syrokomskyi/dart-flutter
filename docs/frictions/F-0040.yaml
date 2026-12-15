@@ -1,0 +1,18 @@
+id: F-0040
+created: 2026-12-15
+session: 2026-12-14-20-25-00-1db3e1
+category: process
+friction: A published fleet library fix did not reach downstream CI because the
+  consumer repo lockfile still pinned the previous hosted release; the red Linux
+  CI required a WSL reproduction and dependency archaeology before the release
+  gap became visible.
+signature: fleet dependency release leaves downstream lock pinned
+measure: "Documented in AGENTS.md: after publishing a fleet library fix, run
+  dart pub upgrade <package> in directly affected downstream repos, commit only
+  the lockfile refresh, and verify target-platform CI."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-15
