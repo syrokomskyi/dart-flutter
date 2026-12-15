@@ -1,0 +1,19 @@
+id: F-0052
+created: 2026-12-15
+session: 2026-12-15-19-05-00-forge-upgrade
+category: tooling
+friction: Every clean control-plane-only verification clone emits a
+  friction.validate warning for F-0027 because products/ are independent
+  repositories absent from the clone, turning honest verification evidence into
+  pass-with-one-warning noise that each reviewer must re-interpret.
+signature: friction validate warns on product artifacts in clean clone
+measure: Upstream validator should distinguish business-topology product
+  references that are unverifiable in a control-plane-only checkout from
+  genuinely broken artifact paths, or the friction schema should carry that
+  scoping explicitly.
+measureKind: code-change
+owner: forge
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-15

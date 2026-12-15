@@ -1,0 +1,20 @@
+id: F-0049
+created: 2026-12-15
+session: 2026-12-15-19-05-00-forge-upgrade
+category: tooling
+friction: Allocating a governance review id requires manually scanning all
+  existing reviewId fields because there is no mechanical reservation or
+  validation surface; duplicate ids REVIEW-CODE-2026-12-15-17 and -27 already
+  exist in the corpus, and an earlier session's attempt to record this very
+  friction was blocked and never registered.
+signature: review id allocation requires manual collision scan
+measure: "Upstream capability already requested in docs/outbox/OB-0001.yaml:
+  atomic shared review/governance id reservation with mechanical validation
+  before write and commit."
+measureKind: external
+owner: forge
+artifacts:
+  - docs/outbox/OB-0001.yaml
+status: open
+recurrences: 0
+lastSeen: 2026-12-15

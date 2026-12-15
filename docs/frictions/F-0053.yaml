@@ -1,0 +1,18 @@
+id: F-0053
+created: 2026-12-15
+session: 2026-12-15-19-05-00-forge-upgrade
+category: process
+friction: The curated MEMORY.md hot store reached 4048 of 4096 bytes during this
+  session's retro, forcing compression tradeoffs and making every new durable
+  memory capture a budget negotiation.
+signature: memory hot store budget exhaustion blocks capture
+measure: "Documented budget discipline in AGENTS.md memory layer section:
+  compress or promote entries through fo-knowledge-distill when approaching
+  budget instead of dropping durable knowledge; prefer daily-log routing for
+  session-local context."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-15

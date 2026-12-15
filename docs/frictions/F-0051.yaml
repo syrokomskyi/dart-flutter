@@ -1,0 +1,17 @@
+id: F-0051
+created: 2026-12-15
+session: 2026-12-15-19-05-00-forge-upgrade
+category: environment
+friction: Clean Linux verification required bootstrapping a portable Node
+  v24.14.0 tarball because the WSL system Node is v22, below Forge's >=24 engine
+  floor, costing download, checksum verification, and PATH setup before any gate
+  could run.
+signature: wsl system node too old for forge verification
+measure: "Documented in .agents/memory/MEMORY.md environment notes: the portable
+  Node location and PATH usage for future clean-clone verification."
+measureKind: docs-rule
+artifacts:
+  - .agents/memory/MEMORY.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-15

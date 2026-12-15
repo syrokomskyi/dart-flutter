@@ -1,0 +1,21 @@
+id: F-0050
+created: 2026-12-15
+session: 2026-12-15-19-05-00-forge-upgrade
+category: tooling
+friction: "Investigating the business.forgeVersion policy weakening cost a deep
+  source dive because the forge-policy workflow comment claims accepted isolated
+  weakenings can pass CI, yet no mechanism exists: the workflow never passes
+  --accept-weakening and correctness.gate fails frozen-key changes regardless of
+  trailers."
+signature: accepted weakening has no ci propagation path
+measure: "Upstream capability already requested in docs/outbox/OB-0008.yaml: a
+  sanctioned upgrade-aware or leaf-level acceptance path so routine upgrades do
+  not hit the frozen-key wall and accepted weakenings have an honest CI
+  propagation mechanism."
+measureKind: external
+owner: forge
+artifacts:
+  - docs/outbox/OB-0008.yaml
+status: open
+recurrences: 0
+lastSeen: 2026-12-15

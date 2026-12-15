@@ -1,0 +1,16 @@
+id: F-0054
+created: 2026-12-15
+session: 2026-12-15-19-05-00-forge-upgrade
+category: self
+friction: Hand-written YAML and markdown table edits repeatedly failed prettier
+  format:check on the first validation pass in this session, costing fixup
+  cycles that a write-then-format habit would have avoided.
+signature: first pass doc edits fail prettier check
+measure: "Adopt write-then-format habit: run prettier --write on edited
+  documentation immediately after bulk edits instead of discovering drift at
+  format:check."
+measureKind: docs-rule
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-15
