@@ -22,6 +22,18 @@ observations:
       `ImageProvider.uiImage` installs an `ImageStreamListener` without an error callback and never removes it. A decoding/provider failure therefore never completes the returned future: a probe with `MemoryImage([1,2,3])` timed out with `TimeoutException after 0:00:00.500000: Future not completed` instead of completing with the codec error. For cached providers the abandoned listener can also accumulate on the cached image stream across repeated conversions. The implementation additionally uses `Completer<dynamic>` and an unchecked cast rather than the type-safe image API.
     fix: >-
       Keep the resolved stream and listener in locals, use a typed completer, complete either with the first image or with the provider error/stack, and remove the listener on both success and failure. Add regression tests for invalid bytes and listener removal/single completion behavior where practical.
+  - id: OBS-A-2
+    kind: finding
+    axis: A
+    severity: observation
+    status: open
+    location:
+      path: products/flutter_image_converter/lib/src/extensions/uint8_list.dart
+      line: 11
+    claim: >-
+      Malformed byte input is reported as a generic `Exception` (`Decoder for image not found.`), and the decode-failure message contains a typo (`Can't decoded`). Bytes are external data, so callers need a stable malformed-input exception type rather than an untyped implementation artifact. The new regression test fails because the thrown value is not a `FormatException`.
+    fix: >-
+      Throw `FormatException` with accurate messages for undetectable/undecodable image bytes and cover both paths where practical.
   - id: OBS-C-1
     kind: finding
     axis: C
@@ -144,7 +156,7 @@ The static mechanical floor is green and the documentation is unusually complete
 
 ## Axis A — structural correctness
 
-OBS-A-1. The provider conversion boundary violates basic future/error resource semantics. A caller cannot reliably observe failure, and listeners are not detached.
+OBS-A-1 and OBS-A-2. The provider conversion boundary violates basic future/error resource semantics, while malformed byte input lacks a stable typed failure contract.
 
 ## Axis B — DNA alignment
 
