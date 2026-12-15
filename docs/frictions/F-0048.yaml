@@ -1,0 +1,18 @@
+id: F-0048
+created: 2026-12-15
+session: 2026-12-15-19-05-00-forge-upgrade
+category: environment
+friction: Several outbox YAML files acquired the Windows read-only attribute
+  during parallel-session activity, blocking edits; the MSYS attrib command
+  could not reliably clear it because path conversion distorted its arguments,
+  costing a long recovery detour before Python os.chmod proved reliable.
+signature: windows read-only attribute blocks edits attrib unreliable
+measure: "Documented in the AGENTS.md MSYS hazards section: probe and clear
+  Windows read-only bits with Python os.chmod instead of attrib, then re-verify
+  the write landed."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-15
