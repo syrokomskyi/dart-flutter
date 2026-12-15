@@ -18,7 +18,7 @@ while IFS= read -r gitdir; do
     output+="DIRTY: $nested_root\n$(printf '%s\n' "$nested_status" | sed 's/^/  /')\n"
     dirty=1
   fi
-done < <(find "$repo_root" -maxdepth 3 -name ".git" -type d 2>/dev/null | head -20)
+done < <(find "$repo_root" -maxdepth 3 -name ".git" -type d 2>/dev/null)
 if [ "$dirty" -eq 1 ]; then
   echo -e "$output" | head -40
   echo "---"
