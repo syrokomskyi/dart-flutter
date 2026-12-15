@@ -1,0 +1,16 @@
+id: F-0041
+created: 2026-12-15
+session: 2026-12-14-20-25-00-1db3e1
+category: self
+friction: Semantic session annotation used documentation/release as types even
+  though the session schema vocabulary is narrower; session.validate failed with
+  SES-01 and forced a correction plus an extra commit.
+signature: session type override outside schema vocabulary
+measure: Recorded the schema-valid type vocabulary and validate-before-commit
+  rule in .agents/skills/fo-session-save/fix-patterns.md.
+measureKind: docs-rule
+artifacts:
+  - .agents/skills/fo-session-save/fix-patterns.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-15
