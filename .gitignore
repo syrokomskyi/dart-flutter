@@ -14,3 +14,6 @@ products/
 
 # Forge evidence/scratch temp directories
 forge-tmp/
+
+# Forge implement-stamp locks are ephemeral local state (OB-0007)
+.adr-locks/
