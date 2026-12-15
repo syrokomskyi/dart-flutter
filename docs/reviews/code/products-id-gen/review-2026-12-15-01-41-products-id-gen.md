@@ -55,9 +55,9 @@ observations:
       path: products/id_gen/lib/src/extensions/uuid_ext.dart
       line: 60
     claim: >-
-      Automatic prefix negation is logically inconsistent. Probe evidence for `s-44030040-ca6d-43a3-9fda-0d121401f268`: `isUuidWithPrefix()` and `isNotUuidWithPrefix()` both return true. The negation helper defaults to an empty string rather than null, so it uses the explicit-prefix path instead of automatic prefix detection. The exported negative matcher inherits the defect.
+      Automatic prefix negation is logically inconsistent. Probe evidence for `s-44030040-ca6d-43a3-9fda-0d121401f268`: `isUuidWithPrefix()` and `isNotUuidWithPrefix()` both return true. The negation helper defaults to an empty string rather than null, so it uses the explicit-prefix path instead of automatic prefix detection. The exported negative matchers additionally use `item! is String` where `item is! String` was intended, making them match every string.
     fix: >-
-      Pass a null prefix through automatic detection in the negation helper and add direct plus matcher-level regression coverage.
+      Pass a null prefix through automatic detection in the negation helper, correct the negative matcher type tests, and add direct plus matcher-level regression coverage.
   - id: OBS-C-1
     kind: finding
     axis: C
