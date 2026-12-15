@@ -382,6 +382,10 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - Workaround that does not weaken the check: run the unmodified CLI with `TMP`/`TEMP` pointing at a dedicated NTFS directory carrying an inherited deny-delete ACE (`icacls <dir> /deny <user>:(OI)(CI)(DE,DC)`; in git-bash write `//deny` or use cmd — leading slashes get path-mangled). The refresh unlink then fails harmlessly and the watch sees no mutation. Verify once with a dirty-control probe that genuine modifications are still detected.
 - Remove diagnostic linked worktrees (`git worktree add`) immediately after the probe that needed them: the topology proof cannot resolve them on Windows slash-mismatch and evidence reads then refuse the whole repository. Confirm the worktree is clean, then `git worktree remove <path>`.
 
+## Review evidence discipline
+
+- A persisted review declaring `findingsSchema: forge/review-findings@1` is machine evidence, not prose. Validate its enums before committing or relying on it: `observations[].status` must be `open`, `resolved`, `disputed`, or `waived` (never `fixed`), and `blockLevel` must be `pass`, `warning`, `soft-block`, or `hard-block` (never `observation`). A schema-invalid approval is not push evidence; write a corrected create-only follow-up review instead of editing immutable reports.
+
 ## Scripting against forge CLI output
 
 - Before writing retry or detection logic around `pnpm exec forge ... --json`, verify the command's real status vocabulary with one manual run — forge commands report `status: pass`/`fail`, not `ok`/`error`. A wrong success predicate turns a retry loop into a duplicate-write loop (F-0019); after any retried write, probe the landed effect (read the registry or target file) instead of trusting the interpreted status.
