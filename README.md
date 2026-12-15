@@ -5,8 +5,10 @@ Business control plane for the Warpgogol fleet of Dart and Flutter packages, gov
 ## Products
 
 <!-- forge:products-table -->
+
 The fleet — 32 managed products, each an independent repository:
 
+<!-- prettier-ignore -->
 | Product | Description |
 | --- | --- |
 | [ai_gen](https://github.com/syrokomskyi/ai_gen) | Generates names, images, geo, colors, people, and animals by querying AI — or deterministic fakes |
@@ -41,6 +43,7 @@ The fleet — 32 managed products, each an independent repository:
 | [uni_color_name](https://github.com/syrokomskyi/uni_color_name) | Identifies colors by name and vice versa — over 1000 names with fuzzy search |
 | [uni_color_palette](https://github.com/syrokomskyi/uni_color_palette) | Color palettes with original sources — Pantone, RAL, Zeplin, Commodore 64, and more |
 | [wfile](https://github.com/syrokomskyi/wfile) | Reads and writes JSON, image, text, binary, and XML files with one-line calls |
+
 <!-- /forge:products-table -->
 
 ## Prerequisites

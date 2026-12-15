@@ -88,12 +88,22 @@ function render({ products, descriptions }) {
     return `| [${p.id}](${githubUrl(p.remote)}) | ${desc} |`;
   });
 
+  // Layout note: the leading and trailing empty strings are load-bearing.
+  // They make the zone byte-identical to Prettier's own canonical markdown
+  // layout (blank line after the opening HTML comment, none between the
+  // ignore comment and the table, blank line before the closing marker), so
+  // a `prettier --write` pass leaves the zone untouched. Prettier would
+  // otherwise pad the table cells and break the byte-exact projection —
+  // the ignore comment is what protects the table itself.
   return [
+    "",
     `The fleet — ${active.length} managed products, each an independent repository:`,
     "",
+    "<!-- prettier-ignore -->",
     "| Product | Description |",
     "| --- | --- |",
     ...rows,
+    "",
   ];
 }
 
