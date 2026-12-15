@@ -118,6 +118,18 @@ observations:
       The checked-in dependency constraints are older than the lockfile-selected generator toolchain. `dart run build_runner build` resolves build_runner 2.17.1, json_serializable 6.15.2, and json_annotation 4.12.0, but warns that `json_annotation: ^4.8.1` permits incompatible versions and that the package language version `3.2.0` is below the generator-required `^3.8.0`. Code generation therefore emits warnings even when analysis and tests are clean.
     fix: >-
       Raise the SDK floor and direct dependency constraints to the lockfile-proven generator-compatible minimums, refresh the lockfile, and rerun generation until it completes without project-caused warnings.
+  - id: OBS-E-4
+    kind: finding
+    axis: E
+    severity: warning
+    status: open
+    location:
+      path: products/publish_tools/pubspec.yaml
+      line: 21
+    claim: >-
+      The direct runtime dependency `pubspec` is discontinued and `dart pub get` reports `1 package is discontinued` on every resolution. The replacement recommended by pub is `pubspec_parse`; continuing to carry the abandoned package makes routine dependency resolution permanently noisy and leaves parsing behavior unmaintained.
+    fix: >-
+      Migrate to `pubspec_parse`, preserve the existing simple string dependency shape in template/meta JSON where consumers already observe it, and regression-test both dependency serialization and custom `publish_tools` config-key handling.
 diffRange: products/publish_tools:830553f697967cf479ce2ade0cb8cc286ea09e0f
 candidateSha: 830553f697967cf479ce2ade0cb8cc286ea09e0f
 filesReviewed:
@@ -167,6 +179,7 @@ Format and strict analysis are clean, and publish dry-run reports zero warnings.
 - `dart format --output=none --set-exit-if-changed .` — 0 changed, exit 0.
 - `dart analyze --fatal-infos --fatal-warnings` — `No issues found!`, exit 0.
 - `dart test --concurrency=1` — exit 65 because `test/` does not exist.
+- `dart pub get` — exit 0, but reports `1 package is discontinued` because direct dependency `pubspec` is discontinued (OBS-E-4).
 - `dart pub publish --dry-run` — `Package has 0 warnings and 2 hints`, exit 0.
 - `dart run build_runner build --delete-conflicting-outputs` — exit 0 after a slow first AOT compilation, but emitted project-caused generator compatibility warnings recorded in OBS-E-3. The removed `--delete-conflicting-outputs` option warning is an invocation artifact, not a product defect.
 - Git status before review — clean on `main` at candidate SHA.
@@ -201,7 +214,7 @@ There is no executable coverage for URL parsing, token serialization, YAML keys,
 
 ## Axis H — breaking-point conclusion
 
-Six remarks remain at warning level and three at observation level. This is the first product in the current sweep whose mechanical green state is fundamentally unsupported by any test suite.
+Seven remarks remain at warning level and three at observation level. This is the first product in the current sweep whose mechanical green state is fundamentally unsupported by any test suite.
 
 ## Specification fit
 
