@@ -353,6 +353,7 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 
 - `pub` is not on PATH in git-bash on Windows; always use `dart pub get`. Silent `pub get` failures inside sweeps produce stale-resolution analysis — false cleans and false residuals.
 - Target list files written by Python on Windows carry CRLF; strip CR bytes before using them in bash loops (sed -i 's/\r$//'). A trailing CR in a target name makes the directory-exists check fail silently and skips analysis entirely while still writing progress markers.
+- `dart analyze`/`flutter analyze` is only the mechanical floor of a Dart/Flutter `fo-review`; the pass is incomplete until semantic axes A-H, machine-canonical observations, a persisted report, red-first fix evidence where applicable, and scoped verification are recorded. Never treat a clean analyzer run as review closure.
 - `dart analyze` issue lines have inconsistent leading whitespace by severity; capture with flexible leading whitespace and merge stdout+stderr (2>&1).
 - Never run parallel `dart fix` over overlapping package roots (e.g. a product root and its nested packages in different workers) — concurrent edits concatenate tokens and duplicate imports. Shard strictly by product and serialize within a product.
 - `dart fix` removal of unused or unnecessary imports is unreliable for extension-only imports (e.g. json_dart, device_extension) — the analyzer does not track extension usage through re-exports correctly. Audit every removed import against actual extension usage before accepting.
@@ -375,6 +376,7 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - When a Dart/Linux CI failure does not reproduce on Windows, reproduce it in WSL/Linux with the same SDK before changing tests or source; POSIX root-led paths and Windows drive paths exercise different path-normalization branches.
 - Before pushing a product repository in a fleet workstream, audit `git log --branches --not --remotes` for foreign commits: parallel agent sessions work the same fleet and their commits land in shared product repos. Push only what the current workstream owns, or get explicit operator sign-off — never let a fleet push silently publish another session's work-in-progress. For multi-repo batches, repeat the audit immediately before the final report: foreign approved work can land during the push/CI window and must either be verified/pushed or explicitly excluded.
 - Fleet closure needs an explicit cutoff: foreign work discovered before the final audit may be integrated only when it is approved and explicitly in scope; work appearing after that verification is post-cutoff parallel work to report, not to chase recursively. A repeated operator closure request after seeing it is the explicit assignment that makes it in scope.
+- When the operator authorizes pushing a repository that has no configured remote, push the explicit refspec `HEAD:<branch>` directly to the supplied URL and verify exact hash equality with `git ls-remote`; do not edit git config merely to create a remote for that push.
 
 ## Forge evidence verifier on Windows (learned 2026-12)
 
@@ -385,6 +387,8 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 ## Review evidence discipline
 
 - A persisted review declaring `findingsSchema: forge/review-findings@1` is machine evidence, not prose. Validate its enums before committing or relying on it: `observations[].status` must be `open`, `resolved`, `disputed`, or `waived` (never `fixed`), and `blockLevel` must be `pass`, `warning`, `soft-block`, or `hard-block` (never `observation`). A schema-invalid approval is not push evidence; write a corrected create-only follow-up review instead of editing immutable reports.
+- Fleet completion scans must parse persisted review frontmatter and observation statuses, never infer closure from filenames or report count alone. Legacy vocabulary may explain why an old artifact is invalid, but only a final approval in canonical vocabulary counts as closure evidence.
+- Review IDs are a shared control-plane resource under parallel sessions. Rescan declared `reviewId`s immediately before writing a report and again before committing; never reuse or silently overwrite a colliding ID. If a collision lands, preserve immutable originals and create corrected follow-ups with fresh IDs.
 
 ## Scripting against forge CLI output
 
