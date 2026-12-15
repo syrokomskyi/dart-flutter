@@ -16,8 +16,12 @@ hooks/                  @syrokomskyi
 # Authority-bearing install/dependency closure. These files decide which
 # Forge bytes and patches the root gates execute, so they are operator-owned
 # alongside the policy surface even though they are not forge.yaml keys.
+# `.npmrc` disables automatic pnpmfile execution; the hook paths remain owned
+# as defense in depth in case that setting is ever revisited.
 /package.json           @syrokomskyi
 /pnpm-lock.yaml         @syrokomskyi
 /pnpm-workspace.yaml    @syrokomskyi
 /.npmrc                 @syrokomskyi
+/.pnpmfile.cjs          @syrokomskyi
+/.pnpmfile.mjs          @syrokomskyi
 /patches/               @syrokomskyi
