@@ -1,6 +1,6 @@
 schema: forge/outbox@1
 id: OB-0006
 contract: business-control-plane-governance
-need: "Provide reviewed business control-plane topology for correctness.gate --policy-only, pinned.validate, and policy.digest so a business root can run the RFC-1616 policy workflow without carrying a local npm patch."
-why: "Observed on runtime version 11.3.1: all three commands fail closed with BIZ-DISPATCH-03 at the business control-plane root even though the generated forge-policy workflow invokes them; inspection of the 11.5.0 npm package still leaves them in the unknown topology set."
+need: "Provide reviewed business control-plane topology for correctness.gate --policy-only, pinned.validate, policy.digest, queue.validate, and queue.decision so root-owned policy and queue governance surfaces can run without carrying a local npm patch."
+why: "Observed on runtime version 11.3.1: the three RFC-1616 policy commands fail closed with BIZ-DISPATCH-03 at the business control-plane root even though the generated forge-policy workflow invokes them, while root-owned docs/queues artifacts also require local queue.validate/queue.decision topology allowances; inspection of the 11.5.0 npm package still leaves the three policy commands in the unknown topology set."
 state: open

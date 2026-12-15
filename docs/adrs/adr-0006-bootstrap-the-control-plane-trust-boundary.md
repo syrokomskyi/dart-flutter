@@ -38,15 +38,15 @@ Two further constraints bound the decision. First, `@warpgogol/forge` 11.5.0 was
 The control plane adopts the RFC-1616 trust boundary locally without weakening or deleting the generated policy workflow.
 
 - Pin `pnpm@10.33.0` through `packageManager`, deploy Forge skills with `forge upgrade` before `forge doctor`, and make the existing documentation/script baseline Prettier-clean while excluding immutable evidence surfaces and the pnpm-owned lockfile from formatting authority.
-- Keep `@warpgogol/forge` at 11.3.1 and carry a reviewed pnpm patch that declares control-plane topology only for `correctness.gate`, `pinned.validate`, and `policy.digest`; record the missing upstream capability as an outbox contract rather than treating the local patch as a permanent fork.
-- Activate `.forge/pinned.yaml` and `.forge/policy.digest`, replace the CODEOWNERS placeholder with `@syrokomskyi`, make the policy workflow resolve a validated immutable ancestor base, and keep the dependency/install closure owner-reviewed without changing `project.owner` or any `forge.yaml` policy key in the bootstrap.
+- Keep `@warpgogol/forge` at 11.3.1 and carry a reviewed pnpm patch whose bootstrap delta declares control-plane topology only for `correctness.gate`, `pinned.validate`, and `policy.digest`. The cumulative patch also preserves the pre-existing control-plane allowances for `queue.validate` and `queue.decision` because root queue manifests and decision ledgers are control-plane-owned governance artifacts; inventory all five upstream topology gaps as outbox contracts rather than treating the local patch as a permanent fork.
+- Activate `.forge/pinned.yaml` and `.forge/policy.digest`, replace the CODEOWNERS placeholder with `@syrokomskyi`, make the policy workflow resolve a validated immutable ancestor base, disable automatic pnpmfile execution through `.npmrc`, and keep the dependency/install closure owner-reviewed without changing `project.owner` or any `forge.yaml` policy key in the bootstrap.
 - Publish through the established explicit URL plus `HEAD:main` refspec because this control plane intentionally has no configured `origin`; `flow.push` integration and GitHub branch protection are separate follow-up hardening steps rather than prerequisites hidden inside this ADR.
 
 ## Justification
 
 A complete local bootstrap is the smallest honest path to a green and meaningful control-plane CI. Removing `forge-policy.yml`, skipping the digest, or weakening the gate would make the workflow green by destroying the property it exists to enforce. Waiting for a stock Forge release would leave pushed `main` red and the boundary inactive; the npm inspection of 11.5.0 shows that simply upgrading would not remove the topology blocker even if the release were old enough to adopt.
 
-The pnpm patch is narrow and auditable. It does not bypass verification, alter evidence reads, or weaken correctness semantics; it only tells the business-dispatch layer that these three root-owned commands are allowed at the root. The pre-existing heartbeat and Windows evidence-noise fixes remain in the cumulative patch. `pnpm` also pins the patch hash in `pnpm-lock.yaml`, so patch and lockfile land atomically and tampering fails installation.
+The bootstrap patch delta is narrow and auditable. It does not bypass verification, alter evidence reads, or weaken correctness semantics; it only tells the business-dispatch layer that the three root-owned policy commands are allowed at the root. The cumulative patch also preserves the pre-existing heartbeat and Windows evidence-noise fixes plus the already-operational queue topology allowances. Those queue allowances are not new bootstrap authority: `docs/queues/` manifests and decision ledgers are root governance artifacts, and their local exception is now explicit instead of hidden in patch bytes. `pnpm` pins the cumulative patch hash in `pnpm-lock.yaml`, so patch and lockfile land atomically and tampering fails installation.
 
 Formatting is separated by evidence ownership. Formatting the remaining legacy baseline once makes the quality gate real. Excluding `docs/reviews/`, archived ADRs, handoffs, and `pnpm-lock.yaml` does not exempt authored source code or active documentation; it prevents a layout tool from mutating immutable evidence or machine-owned dependency closure.
 
@@ -60,13 +60,13 @@ Alternatives considered:
 
 ## Consequences
 
-- Positive: fresh CI checkouts can install, deploy skills, run doctor, format, test, validate pinned files, verify the policy digest, and re-judge the frozen policy surface outside the session. Unreviewed workflow mutation and policy-surface advance without attestation fail closed.
+- Positive: fresh CI checkouts can install, deploy skills, run doctor, format, test, validate pinned files, verify the policy digest, and re-judge the frozen policy surface outside the session. Unreviewed workflow mutation, policy-surface advance without attestation, and automatic root pnpmfile execution fail closed.
 - Negative: the repository carries a small local Forge patch until upstream implements the business control-plane topology; CODEOWNERS review is not platform-enforced until GitHub branch protection is configured; direct pushes can still bypass pull-request review until that platform step is done.
 - Technical debt: `flow.push` is not integrated because the root intentionally has no `origin`; pinned validation currently uses Forge's CI mode rather than a custom per-commit multi-push audit; policy keys and expanded `policy.freezeFiles` remain undeclared; the exact set of files protected beyond the Forge-generated minimum is deliberately conservative.
 
 ## Evolution
 
-Revisit when upstream Forge ships reviewed business control-plane topology for the three policy commands (retire the local patch and close the outbox entry), when GitHub branch protection is configured (make CODEOWNERS and required checks enforceable), when a released Forge version is old enough under the dependency rule (upgrade and re-run the Linux workflow-equivalent gates), or when the operator accepts a separate policy-surface ADR for `project.owner`, policy keys, or expanded freeze coverage. The implementation evidence is the trust-bootstrap commit that carries `X-Expectation-Origin`, `X-Verifier-Report`, and `X-Policy-Digest` trailers plus its persisted independent review report.
+Revisit when upstream Forge ships reviewed business control-plane topology for the policy and queue commands inventoried in the outbox (retire the local patch and close the entry), when GitHub branch protection is configured (make CODEOWNERS and required checks enforceable), when a released Forge version is old enough under the dependency rule (upgrade and re-run the Linux workflow-equivalent gates), or when the operator accepts a separate policy-surface ADR for `project.owner`, policy keys, or expanded freeze coverage. The implementation evidence is the trust-bootstrap commit that carries `X-Expectation-Origin`, `X-Verifier-Report`, and `X-Policy-Digest` trailers plus its persisted independent review report.
 
 ## Acceptance criteria
 
@@ -80,3 +80,4 @@ Revisit when upstream Forge ships reviewed business control-plane topology for t
 - [ ] AC-4: THE bootstrap SHALL leave every existing `forge.yaml` policy key unchanged and SHALL NOT set `project.owner` (evidence: pending governed diff review)
 - [ ] AC-5: THE CODEOWNERS surface SHALL name `@syrokomskyi` for the Forge policy surface and the authority-bearing install/dependency closure (evidence: pending governed diff review)
 - [ ] AC-6: THE missing upstream Forge topology capability SHALL be recorded as an open atomic outbox entry before the governed implementation lands (evidence: pending `docs/outbox/OB-0006.yaml`)
+- [ ] AC-7: WHEN a root `.pnpmfile.cjs` throws during install, THE pinned pnpm configuration SHALL prevent the hook from executing (evidence: pending isolated install probe)
