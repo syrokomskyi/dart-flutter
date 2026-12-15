@@ -21,4 +21,4 @@ Curated project context (RFC-0664). This file is versioned — daily logs in `da
 ## Environment notes
 
 - Direct business-control-plane mode: run Forge commands from `C:/projects/dart-flutter`; product repositories may change in parallel.
-- Windows: evidence-verified Forge commands can false-positive with `EVIDENCE-REFUSED` — see AGENTS.md section «Forge evidence verifier on Windows» for diagnosis and the NTFS deny-delete workaround. Linux/WSL clean clones are the meaningful trust-gate validation environment.
+- Windows/Forge 11.6.1: do not use the old `C:\projects\forge-verifier-tmp` deny-delete `TMP`/`TEMP` workaround — its inherited deny-delete ACE makes the new behavioral NTFS attestation fail closed (`WIN32-VERIFIER-FS-UNSUPPORTED`). Narrow positive evidence without the override: direct verifierGit ancestry probe exit 0, ADR dry-run free of false `ADR-IMP-03/04`, and real `friction.add` write F-0046. Linux/WSL clean clones remain the high-trust gate environment.

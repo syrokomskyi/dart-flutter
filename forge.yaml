@@ -44,7 +44,7 @@ bindings:
   terminology: {}
   compass: {}
 forge:
-  syncedVersion: 11.3.1
+  syncedVersion: 11.6.1
 outcomeSurfaces: []
 loopMetrics: []
 policy:
@@ -66,7 +66,7 @@ business:
   schema: forge/business@1
   role: business-control-plane
   mode: direct
-  forgeVersion: 11.3.1
+  forgeVersion: 11.6.1
   productsDir: products
   roster: system/products.yaml
   documents:

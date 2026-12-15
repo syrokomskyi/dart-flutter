@@ -2,5 +2,5 @@ schema: forge/outbox@1
 id: OB-0002
 contract: review-evidence
 need: "Provide a validator and migration path for legacy forge/review-findings artifacts so schema-invalid approvals either fail fleet closure loudly or are normalized through auditable create-only corrections."
-why: "Twenty-two legacy approvals in this business used blockLevel=observation and status=fixed; they were not machine-valid closure evidence until corrected manually in commit 925a63c."
+why: "Twenty-two legacy approvals in this business used blockLevel=observation and status=fixed; they were not machine-valid closure evidence until corrected manually in commit 925a63c. Inspection of installed 11.6.1 found no review-findings validator or migration command."
 state: open

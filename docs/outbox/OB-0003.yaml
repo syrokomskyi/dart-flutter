@@ -2,5 +2,5 @@ schema: forge/outbox@1
 id: OB-0003
 contract: git-evidence-verification
 need: "Make evidence-judged git reads distinguish Forge-owned governance lock heartbeat and reservation writes from foreign repository mutation, or keep those writes outside the judged surface, so friction.add can complete on large Windows control planes."
-why: "Observed on runtime version 11.3.1: F-0009 recurred four times here and friction.add failed closed on its own .git/forge/rfc-reservations.lock.heartbeat even through WSL; verify current npm before implementing."
+why: "Observed on runtime version 11.3.1: F-0009 recurred four times here and friction.add failed closed on its own .git/forge/rfc-reservations.lock.heartbeat even through WSL; verify current npm before implementing. Installed 11.6.1 carries RFC-1616 flux ride-out but still declares win32 evidence semantics experimental rather than certified; narrow local runs without a TMP override now pass (including the F-0046 friction.add write), but upstream still does not certify win32 and parallel-contention behavior remains unproven."
 state: open

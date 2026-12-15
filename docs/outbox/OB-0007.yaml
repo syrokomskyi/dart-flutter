@@ -2,5 +2,5 @@ schema: forge/outbox@1
 id: OB-0007
 contract: implementation-stamps
 need: "Manage RFC/ADR implement-stamp lock directories as ephemeral local state, either by cleaning released residue after acquisition or by adding the directories to generated ignore manifests."
-why: "Observed on runtime version 11.3.1 after stamping ADR-0005 here: .adr-locks/adr-0005.lock plus a terminal .released marker remain untracked in the business root even though the stamp succeeded, leaving clean-tree enforcement dirty for an intentional Forge side effect."
+why: "Observed on runtime version 11.3.1 after stamping ADR-0005 here: .adr-locks/adr-0005.lock plus a terminal .released marker remain untracked in the business root even though the stamp succeeded, leaving clean-tree enforcement dirty for an intentional Forge side effect. The 11.6.1 implement-stamp source still leaves residue collection to a later acquisition and does not generate ignore-manifest coverage."
 state: open

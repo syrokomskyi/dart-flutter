@@ -1,0 +1,23 @@
+id: F-0046
+created: 2026-12-15
+session: 2026-12-15-19-05-00-forge-upgrade
+category: environment
+friction: "Forge 11.6.1 evidence commands failed closed with
+  WIN32-VERIFIER-FS-UNSUPPORTED when TMP/TEMP pointed to
+  C:\\projects\\forge-verifier-tmp: the intentional inherited deny-delete ACE
+  prevents even control directory renames, so the new behavioral NTFS
+  attestation cannot prove file-index rename stability. The same
+  adr.implement.stamp dry-run passed without the TMP override, making the former
+  workaround actively harmful."
+signature: deny-delete tmp breaks win32 volume attestation
+measure: Retire the deny-delete TMP workaround for Forge 11.6.1 and newer; run
+  evidence commands with the default temp or a normal same-volume scratch dir,
+  keep the old ACE only as historical diagnostic evidence, and preserve the
+  positive and negative probes in AGENTS.md plus project memory.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - .agents/memory/MEMORY.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-15

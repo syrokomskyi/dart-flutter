@@ -1,8 +1,7 @@
 diff --git a/dist/os/core/core.module.js b/dist/os/core/core.module.js
-index 50cb4f07bae88e8f2acba8962ac837f9d7227318..67b4716f50c945db1521e9b65f23337836f47108 100644
 --- a/dist/os/core/core.module.js
 +++ b/dist/os/core/core.module.js
-@@ -837,6 +837,10 @@ export async function createForgeCoreModule() {
+@@ -907,6 +907,10 @@
              {
                  envInputs: [{ name: "FORGE_PINNED_OVERRIDE", required: false }],
                  name: "pinned.validate",
@@ -13,7 +12,7 @@ index 50cb4f07bae88e8f2acba8962ac837f9d7227318..67b4716f50c945db1521e9b65f233378
                  coverage: "operator",
                  coverageNote: "pin-file hygiene",
                  mutatesState: true,
-@@ -874,6 +878,10 @@ export async function createForgeCoreModule() {
+@@ -944,6 +948,10 @@
                      { name: "USERNAME", required: false },
                  ],
                  name: "policy.digest",
@@ -25,10 +24,9 @@ index 50cb4f07bae88e8f2acba8962ac837f9d7227318..67b4716f50c945db1521e9b65f233378
                  coverageNote: "policy-surface attestation (RFC-1616 trust boundary)",
                  mutatesState: true,
 diff --git a/dist/os/correctness/correctness.module.js b/dist/os/correctness/correctness.module.js
-index 99a72c3ef02ffb639dcc312fbb969a4a67da273d..4acb94aa04f1914f69e33709e121c9eac6cd7c63 100644
 --- a/dist/os/correctness/correctness.module.js
 +++ b/dist/os/correctness/correctness.module.js
-@@ -120,6 +120,10 @@ export async function createForgeCorrectnessModule() {
+@@ -120,6 +120,10 @@
              },
              {
                  name: "correctness.gate",
@@ -40,10 +38,9 @@ index 99a72c3ef02ffb639dcc312fbb969a4a67da273d..4acb94aa04f1914f69e33709e121c9ea
                      "flow.integrate from the primary checkout's forge install. CORR-GATE-01 manifest " +
                      "invalid at HEAD; CORR-GATE-02 weakening against the frozen set at --base (entries, " +
 diff --git a/dist/os/queue/queue.module.js b/dist/os/queue/queue.module.js
-index 023dd957a8d58978b696062d0c820052a060096b..36371638ff15e303e30a38e7cbfbf06fc318e691 100644
 --- a/dist/os/queue/queue.module.js
 +++ b/dist/os/queue/queue.module.js
-@@ -39,6 +39,7 @@ export async function createForgeQueueModule() {
+@@ -39,6 +39,7 @@
                      "--question) or --entry-file for a full entry object.",
                  scope: "workspace",
                  contract: "queue",
@@ -51,7 +48,7 @@ index 023dd957a8d58978b696062d0c820052a060096b..36371638ff15e303e30a38e7cbfbf06f
                  rules: [
                      { id: "QUEUE-01", severity: "error" },
                      { id: "QUEUE-05", severity: "error" },
-@@ -113,6 +114,7 @@ export async function createForgeQueueModule() {
+@@ -113,6 +114,7 @@
                      "Required flags: `--file`.",
                  scope: "workspace",
                  contract: "queue",
@@ -59,64 +56,10 @@ index 023dd957a8d58978b696062d0c820052a060096b..36371638ff15e303e30a38e7cbfbf06f
                  rules: [
                      { id: "QUEUE-01", severity: "error" },
                      { id: "QUEUE-02", severity: "error" },
-diff --git a/dist/src/utils/verifier-git.js b/dist/src/utils/verifier-git.js
-index 5adc9039c174ac1aa5a978d0fe9e1e2aa71e6888..9076ab26e1efcb39278c64fae16f9a4f13499492 100644
---- a/dist/src/utils/verifier-git.js
-+++ b/dist/src/utils/verifier-git.js
-@@ -3243,6 +3243,10 @@ function enumerateTreeFiles(root) {
-         }
-         for (const e of entries) {
-             const er = rel === "" ? e.name : `${rel}/${e.name}`;
-+            // Forge lock heartbeat artifacts: holder-self churn, symmetric
-+            // exclusion keeps capture and reprove consistent.
-+            if (e.name.includes(".lock.heartbeat."))
-+                continue;
-             if (e.isDirectory()) {
-                 stack.push(er);
-                 continue;
-@@ -5084,6 +5088,13 @@ export function armEvidenceWindowWatch(repoRoot, preflight, ignore, extraFiles,
-     const record = (abs) => {
-         if (ignore?.(abs) === true)
-             return;
-+        // A forge lock's own heartbeat artifacts (<lock>.heartbeat.<gen>[.tmp])
-+        // churn by design while the holder's critical section consults —
-+        // holder-own lock internals no git consult can resolve (`*.lock` is
-+        // unownable ref syntax regardless), so the events carry no verdict
-+        // signal and starve the flux ride-out on slow Windows filesystems.
-+        if (/\.lock\.heartbeat\.[^\/]+(\.tmp)?$/.test(abs))
-+            return;
-         // A barriered file's OWN chmod fires IN_ATTRIB on its containing
-         // dir's watch — the mechanism condemning itself (CX-r39-C1: dir
-         // watches now arm before the barrier runs). The event adds nothing
-@@ -5094,7 +5105,10 @@ export function armEvidenceWindowWatch(repoRoot, preflight, ignore, extraFiles,
-             return;
-         appendEvent(abs);
-     };
-+    const armedDirTargets = new Set();
-     const arm = (target, nameFilter, isFile = false) => {
-+        if (!isFile)
-+            armedDirTargets.add(target);
-         if (failed)
-             return;
-         try {
-@@ -5112,6 +5126,12 @@ export function armEvidenceWindowWatch(repoRoot, preflight, ignore, extraFiles,
-                     : nameFilter !== undefined && path.isAbsolute(name)
-                         ? name
-                         : path.join(target, name);
-+                // Windows: RDCW reports directory-entry metadata cascades
-+                // (mtime bumps from operations on entries INSIDE) as `change`
-+                // events on the dir itself — a noise class Linux inotify never
-+                // emits. Content ops on files still surface as file-path events.
-+                if (_t === "change" && armedDirTargets.has(abs))
-+                    return;
-                 record(abs);
-             }));
-         }
 diff --git a/os/core/core.module.ts b/os/core/core.module.ts
-index c35c55ddbcd6df6d520fb67b5aaf3afa5c0e9f4c..bf8b09f3d299432f9d2372ae9729fb2ac6710171 100644
 --- a/os/core/core.module.ts
 +++ b/os/core/core.module.ts
-@@ -972,6 +972,10 @@ export async function createForgeCoreModule(): Promise<ForgeModule> {
+@@ -1045,6 +1045,10 @@
        {
          envInputs: [{ name: "FORGE_PINNED_OVERRIDE", required: false }],
          name: "pinned.validate",
@@ -127,7 +70,7 @@ index c35c55ddbcd6df6d520fb67b5aaf3afa5c0e9f4c..bf8b09f3d299432f9d2372ae9729fb2a
          coverage: "operator" as const,
          coverageNote: "pin-file hygiene",
          mutatesState: true,
-@@ -1012,6 +1016,10 @@ export async function createForgeCoreModule(): Promise<ForgeModule> {
+@@ -1085,6 +1089,10 @@
            { name: "USERNAME", required: false },
          ],
          name: "policy.digest",
@@ -139,10 +82,9 @@ index c35c55ddbcd6df6d520fb67b5aaf3afa5c0e9f4c..bf8b09f3d299432f9d2372ae9729fb2a
          coverageNote: "policy-surface attestation (RFC-1616 trust boundary)",
          mutatesState: true,
 diff --git a/os/correctness/correctness.module.ts b/os/correctness/correctness.module.ts
-index 5603b3d873ff0d2d80fc6fbbe780f4348aefe15c..a0d8b2209a0842a28a0de57c4327e80c23473d48 100644
 --- a/os/correctness/correctness.module.ts
 +++ b/os/correctness/correctness.module.ts
-@@ -128,6 +128,10 @@ export async function createForgeCorrectnessModule(): Promise<ForgeModule> {
+@@ -128,6 +128,10 @@
        },
        {
          name: "correctness.gate",
@@ -154,10 +96,9 @@ index 5603b3d873ff0d2d80fc6fbbe780f4348aefe15c..a0d8b2209a0842a28a0de57c4327e80c
            "Enforce the product correctness manifest at integration (RFC-1580). Spawned by " +
            "flow.integrate from the primary checkout's forge install. CORR-GATE-01 manifest " +
 diff --git a/os/queue/queue.module.ts b/os/queue/queue.module.ts
-index d2a6f6780064840f473115961872b96534990d5f..c6ddf0c84495d1d15d5575a118c2a46d11f59512 100644
 --- a/os/queue/queue.module.ts
 +++ b/os/queue/queue.module.ts
-@@ -43,6 +43,7 @@ export async function createForgeQueueModule(): Promise<ForgeModule> {
+@@ -43,6 +43,7 @@
            "--question) or --entry-file for a full entry object.",
          scope: "workspace",
          contract: "queue",
@@ -165,7 +106,7 @@ index d2a6f6780064840f473115961872b96534990d5f..c6ddf0c84495d1d15d5575a118c2a46d
          rules: [
            { id: "QUEUE-01", severity: "error" },
            { id: "QUEUE-05", severity: "error" },
-@@ -121,6 +122,7 @@ export async function createForgeQueueModule(): Promise<ForgeModule> {
+@@ -121,6 +122,7 @@
            "Required flags: `--file`.",
          scope: "workspace",
          contract: "queue",
