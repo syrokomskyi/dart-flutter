@@ -31,9 +31,9 @@ observations:
       path: products/id_gen/lib/src/human_id_gen.dart
       line: 33
     claim: >-
-      Human slug generation corrupts ordinary words and custom separators. Runtime probe evidence: lowercase defaults convert `book` to `bok`, `mississippi` to `misisipi`, and `hello world` to `helo-world`; with separator `--`, input ` abc xyz ` becomes `-abc-xyz-` rather than a trimmed ID using the two-character separator atomically. The cause is squeezing every repeated UTF-16 code unit plus composing separator-trimming regular expressions from unescaped, non-atomic separator text.
+      Custom separator length is unconstrained and longer values are silently malformed. Runtime probe evidence: with separator `--`, input ` abc xyz ` becomes `-abc-xyz-` rather than a trimmed ID, because separator-trimming regular expressions are composed as non-atomic character patterns and general repeated-character squeezing collapses the separator's individual characters. Repeated-character squeezing itself is documented and covered by existing tests, so it is intentional behavior rather than a defect.
     fix: >-
-      Squeeze repeated occurrences of the configured separator as an atomic string, not repeated letters in the source. Escape the separator with `RegExp.escape`, handle empty separators deliberately, trim leading/trailing separator occurrences atomically, and update documentation/changelog to state the corrected contract.
+      Make the separator contract explicit. Validate that it is empty or one character with a durable `ArgumentError` (or otherwise implement atomic multi-character support deliberately), escape separator text with `RegExp.escape`, and update documentation/changelog.
   - id: OBS-A-3
     kind: finding
     axis: A
@@ -79,7 +79,7 @@ observations:
       path: products/id_gen/test/human_id_gen_test.dart
       line: 1
     claim: >-
-      Test truth is weak at the newly identified boundaries: there is no coverage that ordinary repeated letters survive slug generation, multi-character or regex-special separators behave atomically, invalid public configuration throws durable argument errors, regex-special UUID prefixes are literal, time IDs are strictly ordered across regression, or the example's claimed mixin behavior is executable.
+      Test truth is weak at the newly identified boundaries: there is no explicit coverage of documented repeated-character squeezing, separator-length validation, durable argument errors for invalid public configuration, literal regex-special UUID prefixes, strictly ordered time IDs across regression, or the example's claimed mixin behavior.
     fix: >-
       Add focused regression tests before source edits where feasible and keep the existing 33 tests green.
 diffRange: products/id_gen:5231c74d9853fb9fa88d9b4409a8bec6f15a13a5
