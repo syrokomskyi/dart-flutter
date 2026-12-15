@@ -5,12 +5,12 @@ title: "Bootstrap the control-plane trust boundary"
 #   proposed → reviewing → accepted → implemented
 #   any → superseded (requires supersededBy)
 #   any → rejected
-status: accepted
+status: implemented
 scope: workspace
 decider: architecture
 createdAt: 2026-12-15
 updatedAt: 2026-12-15
-implementedAt:
+implementedAt: 2026-12-15
 closedAt:
 supersedes: []
 supersededBy:
