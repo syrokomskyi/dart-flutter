@@ -28,7 +28,6 @@ The system will guide you through the process — it detects your project type, 
 
 The fixed branch model is described in `packages/forge/docs/branch-model.md` in the Forge package — branches, sessions, integration, releases, and outbound rules.
 
-
 ## Adopt the fixed branch model
 
 This repository is not on the fixed branch model yet. To adopt it, run by hand:

@@ -14,7 +14,7 @@ version: 0.1.0
 forgeRange: ">=11.0.0"
 capabilities:
   filesystem: read
-  processSpawn: true        # dart analyze / dart test / dart pub are subprocesses
+  processSpawn: true # dart analyze / dart test / dart pub are subprocesses
   network: false
   gitMutation: false
 registers:
@@ -113,9 +113,9 @@ artifacts:
   - id: dart
     extensions: [.dart]
     produce:
-      command: "ref(bindings.commands.produce)"     # dart compile exe / build — often null for libraries
+      command: "ref(bindings.commands.produce)" # dart compile exe / build — often null for libraries
     validate:
-      command: "ref(bindings.commands.validate)"    # see DA-000 below
+      command: "ref(bindings.commands.validate)" # see DA-000 below
 ```
 
 The bindings the profile scaffolds into `forge.yaml`:
@@ -125,8 +125,8 @@ bindings:
   commands:
     validate: dart analyze
     test: dart test
-    produce: null            # libraries produce nothing; apps override
-    typecheck: dart analyze  # analyze IS the typecheck in Dart
+    produce: null # libraries produce nothing; apps override
+    typecheck: dart analyze # analyze IS the typecheck in Dart
 ```
 
 ## 3. Validators (plugin commands)
@@ -157,7 +157,7 @@ Blocking when missing entirely. Warning when not including a recognized
 strict set. Recommended canonical content to ship in the scaffold:
 
 ```yaml
-include: package:lints/core.yaml     # or very_good_analysis — pick ONE fleet standard
+include: package:lints/core.yaml # or very_good_analysis — pick ONE fleet standard
 analyzer:
   language:
     strict-casts: true
@@ -236,12 +236,12 @@ Skill format is the forge-standard `SKILL.md` with YAML frontmatter
 `languagePolicy`, `triggerPhrases`) — copy the exact header conventions from
 any core `fo-*` skill. Recommended set:
 
-| Skill | Purpose |
-| --- | --- |
-| `dart-rules` | The always-on corpus — embed 05 §Dart-core verbatim. Agent reads it when touching any Dart file. |
-| `dart-pub-workflow` | pubspec/pub-add/pub-get discipline, path-dep mechanics, cache semantics (`.dart_tool` deletable), version solving failure recovery. |
-| `dart-testing` | package:test structure, group/test naming, `dart test` invocations, coverage basics, golden files pointer. |
-| `dart-publishing` | pub.dev requirements, publish dry-run, path-dep rewriting flow, CHANGELOG/version discipline, pana scoring. |
+| Skill                    | Purpose                                                                                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dart-rules`             | The always-on corpus — embed 05 §Dart-core verbatim. Agent reads it when touching any Dart file.                                                                  |
+| `dart-pub-workflow`      | pubspec/pub-add/pub-get discipline, path-dep mechanics, cache semantics (`.dart_tool` deletable), version solving failure recovery.                               |
+| `dart-testing`           | package:test structure, group/test naming, `dart test` invocations, coverage basics, golden files pointer.                                                        |
+| `dart-publishing`        | pub.dev requirements, publish dry-run, path-dep rewriting flow, CHANGELOG/version discipline, pana scoring.                                                       |
 | `dart-fleet-maintenance` | Multi-product path-dep fleets: drift detection workflow, mass-refactor safety (rewrite deps+imports together), the migration lessons from 04 as compressed rules. |
 
 `category` — use `dart` so skills group as `dart/*` in listings; flutter

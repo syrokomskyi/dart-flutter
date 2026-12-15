@@ -1,1 +1,5 @@
 # No LFS patterns for this stack
+
+# Keep text checkouts LF-stable across Windows, WSL, and Linux so the
+# Prettier gate judges content rather than platform checkout conversion.
+* text=auto eol=lf

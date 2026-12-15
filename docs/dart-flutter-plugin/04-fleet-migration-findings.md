@@ -22,8 +22,8 @@ the empirical specification of what Dart/Flutter fleets actually look like.
     package name.** Under kebab only 3 of 18 Fresher-managed products
     resolved; a full run would have created junk sibling directories.
     Fleet-internal tooling hard-depends on snake in ways invisible from
-    Forge's side. *Lesson: audit the fleet's own tooling for naming
-    assumptions before any mass rename.*
+    Forge's side. _Lesson: audit the fleet's own tooling for naming
+    assumptions before any mass rename._
   - pub.dev package names are immutable once published — a permanent
     translation layer between directory names and package identity is
     pure cost.

@@ -66,23 +66,23 @@ baseline). Structure:
 
 ```yaml
 schema: forge/stack-profile@1
-id: typescript                    # bare id inside the plugin namespace
+id: typescript # bare id inside the plugin namespace
 displayName: TypeScript TurboRepo
-detect:                           # used to recognize existing projects of this stack
+detect: # used to recognize existing projects of this stack
   anyOf:
     - tsconfig.base.json
 workspace:
   dirs: [docs, scripts, tools, packages]
   files:
-    - path: .gitignore            # every scaffolded file, verbatim content
+    - path: .gitignore # every scaffolded file, verbatim content
       content: |
         ...
     - path: .github/workflows/ci.yml
       content: |
         ...
-install:                          # run inside the scaffolded project
+install: # run inside the scaffolded project
   - pnpm add -wD @warpgogol/forge @warpgogol/forge-typescript typescript prettier vitest
-artifacts:                        # the validation surface — see §4
+artifacts: # the validation surface — see §4
   - id: typescript
     extensions: [.ts, .tsx]
     produce:
@@ -118,7 +118,7 @@ Verbatim shape from `tsconfig-validate.js`:
 
 ```js
 export const command = {
-  id: "ts.tsconfig.validate",        // <plugin-namespace>.<name> dotted
+  id: "ts.tsconfig.validate", // <plugin-namespace>.<name> dotted
   scope: "workspace",
   description: "TS-001: tsconfig.base.json strictness and module/moduleResolution consistency",
   reads: ["**/*"],
@@ -128,7 +128,8 @@ export const command = {
   topology: {
     controlPlane: "require-product",
     productTargeting: "context",
-    reason: "Read-only product validation evidence; the business-root runtime re-enters the target product rather than running it as root authority.",
+    reason:
+      "Read-only product validation evidence; the business-root runtime re-enters the target product rather than running it as root authority.",
   },
   async run(ctx) {
     // ctx.workspace.exists(path), ctx.workspace.readFile(path), ...
@@ -158,8 +159,8 @@ Two layers, both needed:
    usually delegates through `ref(bindings.commands.validate)`, which the
    consumer's `forge.yaml` binds (e.g. `pnpm exec forge dart.validate`).
    Products running `forge validate --product <id>` hit this surface.
-   *Fleet evidence: on `forge-shell` this surface stayed N/A for every Dart
-   product — the entire point of these plugins is to make it real.*
+   _Fleet evidence: on `forge-shell` this surface stayed N/A for every Dart
+   product — the entire point of these plugins is to make it real._
 2. **Integration gate** (`hooks/integration-gate.sh`) — the hard gate for
    flow sessions; run the full toolchain here (`dart analyze`, `dart test`).
 

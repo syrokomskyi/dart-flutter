@@ -1,2 +1,2 @@
 patchedDependencies:
-  '@warpgogol/forge@11.3.1': patches/@warpgogol__forge@11.3.1.patch
+  "@warpgogol/forge@11.3.1": patches/@warpgogol__forge@11.3.1.patch

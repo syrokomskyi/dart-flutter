@@ -42,6 +42,7 @@
 .agents/skills/skill-create/
 .agents/skills/windows-ai-tooling/
 .agents/skills/writing-great-skills/
+/AGENTS.md
 .forge/task/
 forge-tmp/
 **/*.generated.yaml
@@ -49,3 +50,13 @@ docs/sessions/
 docs/metrics/
 docs/queues/session-*.yaml
 # end forge-managed
+
+# dart-flutter project boundary: review reports are immutable machine
+# evidence; pnpm-lock.yaml is owned by pnpm; .playwright-mcp is local
+# browser-capture scratch. Formatting must not rewrite these surfaces merely
+# to satisfy CI.
+/docs/reviews/
+/docs/adrs/archive/
+/docs/handoffs/
+/pnpm-lock.yaml
+.playwright-mcp/

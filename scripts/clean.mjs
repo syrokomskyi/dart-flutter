@@ -34,4 +34,4 @@ for (const p of toDelete) {
   console.log("deleted", p.replace(repoRoot + "/", ""));
 }
 
-console.log(`Cleaned ${toDelete.length} directories.`)
+console.log(`Cleaned ${toDelete.length} directories.`);

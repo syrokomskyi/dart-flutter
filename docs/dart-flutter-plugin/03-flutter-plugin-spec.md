@@ -39,7 +39,7 @@ scaffold files plus document the pubspec probe for agents:
 ```yaml
 detect:
   anyOf:
-    - pubspec.yaml        # then DA/FL validators discriminate by content
+    - pubspec.yaml # then DA/FL validators discriminate by content
 ```
 
 ### Scaffold delta over the dart profile
@@ -86,7 +86,7 @@ pubspec → pass with evidence "delegated to flutter analyze").
 
 - warning: no `test/` widget tests (`flutter_test` imported anywhere);
 - informational: platform folders inventory (`android/ ios/ web/ linux/
-  macos/ windows/`) — evidence for agents about which build targets exist;
+macos/ windows/`) — evidence for agents about which build targets exist;
 - warning: platform folder present but stale beyond recognition is NOT
   checkable cheaply — instead check `flutter create --platforms=X .`
   reparability is documented in the skill.
@@ -101,11 +101,11 @@ pubspec → pass with evidence "delegated to flutter analyze").
 
 ## 4. Skills to ship
 
-| Skill | Purpose |
-| --- | --- |
-| `flutter-rules` | The flutter corpus — embed 05 §Flutter verbatim. Widget discipline, const constructors, keys, build-method purity. |
-| `flutter-testing` | flutter_test, widgetTester pump discipline, golden tests, integration_test layout. |
-| `flutter-platforms` | Platform folder lifecycle: when to regenerate (`flutter create .`), what is safe to edit, embedding API version pitfalls. |
+| Skill                          | Purpose                                                                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flutter-rules`                | The flutter corpus — embed 05 §Flutter verbatim. Widget discipline, const constructors, keys, build-method purity.                                          |
+| `flutter-testing`              | flutter_test, widgetTester pump discipline, golden tests, integration_test layout.                                                                          |
+| `flutter-platforms`            | Platform folder lifecycle: when to regenerate (`flutter create .`), what is safe to edit, embedding API version pitfalls.                                   |
 | `flutter-assets-and-toolchain` | assets/fonts declarative discipline, `flutter pub get` vs dart pub get, `.dart_tool` cache semantics (shared with dart skill — reference, don't duplicate). |
 
 ## 5. Explicit non-goals for forge-flutter

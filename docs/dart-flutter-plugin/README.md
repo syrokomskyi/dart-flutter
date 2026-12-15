@@ -11,13 +11,13 @@ the reference plugin `@warpgogol/forge-typescript@1.0.10`.
 
 ## Reading order
 
-| File | Content |
-| --- | --- |
-| [01-plugin-architecture.md](01-plugin-architecture.md) | What a Forge plugin physically is: manifest, profile YAML, plugin commands, skills, registration, versioning. Copy-by-example guide over the forge-typescript reference. |
-| [02-dart-plugin-spec.md](02-dart-plugin-spec.md) | Full specification of `forge-dart`: the `dart` stack profile, validators DA-001..DA-0xx with exact check logic, skills to ship, detect rules. |
-| [03-flutter-plugin-spec.md](03-flutter-plugin-spec.md) | Full specification of `forge-flutter`: depends on `forge-dart`, adds Flutter-only validators and the `flutter` profile. |
+| File                                                             | Content                                                                                                                                                                                             |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [01-plugin-architecture.md](01-plugin-architecture.md)           | What a Forge plugin physically is: manifest, profile YAML, plugin commands, skills, registration, versioning. Copy-by-example guide over the forge-typescript reference.                            |
+| [02-dart-plugin-spec.md](02-dart-plugin-spec.md)                 | Full specification of `forge-dart`: the `dart` stack profile, validators DA-001..DA-0xx with exact check logic, skills to ship, detect rules.                                                       |
+| [03-flutter-plugin-spec.md](03-flutter-plugin-spec.md)           | Full specification of `forge-flutter`: depends on `forge-dart`, adds Flutter-only validators and the `flutter` profile.                                                                             |
 | [04-fleet-migration-findings.md](04-fleet-migration-findings.md) | Every fact learned migrating a real fleet — naming, path dependencies, caches, API drift, topology, Windows specifics. Read this BEFORE writing validators: it is the evidence base for every rule. |
-| [05-dart-flutter-rules.md](05-dart-flutter-rules.md) | The Dart/Flutter engineering rules corpus to embed into the plugins' skills — the knowledge that keeps projects healthy and makes agents effective. |
+| [05-dart-flutter-rules.md](05-dart-flutter-rules.md)             | The Dart/Flutter engineering rules corpus to embed into the plugins' skills — the knowledge that keeps projects healthy and makes agents effective.                                                 |
 
 ## The one-paragraph version
 

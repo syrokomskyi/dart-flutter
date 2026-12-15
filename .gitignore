@@ -11,3 +11,6 @@ operator-profile.md
 
 # forge business control plane — managed products are independent repositories
 products/
+
+# Forge evidence/scratch temp directories
+forge-tmp/

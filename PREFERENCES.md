@@ -44,4 +44,3 @@ When the operator signals session end (phrases like "End session", "Wrap up", "Ð
 4. The retro skill's report IS the session-end output â€” do not produce a separate closing summary
 
 This protocol is enforced by the `hooks/pre-user-prompt.sh` hook as a blocked gate.
-
