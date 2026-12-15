@@ -72,7 +72,7 @@ Revisit when: forge implements native roster-driven doc-sync upstream (migrate a
      written in EARS form with a stable AC-N: identifier. See packages/forge/skills/fo/fo-idea-create-rfc/acceptance-criteria-standard.md (RFC-0996).
      When this section exists and the ADR is implemented, adr.validate enforces AV-17: all items must be checked with (evidence: ...). -->
 
-- [ ] AC-1: WHEN roster and descriptions inputs are unchanged, THE script SHALL regenerate the marker zone byte-identically so that `--check` exits zero (evidence: command output of `node scripts/sync-products-readme.mjs --check`)
-- [ ] AC-2: WHEN an active roster product lacks a description entry, THE script SHALL fail with a non-zero exit code naming the product (evidence: command output of a negative probe)
-- [ ] AC-3: WHEN the marker zone content is manually edited, THE `--check` mode SHALL exit non-zero without modifying the file (evidence: command output of a drift probe plus unchanged file bytes)
-- [ ] AC-4: THE `pnpm test` run SHALL include the faithful-projection check and pass on a synchronized tree (evidence: command output of `pnpm test`)
+- [x] AC-1: WHEN roster and descriptions inputs are unchanged, THE script SHALL regenerate the marker zone byte-identically so that `--check` exits zero (evidence: `node scripts/sync-products-readme.mjs --check` → `README.md products table is synchronized (32 active products)`, exit 0, 2026-12-15)
+- [x] AC-2: WHEN an active roster product lacks a description entry, THE script SHALL fail with a non-zero exit code naming the product (evidence: negative probe with the `wfile` entry removed → `missing descriptions for active products: wfile`, exit 1, 2026-12-15)
+- [x] AC-3: WHEN the marker zone content is manually edited, THE `--check` mode SHALL exit non-zero without modifying the file (evidence: drift probe with an injected `DRIFTED` cell → `README.md products table is stale`, exit 1, `git hash-object` identical before and after, 2026-12-15)
+- [x] AC-4: THE `pnpm test` run SHALL include the faithful-projection check and pass on a synchronized tree (evidence: `pnpm test` → `Test Files 1 passed (1)` covering `test/products-readme.test.mjs`, 2026-12-15)

@@ -16,6 +16,7 @@
   "devDependencies": {
     "@warpgogol/forge": "^11.3.1",
     "prettier": "^3.10.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }
