@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0004
+contract: product-outbox
+need: "Register and ship the documented outbox.validate command in the npm runtime or plugin manifest so repositories can validate docs/outbox entries without a custom script."
+why: "The command is documented but unknown in runtime version 11.3.1; inspection of the 11.5.0 npm package still shows no core registration, while the optional system plugin 2.0.9 implements the handler but omits it from its plugin manifest."
+state: open

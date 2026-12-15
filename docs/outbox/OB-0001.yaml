@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0001
+contract: governance-evidence
+need: "Provide an atomic shared reservation and allocation surface for review IDs and other non-RFC governance evidence under parallel control-plane sessions, with validation immediately before write and commit."
+why: "Fleet review sessions can allocate colliding REVIEW-CODE IDs; historical duplicates here include REVIEW-CODE-2026-12-14-04, -05, -31, 2026-12-15-17, and -27, making automated fleet closure unsafe."
+state: open

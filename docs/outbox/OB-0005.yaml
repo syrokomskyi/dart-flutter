@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0005
+contract: business-documentation
+need: "Provide native roster-driven business README doc-sync for fleet product tables with marker-zone rendering, curated descriptions, --check drift detection, and a migration path from this repository's local script."
+why: "ADR-0005 implemented that generalized mechanism locally; other business control planes need the same capability without copying control-plane tooling."
+state: open

@@ -390,6 +390,13 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - Fleet completion scans must parse persisted review frontmatter and observation statuses, never infer closure from filenames or report count alone. Legacy vocabulary may explain why an old artifact is invalid, but only a final approval in canonical vocabulary counts as closure evidence.
 - Review IDs are a shared control-plane resource under parallel sessions. Rescan declared `reviewId`s immediately before writing a report and again before committing; never reuse or silently overwrite a colliding ID. If a collision lands, preserve immutable originals and create corrected follow-ups with fresh IDs.
 
+## Upstream Forge requests (operator rule, learned 2026-12)
+
+- Whenever work in this business exposes a missing or defective Forge capability that should be fixed upstream, immediately record it as an atomic `docs/outbox/OB-NNNN.yaml` entry through `fo-outbox`; do not leave the need only in friction records, memory, session prose, or chat.
+- Outbox entries name capability contracts, never a provider, repository, checkout path, or remote URL. Keep `need` and `why` concrete enough for a cold external agent: include the observed version, artifact, friction/ADR id, or commit evidence inside the one-line fields when applicable.
+- The standing purpose of the outbox is a cold handoff to an external Forge development agent: the entries must be sufficient input for implementing the missing capability upstream, releasing the updated package to npm, upgrading this business, and closing the loop without reconstructing chat context.
+- Keep entries `open` until the released npm version is installed in this business and the need is re-verified here; then flip the entry to `served` or `withdrawn` with the evidence in the same commit as the upgrade/verification.
+
 ## Scripting against forge CLI output
 
 - Before writing retry or detection logic around `pnpm exec forge ... --json`, verify the command's real status vocabulary with one manual run — forge commands report `status: pass`/`fail`, not `ok`/`error`. A wrong success predicate turns a retry loop into a duplicate-write loop (F-0019); after any retried write, probe the landed effect (read the registry or target file) instead of trusting the interpreted status.
