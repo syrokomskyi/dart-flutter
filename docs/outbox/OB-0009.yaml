@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0009
+contract: agent-skill-distribution
+need: "Make synced skill instructions consumer-complete: either copy every referenced support file into the consumer skill tree and rewrite or resolve package-internal paths for npm consumers, or extend skill validation so consumer-unresolvable normative body references fail validation loudly."
+why: "Verified on npm 11.6.1 here: synced fo-spec-ingest references packages/forge/docs/reference/spec-driven-frame.md and fo-explore references packages/forge/src/spec/exploration-rubrics-schema.ts, neither resolvable in a consumer checkout; fo-add-tests references pbt-guide.md, tests-reference.md, and mocking.md which the sync never copies, yet forge skill.validate exits 0 because it validates only frontmatter-declared knowledge files. Green skill sync therefore does not prove the agent instructions are operationally complete (REVIEW-CODE-2026-12-15-56 OBS-E-1)."
+state: open
