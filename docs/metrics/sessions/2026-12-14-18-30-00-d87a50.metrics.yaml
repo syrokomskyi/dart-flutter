@@ -1,0 +1,13 @@
+sessionId: 2026-12-14-18-30-00-d87a50
+generatedAt: 2026-12-15T12:37:40.114Z
+date: 2026-12-14T17:30:00.000Z
+durationMs: 68220000
+approximateDurations: true
+documents: []
+skills:
+  - skill: fo-review
+    approximateDurationMs: 480000
+  - skill: fo-fix
+    approximateDurationMs: 480000
+insights: null
+commits: []
