@@ -74,10 +74,10 @@ Revisit when upstream Forge ships reviewed business control-plane topology for t
      written in EARS form with a stable AC-N: identifier. See packages/forge/skills/fo/fo-idea-create-rfc/acceptance-criteria-standard.md (RFC-0996).
      When this section exists and the ADR is implemented, adr.validate enforces AV-17: all items must be checked with (evidence: ...). -->
 
-- [ ] AC-1: WHEN a clean Linux checkout installs the pinned dependency closure, THE control-plane CI floor SHALL pass `forge upgrade`, `forge doctor`, `pnpm format:check`, and `pnpm test` (evidence: pending final CI run)
-- [ ] AC-2: WHEN the bootstrap range is judged in Linux, THE commands `correctness.gate --policy-only`, `pinned.validate --mode ci`, and `policy.digest --verify` SHALL pass against the immutable pre-bootstrap base (evidence: pending final CI run)
-- [ ] AC-3: WHEN an unreviewed probe commit mutates a frozen workflow, THE correctness gate and policy digest verification SHALL fail closed (evidence: isolated Linux negative control on 2026-12-15)
-- [ ] AC-4: THE bootstrap SHALL leave every existing `forge.yaml` policy key unchanged and SHALL NOT set `project.owner` (evidence: pending governed diff review)
-- [ ] AC-5: THE CODEOWNERS surface SHALL name `@syrokomskyi` for the Forge policy surface and the authority-bearing install/dependency closure (evidence: pending governed diff review)
-- [ ] AC-6: THE missing upstream Forge topology capability SHALL be recorded as an open atomic outbox entry before the governed implementation lands (evidence: pending `docs/outbox/OB-0006.yaml`)
-- [ ] AC-7: WHEN a root `.pnpmfile.cjs` throws during install, THE pinned pnpm configuration SHALL prevent the hook from executing (evidence: pending isolated install probe)
+- [x] AC-1: WHEN a clean Linux checkout installs the pinned dependency closure, THE control-plane CI floor SHALL pass `forge upgrade`, `forge doctor`, `pnpm format:check`, and `pnpm test` (evidence: REVIEW-CODE-2026-12-15-55 clean Linux controls)
+- [x] AC-2: WHEN the bootstrap range is judged in Linux, THE commands `correctness.gate --policy-only`, `pinned.validate --mode ci`, and `policy.digest --verify` SHALL pass against the immutable pre-bootstrap base (evidence: REVIEW-CODE-2026-12-15-55 full-base policy controls)
+- [x] AC-3: WHEN an unreviewed probe commit mutates a frozen workflow, THE correctness gate and policy digest verification SHALL fail closed (evidence: REVIEW-CODE-2026-12-15-55 negative frozen-workflow control)
+- [x] AC-4: THE bootstrap SHALL leave every existing `forge.yaml` policy key unchanged and SHALL NOT set `project.owner` (evidence: REVIEW-CODE-2026-12-15-55 full-range forge.yaml byte comparison)
+- [x] AC-5: THE CODEOWNERS surface SHALL name `@syrokomskyi` for the Forge policy surface and the authority-bearing install/dependency closure (evidence: REVIEW-CODE-2026-12-15-55 CODEOWNERS inspection)
+- [x] AC-6: THE missing upstream Forge topology capability SHALL be recorded as an open atomic outbox entry before the governed implementation lands (evidence: `docs/outbox/OB-0006.yaml`, state open)
+- [x] AC-7: WHEN a root `.pnpmfile.cjs` throws during install, THE pinned pnpm configuration SHALL prevent the hook from executing (evidence: REVIEW-CODE-2026-12-15-55 isolated pnpmfile probes)
