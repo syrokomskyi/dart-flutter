@@ -46,6 +46,18 @@ observations:
       Public input validation is assert-only: `isUuidWithPrefix`, `bittenOfAllUuids`, and mutually exclusive `HumanIdGenOptions` casing rely on assertions that disappear in production. In addition, `bittenOfAllUuids` interpolates a custom prefix directly into a regular expression, so regex metacharacters in an otherwise legal prefix are not treated literally.
     fix: >-
       Replace configuration validation with durable `ArgumentError`s and escape literal prefix text with `RegExp.escape` before regex composition.
+  - id: OBS-A-4
+    kind: finding
+    axis: A
+    severity: warning
+    status: open
+    location:
+      path: products/id_gen/lib/src/extensions/uuid_ext.dart
+      line: 60
+    claim: >-
+      Automatic prefix negation is logically inconsistent. Probe evidence for `s-44030040-ca6d-43a3-9fda-0d121401f268`: `isUuidWithPrefix()` and `isNotUuidWithPrefix()` both return true. The negation helper defaults to an empty string rather than null, so it uses the explicit-prefix path instead of automatic prefix detection. The exported negative matcher inherits the defect.
+    fix: >-
+      Pass a null prefix through automatic detection in the negation helper and add direct plus matcher-level regression coverage.
   - id: OBS-C-1
     kind: finding
     axis: C
@@ -144,7 +156,7 @@ The mechanical floor is green on candidate `5231c74d9853fb9fa88d9b4409a8bec6f15a
 
 ## Axis A — structural correctness
 
-OBS-A-1 and OBS-A-2 are warning-level because both violate central value propositions in the README: monotonic time IDs and human-readable slugs. OBS-A-3 is an observation because invalid configuration is programmer-controlled, but production validation and literal prefix semantics should still be durable.
+OBS-A-1, OBS-A-2, and OBS-A-4 are warning-level because they violate central ID/prefix contracts. Repeated-character squeezing is documented behavior and is not itself treated as a defect. OBS-A-3 is an observation because invalid configuration is programmer-controlled, but production validation and literal prefix semantics should still be durable.
 
 ## Axis B — DNA alignment
 
