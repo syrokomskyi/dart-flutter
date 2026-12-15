@@ -418,6 +418,7 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 ## Scripting against forge CLI output
 
 - Before writing retry or detection logic around `pnpm exec forge ... --json`, verify the command's real status vocabulary with one manual run — forge commands report `status: pass`/`fail`, not `ok`/`error`. A wrong success predicate turns a retry loop into a duplicate-write loop (F-0019); after any retried write, probe the landed effect (read the registry or target file) instead of trusting the interpreted status.
+- Forge `--json` stdout may be prefixed by non-JSON telemetry/write-budget warning lines (F-0006), so parsing the whole capture fails even when the command passes. When scripting around forge JSON, slice from the first `{` before parsing — and still check the parsed `exitCode`/`status`, because the warning itself means telemetry durability was uncertain.
 
 ## Cross-product implementation baselines
 
@@ -446,6 +447,7 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - `python3` does not exist on Windows git-bash — a `python3 ... || python ...` fallback chain does not fall back cleanly: the first failure can hand the script to an interactive REPL that consumes stdin and loops errors indefinitely. Use `python` directly and probe `--version` once per session if unsure.
 - Python invoked from git-bash is still a Windows program: it does not understand MSYS `/c/...` paths, bare backslashes in embedded source are escape sequences, and stdout may be cp1252. Use `C:/...` paths or forward slashes, prefer raw strings for Windows paths, and call `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` before printing non-ASCII diagnostics.
 - Python `subprocess` on Windows does not reliably resolve bare `dart`/`flutter` shims when passed as an argv list. Invoke `dart.bat`/`flutter.bat` explicitly or run through the shell; verify the executable resolution with `where dart` before scripting around it.
+- Windows read-only file attributes occasionally appear on checkout files after parallel-session or tool activity, blocking edits. The MSYS `attrib` command is unreliable here because path conversion distorts its arguments; probe and clear the bit with Python (`os.chmod`) instead, then re-verify the write landed.
 - After any scripted multi-file source transformation, inspect `git diff --stat` plus line counts before continuing. Treat disproportionate deletion as transformation corruption, restore from git, and reapply with a narrower script; a zero exit code proves only that the script ran, not that it preserved content.
 - On Windows, Fresher can rewrite an unchanged generated file and leave it apparently dirty because of autocrlf/stat mismatch even when `git diff` is empty. Verify the blob with `git hash-object --path=<path>` against `HEAD`; if equal, use `git add <path>` once only to refresh the index stat, then verify `git diff --cached` is empty.
 
