@@ -1,0 +1,19 @@
+id: F-0042
+created: 2026-12-15
+session: 2026-12-15-01-24-30-2f2a44
+category: process
+friction: An approved flutter_image_converter fix edited generated README,
+  conversion reference, example README, and conversion-map assets directly in
+  the product while the Fresher overlay still generated the old docs/ layout and
+  text; the product was correct only transiently and the next regeneration would
+  have reintroduced drift.
+signature: generated docs fix without template synchronization
+measure: "Behavioral rule landed in AGENTS.md: before accepting or pushing
+  generated-documentation fixes, synchronize Fresher overlay inputs and prove
+  the filtered projection with --no-changes."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-15
