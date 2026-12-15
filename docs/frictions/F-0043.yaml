@@ -1,0 +1,19 @@
+id: F-0043
+created: 2026-12-15
+session: 2026-12-15-01-24-30-2f2a44
+category: tooling
+friction: A filtered Fresher write rewrote flutter_image_converter README with
+  unchanged blob content, yet git status and update-index --really-refresh kept
+  reporting it dirty because the Windows autocrlf/stat view no longer matched
+  the LF-only worktree bytes; diagnosis required hash-object comparison before a
+  harmless index-stat refresh.
+signature: fresher unchanged rewrite autocrlf phantom dirty file
+measure: "Behavioral rule landed in AGENTS.md: verify blob equality with git
+  hash-object --path before treating the rewrite as drift, then use git add only
+  as an index-stat refresh and confirm the cached diff is empty."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-15

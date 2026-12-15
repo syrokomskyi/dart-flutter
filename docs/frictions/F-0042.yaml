@@ -10,10 +10,13 @@ friction: An approved flutter_image_converter fix edited generated README,
 signature: generated docs fix without template synchronization
 measure: "Behavioral rule landed in AGENTS.md: before accepting or pushing
   generated-documentation fixes, synchronize Fresher overlay inputs and prove
-  the filtered projection with --no-changes."
+  the filtered projection with --no-changes. Mechanical obligation: add
+  `scripts/check-fresher-projection.sh` or wire the same projection-diff check
+  into the review integration path so generated-doc fixes cannot be approved
+  or pushed while overlay inputs still project different bytes."
 measureKind: docs-rule
 artifacts:
   - AGENTS.md
-status: addressed
-recurrences: 0
+status: escalated
+recurrences: 1
 lastSeen: 2026-12-15
