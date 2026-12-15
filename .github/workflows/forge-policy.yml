@@ -13,9 +13,13 @@ on:
     branches: [develop, main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   policy-surface:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,14 +45,47 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+
+      # The policy attestation must anchor at an immutable ancestor, never at
+      # a symbolic ref. Push events carry the previous tip in event.before;
+      # pull requests anchor at the base branch SHA. A missing/zero base (for
+      # example the first push of a branch) falls back to the checkout parent.
+      - name: Resolve immutable policy base
+        id: policy-base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BEFORE: ${{ github.event.before }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            base="$PR_BASE_SHA"
+          else
+            base="$EVENT_BEFORE"
+          fi
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+            base="$(git rev-parse --verify HEAD~1)"
+          fi
+          if ! printf "%s" "$base" | grep -Eq "^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$"; then
+            echo "unsafe or missing policy base: $base" >&2
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$base" HEAD; then
+            echo "policy base $base is not an ancestor of HEAD" >&2
+            exit 1
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
       # The frozen policy surface: forge.yaml policy keys, freezeFiles, the
       # manifest set — judged policy-only so the job does not need the full
       # oracle substrate.
       - name: Correctness gate (policy-only)
-        run: pnpm exec forge correctness.gate --policy-only --base ${{ github.event.before || 'HEAD~1' }}
+        run: pnpm exec forge correctness.gate --policy-only --base ${{ steps.policy-base.outputs.sha }}
+
       # The pinned file set must resolve and validate in CI mode.
       - name: Pinned validation
         run: pnpm exec forge pinned.validate --mode ci
-      # The recorded digest must match the policy surface as committed.
+
+      # The recorded digest must match the policy surface as committed, and an
+      # advancing surface must carry the matching X-Policy-Digest attestation.
       - name: Policy digest
-        run: pnpm exec forge policy.digest --verify
+        run: pnpm exec forge policy.digest --verify --base ${{ steps.policy-base.outputs.sha }}

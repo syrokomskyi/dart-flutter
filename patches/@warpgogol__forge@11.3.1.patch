@@ -1,3 +1,44 @@
+diff --git a/dist/os/core/core.module.js b/dist/os/core/core.module.js
+index 50cb4f07bae88e8f2acba8962ac837f9d7227318..67b4716f50c945db1521e9b65f23337836f47108 100644
+--- a/dist/os/core/core.module.js
++++ b/dist/os/core/core.module.js
+@@ -837,6 +837,10 @@ export async function createForgeCoreModule() {
+             {
+                 envInputs: [{ name: "FORGE_PINNED_OVERRIDE", required: false }],
+                 name: "pinned.validate",
++                topology: {
++                    controlPlane: "allow",
++                    reason: "root-owned pinned-file hygiene validation",
++                },
+                 coverage: "operator",
+                 coverageNote: "pin-file hygiene",
+                 mutatesState: true,
+@@ -874,6 +878,10 @@ export async function createForgeCoreModule() {
+                     { name: "USERNAME", required: false },
+                 ],
+                 name: "policy.digest",
++                topology: {
++                    controlPlane: "allow",
++                    reason: "root-owned policy-surface attestation",
++                },
+                 coverage: "operator",
+                 coverageNote: "policy-surface attestation (RFC-1616 trust boundary)",
+                 mutatesState: true,
+diff --git a/dist/os/correctness/correctness.module.js b/dist/os/correctness/correctness.module.js
+index 99a72c3ef02ffb639dcc312fbb969a4a67da273d..4acb94aa04f1914f69e33709e121c9eac6cd7c63 100644
+--- a/dist/os/correctness/correctness.module.js
++++ b/dist/os/correctness/correctness.module.js
+@@ -120,6 +120,10 @@ export async function createForgeCorrectnessModule() {
+             },
+             {
+                 name: "correctness.gate",
++                topology: {
++                    controlPlane: "allow",
++                    reason: "root-owned policy-surface weakening gate",
++                },
+                 description: "Enforce the product correctness manifest at integration (RFC-1580). Spawned by " +
+                     "flow.integrate from the primary checkout's forge install. CORR-GATE-01 manifest " +
+                     "invalid at HEAD; CORR-GATE-02 weakening against the frozen set at --base (entries, " +
 diff --git a/dist/os/queue/queue.module.js b/dist/os/queue/queue.module.js
 index 023dd957a8d58978b696062d0c820052a060096b..36371638ff15e303e30a38e7cbfbf06fc318e691 100644
 --- a/dist/os/queue/queue.module.js
@@ -71,6 +112,47 @@ index 5adc9039c174ac1aa5a978d0fe9e1e2aa71e6888..9076ab26e1efcb39278c64fae16f9a4f
                  record(abs);
              }));
          }
+diff --git a/os/core/core.module.ts b/os/core/core.module.ts
+index c35c55ddbcd6df6d520fb67b5aaf3afa5c0e9f4c..bf8b09f3d299432f9d2372ae9729fb2ac6710171 100644
+--- a/os/core/core.module.ts
++++ b/os/core/core.module.ts
+@@ -972,6 +972,10 @@ export async function createForgeCoreModule(): Promise<ForgeModule> {
+       {
+         envInputs: [{ name: "FORGE_PINNED_OVERRIDE", required: false }],
+         name: "pinned.validate",
++        topology: {
++          controlPlane: "allow",
++          reason: "root-owned pinned-file hygiene validation",
++        },
+         coverage: "operator" as const,
+         coverageNote: "pin-file hygiene",
+         mutatesState: true,
+@@ -1012,6 +1016,10 @@ export async function createForgeCoreModule(): Promise<ForgeModule> {
+           { name: "USERNAME", required: false },
+         ],
+         name: "policy.digest",
++        topology: {
++          controlPlane: "allow",
++          reason: "root-owned policy-surface attestation",
++        },
+         coverage: "operator" as const,
+         coverageNote: "policy-surface attestation (RFC-1616 trust boundary)",
+         mutatesState: true,
+diff --git a/os/correctness/correctness.module.ts b/os/correctness/correctness.module.ts
+index 5603b3d873ff0d2d80fc6fbbe780f4348aefe15c..a0d8b2209a0842a28a0de57c4327e80c23473d48 100644
+--- a/os/correctness/correctness.module.ts
++++ b/os/correctness/correctness.module.ts
+@@ -128,6 +128,10 @@ export async function createForgeCorrectnessModule(): Promise<ForgeModule> {
+       },
+       {
+         name: "correctness.gate",
++        topology: {
++          controlPlane: "allow",
++          reason: "root-owned policy-surface weakening gate",
++        },
+         description:
+           "Enforce the product correctness manifest at integration (RFC-1580). Spawned by " +
+           "flow.integrate from the primary checkout's forge install. CORR-GATE-01 manifest " +
 diff --git a/os/queue/queue.module.ts b/os/queue/queue.module.ts
 index d2a6f6780064840f473115961872b96534990d5f..c6ddf0c84495d1d15d5575a118c2a46d11f59512 100644
 --- a/os/queue/queue.module.ts

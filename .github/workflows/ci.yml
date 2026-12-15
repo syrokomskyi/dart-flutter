@@ -37,6 +37,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Deploy Forge skills
+        run: pnpm exec forge upgrade
+
       - name: Forge doctor
         run: pnpm exec forge doctor
 

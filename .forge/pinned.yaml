@@ -1,0 +1,67 @@
+pinned:
+  - path: .forge/pinned.yaml
+    mode: freeze
+    reason: Self-protection — manifest must not be tampered with
+  - path: docs/rfcs/rfc-0000-template.md
+    mode: freeze
+    reason: RFC template — required for rfc.create
+  - path: docs/adrs/adr-0000-template.md
+    mode: freeze
+    reason: ADR template — required for adr.create
+  - path: docs/audits/audit-0000-template.md
+    mode: freeze
+    reason: Audit template — required for audit creation
+  - path: docs/plans/plan-0000-template.md
+    mode: freeze
+    reason: Plan template — required for plan creation
+  - path: docs/architecture-dna.md
+    mode: freeze
+    reason: Architecture DNA invariants — foundational governance document
+  - path: forge.yaml
+    mode: protect
+    reason: Forge configuration — required for all forge commands
+  - path: package.json
+    mode: protect
+    reason: Root package.json — workspace manifest
+  - path: pnpm-lock.yaml
+    mode: protect
+    reason: Locked dependency closure — required for reproducible root gates
+  - path: pnpm-workspace.yaml
+    mode: protect
+    reason: Workspace definition and patched dependency mapping
+  - path: .npmrc
+    mode: protect
+    reason: Package-manager install policy for the root dependency closure
+  - path: patches/
+    mode: protect
+    reason: Patched dependency closure — root governance executable inputs
+  - path: AGENTS.md
+    mode: protect
+    reason: Agent rules manifest
+  - path: PREFERENCES.md
+    mode: protect
+    reason: Operator preferences
+  - path: docs/rfcs/
+    mode: protect
+    reason: RFC directory — structural foundation
+  - path: docs/adrs/
+    mode: protect
+    reason: ADR directory — structural foundation
+  - path: docs/audits/
+    mode: protect
+    reason: Audit directory — structural foundation
+  - path: docs/plans/
+    mode: protect
+    reason: Plan directory — structural foundation
+  - path: docs/sessions/
+    mode: protect
+    reason: Session directory — structural foundation
+  - path: docs/explorations/
+    mode: protect
+    reason: Exploration directory — structural foundation
+  - path: docs/specs/
+    mode: protect
+    reason: Spec snapshots — immutable vendored content
+  - path: missions/
+    mode: protect
+    reason: Missions directory — structural foundation

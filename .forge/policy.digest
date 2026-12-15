@@ -1,0 +1,12 @@
+schema: forge/policy-bundle@1
+sha256: 084b1965b343025eea1759bd124306c60b7ea7a80102d6f342612358ccccf115
+attestedBy: operator:signmotion
+attestedAt: 2026-12-15T14:50:22.554Z
+covers:
+  - .forge/pinned.yaml
+  - .github/CODEOWNERS
+  - .github/workflows/ci.yml
+  - .github/workflows/forge-policy.yml
+  - forge.yaml
+  - hooks/integration-gate.sh
+  - hooks/worktree-setup.sh

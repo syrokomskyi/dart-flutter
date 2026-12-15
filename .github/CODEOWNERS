@@ -5,10 +5,19 @@
 # can merge (with GitHub "require review from Code Owners" branch protection
 # enabled — see packages/forge/docs/reference/trust-boundary.md).
 # Set project.owner in forge.yaml to your @user or @org/team handle and
-# re-run forge upgrade, or replace @OWNER here by hand.
+# re-run forge upgrade, or replace the owner handle here by hand.
 
-forge.yaml              @OWNER
-.forge/                 @OWNER
-hooks/                  @OWNER
-.github/workflows/      @OWNER
-.github/CODEOWNERS      @OWNER
+forge.yaml              @syrokomskyi
+.forge/                 @syrokomskyi
+hooks/                  @syrokomskyi
+.github/workflows/      @syrokomskyi
+.github/CODEOWNERS      @syrokomskyi
+
+# Authority-bearing install/dependency closure. These files decide which
+# Forge bytes and patches the root gates execute, so they are operator-owned
+# alongside the policy surface even though they are not forge.yaml keys.
+/package.json           @syrokomskyi
+/pnpm-lock.yaml         @syrokomskyi
+/pnpm-workspace.yaml    @syrokomskyi
+/.npmrc                 @syrokomskyi
+/patches/               @syrokomskyi
