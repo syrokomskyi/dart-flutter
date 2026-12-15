@@ -103,7 +103,7 @@ observations:
       path: products/publish_tools/bin/grinder_plus.dart
       line: 1
     claim: >-
-      `bin/grinder_plus.dart` is an empty `main`, so the packaged command exists but does nothing. README also contains copy/paste and usage inaccuracies (for example `pt-test` is described as generating API documentation, and dependency examples use stale grinder constraints).
+      `bin/grinder_plus.dart` is an empty `main`, so the packaged command exists but does nothing. README also contains copy/paste and usage inaccuracies (for example `pt-test` is described as generating API documentation, dependency examples use stale grinder constraints, and the pt-commit table uses square brackets that dartdoc treats as an unresolved documentation reference).
     fix: >-
       Either implement the executable as the advertised Grinder entrypoint or remove it; prefer implementation. Correct the operator-facing README inaccuracies.
   - id: OBS-E-3
@@ -182,6 +182,7 @@ Format and strict analysis are clean, and publish dry-run reports zero warnings.
 - `dart pub get` — exit 0, but reports `1 package is discontinued` because direct dependency `pubspec` is discontinued (OBS-E-4).
 - `dart pub publish --dry-run` — `Package has 0 warnings and 2 hints`, exit 0.
 - `dart run build_runner build --delete-conflicting-outputs` — exit 0 after a slow first AOT compilation, but emitted project-caused generator compatibility warnings recorded in OBS-E-3. The removed `--delete-conflicting-outputs` option warning is an invocation artifact, not a product defect.
+- `dart doc` — exit 0, but initially emitted one unresolved-reference warning from README task-table markup; tracked `doc/api` output was also stale relative to the exported API.
 - Git status before review — clean on `main` at candidate SHA.
 
 ## Axis A — structural correctness
