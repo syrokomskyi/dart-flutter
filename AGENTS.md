@@ -423,3 +423,10 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - Python `subprocess` on Windows does not reliably resolve bare `dart`/`flutter` shims when passed as an argv list. Invoke `dart.bat`/`flutter.bat` explicitly or run through the shell; verify the executable resolution with `where dart` before scripting around it.
 - After any scripted multi-file source transformation, inspect `git diff --stat` plus line counts before continuing. Treat disproportionate deletion as transformation corruption, restore from git, and reapply with a narrower script; a zero exit code proves only that the script ran, not that it preserved content.
 - On Windows, Fresher can rewrite an unchanged generated file and leave it apparently dirty because of autocrlf/stat mismatch even when `git diff` is empty. Verify the blob with `git hash-object --path=<path>` against `HEAD`; if equal, use `git add <path>` once only to refresh the index stat, then verify `git diff --cached` is empty.
+
+## README products table (ADR-0005)
+
+- The fleet products table in the root `README.md` between `<!-- forge:products-table -->` and `<!-- /forge:products-table -->` is generated content — never hand-edit inside the marker zone. Everything outside the zone stays hand-owned.
+- The table renders from `system/products.yaml` (fleet membership, remotes) plus `system/products-descriptions.yaml` (curated one-line descriptions, keyed by roster product id). When a roster product is added, retired, or re-remoted — or a description needs a touch — edit the inputs and run `node scripts/sync-products-readme.mjs`, then commit the README diff alongside the input change.
+- A missing or empty description for an active roster product fails the sync run — this ratchet is deliberate; do not silence it with filler text.
+- `pnpm test` includes the faithful-projection check (`--check` mode exits non-zero on drift): a red suite here means the README is stale, not that the inputs are wrong.
