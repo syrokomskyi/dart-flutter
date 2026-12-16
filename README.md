@@ -97,7 +97,7 @@ GitHub presentation drift is an explicit online audit against the public GitHub 
 node scripts/fleet-verify.mjs presentation
 ```
 
-Expensive product lanes run in disposable copies of the current working trees. Internal fleet dependencies are copied as a closure and wired through temporary `pubspec_overrides.yaml` files, so unpublished local product changes are tested without committing override files:
+Expensive product lanes run in disposable copies of the current working trees. The target copy retains local `.git` metadata when available so git-aware product tests execute honestly; internal fleet dependencies are copied as a closure and wired through temporary `pubspec_overrides.yaml` files, so unpublished local product changes are tested without committing override files:
 
 ```sh
 node scripts/fleet-verify.mjs deep \

@@ -5,7 +5,7 @@
 
 import { afterEach, describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -13,6 +13,7 @@ import { pathToFileURL } from "node:url";
 import {
   auditStaticFleet,
   compareGitHubPresentation,
+  copyGitMetadata,
   expectedGitHubPresentation,
   internalDependencyClosure,
   loadFleet,
@@ -115,6 +116,23 @@ describe("fleet verification harness", () => {
     expect(result.stdout).toContain("fleet-verify static: pass");
   });
 
+  it("rejects missing or vacuous CLI values instead of failing ambiguously", () => {
+    const missingProduct = spawnSync(process.execPath, [SCRIPT, "deep", "--product"], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+    });
+    expect(missingProduct.status).toBe(1);
+    expect(missingProduct.stderr).toContain("--product requires a non-empty value");
+
+    const vacuousLanes = spawnSync(
+      process.execPath,
+      [SCRIPT, "deep", "--product", "alpha", "--lanes", ",,,"],
+      { cwd: process.cwd(), encoding: "utf8" },
+    );
+    expect(vacuousLanes.status).toBe(1);
+    expect(vacuousLanes.stderr).toContain("--lanes must name at least one lane");
+  });
+
   it("reports concrete static violations instead of a generic failure", () => {
     const root = mkdtempSync(join(tmpdir(), "fleet-verify-fixture-"));
     tempRoots.push(root);
@@ -130,6 +148,21 @@ describe("fleet verification harness", () => {
     expect(messages).toContain("publish-blocking path dependency dependencies.beta");
     expect(messages).toContain("missing LICENSE");
     expect(messages).toContain("no CI workflow");
+  });
+
+  it("copies target git metadata without stale lock files", () => {
+    const root = mkdtempSync(join(tmpdir(), "fleet-verify-git-copy-"));
+    tempRoots.push(root);
+    const source = join(root, "source");
+    const destination = join(root, "destination");
+    mkdirSync(join(source, ".git", "refs"), { recursive: true });
+    writeFileSync(join(source, ".git", "HEAD"), "ref: refs/heads/main\n");
+    writeFileSync(join(source, ".git", "index.lock"), "stale concurrent lock\n");
+
+    expect(copyGitMetadata(source, destination)).toBe("copied");
+    expect(existsSync(join(destination, ".git", "HEAD"))).toBe(true);
+    expect(existsSync(join(destination, ".git", "index.lock"))).toBe(false);
+    expect(copyGitMetadata(join(root, "absent"), join(root, "other"))).toBe("missing");
   });
 
   it("resolves internal dependencies transitively by package name", () => {

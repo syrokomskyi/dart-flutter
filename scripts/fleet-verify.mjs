@@ -15,6 +15,7 @@
 
 import {
   copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -471,6 +472,46 @@ export function copyProductTree(product, destination) {
   return files.length;
 }
 
+export function copyGitMetadata(sourceRoot, destinationRoot) {
+  const sourceGit = join(sourceRoot, ".git");
+  if (!existsSync(sourceGit)) {
+    return "missing";
+  }
+  if (!statSync(sourceGit).isDirectory()) {
+    return "gitfile";
+  }
+
+  cpSync(sourceGit, join(destinationRoot, ".git"), {
+    recursive: true,
+    filter: (source) => !source.endsWith(".lock"),
+  });
+  return "copied";
+}
+
+function initializeSyntheticGitRepository(cwd) {
+  const init = runCommand("git", ["init"], cwd);
+  if (!init.ok) {
+    throw new Error(`cannot initialize verification git repository in ${cwd}: ${init.outputTail}`);
+  }
+  const commit = runCommand(
+    "git",
+    [
+      "-c",
+      "user.name=fleet-verify",
+      "-c",
+      "user.email=fleet-verify@localhost",
+      "commit",
+      "--allow-empty",
+      "-m",
+      "fleet-verification-baseline",
+    ],
+    cwd,
+  );
+  if (!commit.ok) {
+    throw new Error(`cannot commit verification git baseline in ${cwd}: ${commit.outputTail}`);
+  }
+}
+
 export function copyFleetClosure(fleet, targetId, destinationProductsRoot) {
   const target = fleet.products.find((product) => product.id === targetId);
   if (!target) {
@@ -480,11 +521,21 @@ export function copyFleetClosure(fleet, targetId, destinationProductsRoot) {
   const copied = new Map();
   for (const product of [target, ...dependencies]) {
     const destination = join(destinationProductsRoot, product.id);
-    copied.set(product.id, {
+    const record = {
       product,
       destination,
       fileCount: copyProductTree(product, destination),
-    });
+    };
+    if (product.id === targetId) {
+      const gitState = copyGitMetadata(product.absolutePath, destination);
+      if (gitState !== "copied") {
+        initializeSyntheticGitRepository(destination);
+        record.gitMetadata = `synthetic-${gitState}`;
+      } else {
+        record.gitMetadata = gitState;
+      }
+    }
+    copied.set(product.id, record);
   }
 
   if (dependencies.length > 0) {
@@ -976,6 +1027,9 @@ function parseArgs(argv) {
       : [arg, undefined];
     const value = inlineValue ?? argv[index + 1];
     const consumesValue = ["product", "products", "lanes", "coverage-min"].includes(key);
+    if (consumesValue && (typeof value !== "string" || value.trim() === "")) {
+      throw new Error(`--${key} requires a non-empty value`);
+    }
     if (key === "json") {
       options.json = true;
     } else if (key === "keep-temp") {
@@ -993,6 +1047,9 @@ function parseArgs(argv) {
         .split(",")
         .map((item) => item.trim())
         .filter(Boolean);
+      if (options.lanes.length === 0) {
+        throw new Error("--lanes must name at least one lane");
+      }
       if (inlineValue === undefined) index += 1;
     } else if (key === "coverage-min") {
       options.coverageMinimum = Number(value);
