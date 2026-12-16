@@ -472,9 +472,10 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - After any scripted multi-file source transformation, inspect `git diff --stat` plus line counts before continuing. Treat disproportionate deletion as transformation corruption, restore from git, and reapply with a narrower script; a zero exit code proves only that the script ran, not that it preserved content.
 - On Windows, Fresher can rewrite an unchanged generated file and leave it apparently dirty because of autocrlf/stat mismatch even when `git diff` is empty. Verify the blob with `git hash-object --path=<path>` against `HEAD`; if equal, use `git add <path>` once only to refresh the index stat, then verify `git diff --cached` is empty.
 
-## README products table (ADR-0005)
+## README products tables (ADR-0005, ADR-0007)
 
-- The fleet products table in the root `README.md` between `<!-- forge:products-table -->` and `<!-- /forge:products-table -->` is generated content — never hand-edit inside the marker zone. Everything outside the zone stays hand-owned.
-- The table renders from `system/products.yaml` (fleet membership, remotes) plus `system/products-descriptions.yaml` (curated one-line descriptions, keyed by roster product id). When a roster product is added, retired, or re-remoted — or a description needs a touch — edit the inputs and run `node scripts/sync-products-readme.mjs`, then commit the README diff alongside the input change.
-- A missing or empty description for an active roster product fails the sync run — this ratchet is deliberate; do not silence it with filler text.
-- `pnpm test` includes the faithful-projection check (`--check` mode exits non-zero on drift): a red suite here means the README is stale, not that the inputs are wrong.
+- The fleet products tables in the root `README.md` between `<!-- forge:products-table -->` and `<!-- /forge:products-table -->` are generated content — never hand-edit inside the marker zone. Everything outside the zone stays hand-owned.
+- The tables render from `system/products.yaml` (fleet membership, remotes) plus `system/products-catalog.yaml` (curated descriptions and durable lifecycle/ownership/publication/maintenance classification, keyed by roster product id). When a roster product is added, retired, or re-remoted — or a description/classification needs a touch — edit the inputs and run `node scripts/sync-products-readme.mjs`, then commit the README diff alongside the input change.
+- `system/products-catalog.yaml` stores durable decisions only. Do not add pub.dev scores/versions, GitHub metadata, pubspec copies, Fresher overlay presence, or other volatile/computable facts to it.
+- A missing, empty, invalid, or locally inconsistent catalog entry for an active roster product fails the sync run — this ratchet is deliberate; do not silence it with filler text or dynamic snapshot fields.
+- `pnpm test` includes the faithful-projection check (`--check` mode exits non-zero on drift): a red suite here means the README is stale or the catalog is invalid, not that the inputs are wrong.
