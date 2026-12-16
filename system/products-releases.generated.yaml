@@ -1,14 +1,14 @@
 schema: warpgogol/products-releases@1
-generatedAt: "2026-12-16T19:21:55.507Z"
+generatedAt: "2026-12-16T22:49:46.318Z"
 releases:
   - product: "animation_tools"
     package: "animation_tools"
-    version: "1.1.0"
-    publishedAt: "2026-12-16T10:33:40.565959Z"
-    archiveUrl: "https://pub.dev/api/archives/animation_tools-1.1.0.tar.gz"
-    archiveSha256: "a71cf3b83f4d5bc504a2de6217fe8dca53349b36aafabe0fc063213c1c5976a6"
-    commit: "a30793d0e8e5f65ee30f26af58de90ae36699602"
-    committedAt: "2026-12-16T11:31:28+01:00"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T22:33:40.843086Z"
+    archiveUrl: "https://pub.dev/api/archives/animation_tools-1.1.1.tar.gz"
+    archiveSha256: "fb1dd08d646523f93f07950531183504606a1d475e570a76fadbc403e036fbef"
+    commit: "885c2450bac3073b7031cbbe151d16da518459eb"
+    committedAt: "2026-12-16T23:13:42+01:00"
     verification:
       mode: "pubdev-archive-tree-normalized-text-eol"
       archiveFileCount: 39
@@ -31,12 +31,12 @@ releases:
       mismatchedFileCount: 0
   - product: "cross_file_manager"
     package: "cross_file_manager"
-    version: "1.1.0"
-    publishedAt: "2026-12-16T10:25:43.219227Z"
-    archiveUrl: "https://pub.dev/api/archives/cross_file_manager-1.1.0.tar.gz"
-    archiveSha256: "0ca4f4a02d13dc4777a12784a86e5a6d66d6e5f60ba26527c8041d2646b0d423"
-    commit: "9bd4a9c2b2f61c042498a0fabf54f0b6c63ef3a9"
-    committedAt: "2026-12-16T11:21:05+01:00"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T22:34:17.229099Z"
+    archiveUrl: "https://pub.dev/api/archives/cross_file_manager-1.1.1.tar.gz"
+    archiveSha256: "b1000c50d13635e62a1d17a8911cde31371052033ee5c3e1113a88c1f591a881"
+    commit: "b76db183b042e12e6001a5d9fc3c43a3f7ce256d"
+    committedAt: "2026-12-16T23:13:42+01:00"
     verification:
       mode: "pubdev-archive-tree-normalized-text-eol"
       archiveFileCount: 138
@@ -73,12 +73,12 @@ releases:
       mismatchedFileCount: 0
   - product: "datapipe"
     package: "datapipe"
-    version: "1.1.1"
-    publishedAt: "2026-12-16T14:16:36.283056Z"
-    archiveUrl: "https://pub.dev/api/archives/datapipe-1.1.1.tar.gz"
-    archiveSha256: "3ca98f6f538346ce0a6a98b0942bb06bdc81d6de06d43cbe5d15abb0b3e44556"
-    commit: "5a292824161a3e66f56ed6650b1503f2aeb0d957"
-    committedAt: "2026-12-16T15:12:51+01:00"
+    version: "1.1.2"
+    publishedAt: "2026-12-16T22:34:48.375501Z"
+    archiveUrl: "https://pub.dev/api/archives/datapipe-1.1.2.tar.gz"
+    archiveSha256: "1d435769190946e6bf8f2683161b74d96c957be3b237b790d516a8d8e968b885"
+    commit: "599c814f5512e96a1ad6cc69ea146eff551c0f80"
+    committedAt: "2026-12-16T23:13:43+01:00"
     verification:
       mode: "pubdev-archive-tree-normalized-text-eol"
       archiveFileCount: 109
@@ -143,12 +143,12 @@ releases:
       mismatchedFileCount: 0
   - product: "fresher"
     package: "fresher"
-    version: "1.1.1"
-    publishedAt: "2026-12-16T14:16:24.514271Z"
-    archiveUrl: "https://pub.dev/api/archives/fresher-1.1.1.tar.gz"
-    archiveSha256: "df40aad209bc9d6e93935d4e02beae63188ffbbb3e36e687bcc27a212183e47b"
-    commit: "7866248d4479b2a7e2adc423f7b15e43f4a720e2"
-    committedAt: "2026-12-16T15:12:46+01:00"
+    version: "1.1.2"
+    publishedAt: "2026-12-16T22:44:50.894816Z"
+    archiveUrl: "https://pub.dev/api/archives/fresher-1.1.2.tar.gz"
+    archiveSha256: "7d8d41d8872d3ba2c21c079dd8253695d300476dfb3d9b3ed08b91cf5bce1a9b"
+    commit: "a7e9c41b6a5ef843087ceacff31cf679efd8f1de"
+    committedAt: "2026-12-16T23:44:03+01:00"
     verification:
       mode: "pubdev-archive-tree-normalized-text-eol"
       archiveFileCount: 104
@@ -157,12 +157,12 @@ releases:
       mismatchedFileCount: 0
   - product: "id_gen"
     package: "id_gen"
-    version: "1.1.1"
-    publishedAt: "2026-12-16T14:16:43.452875Z"
-    archiveUrl: "https://pub.dev/api/archives/id_gen-1.1.1.tar.gz"
-    archiveSha256: "6d23bccac1e2d38860309737ff0fa5dae0200f0bc2fc02c1c69fe29618bc2e83"
-    commit: "a7dfbb953325b14572a6b100cdc0ed0749045fe1"
-    committedAt: "2026-12-16T15:12:54+01:00"
+    version: "1.1.2"
+    publishedAt: "2026-12-16T22:35:15.255691Z"
+    archiveUrl: "https://pub.dev/api/archives/id_gen-1.1.2.tar.gz"
+    archiveSha256: "c0d761fc5693707be4d0185c532b26d80b7f445bff4fad9f170968bbbcaff09c"
+    commit: "49cce041e3c0f204c0ed7971e90af3d07fc31bd1"
+    committedAt: "2026-12-16T23:13:44+01:00"
     verification:
       mode: "pubdev-archive-tree-normalized-text-eol"
       archiveFileCount: 44
@@ -269,16 +269,16 @@ releases:
       mismatchedFileCount: 0
   - product: "uni_color_model"
     package: "uni_color_model"
-    version: "1.1.1"
-    publishedAt: "2026-12-16T13:14:23.692723Z"
-    archiveUrl: "https://pub.dev/api/archives/uni_color_model-1.1.1.tar.gz"
-    archiveSha256: "1fee6f5c3297c63764db2c768088ff28891dd9d8d30e9c25def161fc6d9ddbac"
-    commit: "011b52e8b534ee851c7a972f5668389785a63997"
-    committedAt: "2026-12-16T14:09:20+01:00"
+    version: "1.2.0"
+    publishedAt: "2026-12-16T22:33:23.241051Z"
+    archiveUrl: "https://pub.dev/api/archives/uni_color_model-1.2.0.tar.gz"
+    archiveSha256: "be7e313af9e523ca9522de0a2a0a907bc790e3bbb46be70385da8162f9db2878"
+    commit: "57a8cdceea6fed06bf1de91c9fa6956bf54d69f1"
+    committedAt: "2026-12-16T23:13:44+01:00"
     verification:
       mode: "pubdev-archive-tree-normalized-text-eol"
-      archiveFileCount: 63
-      matchedFileCount: 63
+      archiveFileCount: 66
+      matchedFileCount: 66
       missingFileCount: 0
       mismatchedFileCount: 0
   - product: "uni_color_name"
@@ -311,12 +311,12 @@ releases:
       mismatchedFileCount: 0
   - product: "wfile"
     package: "wfile"
-    version: "1.1.0"
-    publishedAt: "2026-12-16T10:33:07.985249Z"
-    archiveUrl: "https://pub.dev/api/archives/wfile-1.1.0.tar.gz"
-    archiveSha256: "f305d1b741d2359ca3acf1be99df532a9ae3d42edaf39eba9abc4b942b85b6c7"
-    commit: "64747d11e5a05f4caef3b365c898443b6ddc0b59"
-    committedAt: "2026-12-16T11:31:23+01:00"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T22:33:05.826048Z"
+    archiveUrl: "https://pub.dev/api/archives/wfile-1.1.1.tar.gz"
+    archiveSha256: "a606f69b20cbe0cc43f7d54231f18b7301dae3ba1371c5f435a243dccea71eed"
+    commit: "8c6d62dc3a48404ed3fa878afec41f939ee55cea"
+    committedAt: "2026-12-16T23:13:45+01:00"
     verification:
       mode: "pubdev-archive-tree-normalized-text-eol"
       archiveFileCount: 44
