@@ -1,0 +1,20 @@
+id: F-0056
+created: 2026-12-16
+session: 2026-12-16-01-42-00-09b12f
+category: tooling
+friction: flutter create while adding the missing web scaffold attempted to
+  advance material_ui to a release only two days old, nearly mixing an
+  unreviewed dependency upgrade into an isolated platform-scaffold fix.
+signature: flutter scaffold causes dependency drift
+measure: Documented the rule to audit scaffold-generation lockfile diffs,
+  restore exact lockfile bytes when the platform scaffold does not require an
+  upgrade, and apply the dependency-adoption floor even when the Flutter tool
+  performed the resolution.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - products/stacked_card_carousel/CHANGELOG.md
+  - docs/reviews/code/fleet-major-version-reset/review-2026-12-16-03-07-fleet-major-version-reset.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16

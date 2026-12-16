@@ -1,0 +1,20 @@
+id: F-0055
+created: 2026-12-16
+session: 2026-12-16-01-42-00-09b12f
+category: process
+friction: During the unpublished fleet major-version reset, ordinary pub
+  resolution kept selecting previously published internal versions, so the first
+  verification matrix did not prove hosted consumers against the local 1.x fleet
+  line.
+signature: unpublished fleet hosted integration untested
+measure: Documented the rule to verify the internal dependency closure with
+  temporary pubspec_overrides.yaml files, run product-native analyze/tests, then
+  remove overrides and restore lockfiles; the fleet sweep and review evidence
+  now record the closure.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - docs/reviews/code/fleet-major-version-reset/review-2026-12-16-03-07-fleet-major-version-reset.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16
