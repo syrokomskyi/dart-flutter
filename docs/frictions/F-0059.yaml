@@ -1,0 +1,21 @@
+id: F-0059
+created: 2026-12-16
+session: 2026-12-16-09-00-00-c41f7e
+category: process
+friction: The dependency-modernization verification matrix ran pub resolution,
+  analyze, tests, builds, launches, and publish dry-runs, but omitted the
+  formatter gate. Raising SDK floors switched several products to the modern
+  Dart formatter style, so post-release GitHub CI failed on dart format even
+  though local analysis and tests were green.
+signature: sdk floor raise changes dart format style after green tests
+measure: "Documented the rule in AGENTS.md: before release commits run a
+  tracked-file format matrix (git ls-files '*.dart' feeding dart format
+  --output=none --set-exit-if-changed) in every affected product. Formatting
+  remediation is applied as semantics-preserving style-only commits and does not
+  by itself require republication."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16

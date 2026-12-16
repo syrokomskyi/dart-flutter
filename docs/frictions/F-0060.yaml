@@ -1,0 +1,20 @@
+id: F-0060
+created: 2026-12-16
+session: 2026-12-16-09-00-00-c41f7e
+category: tooling
+friction: Cross File Manager's macOS CI kept failing the format step after all
+  tracked sources were correctly formatted. The job log showed that flutter pub
+  get had materialized ignored iOS SourcePackages under build/, and dart format
+  . does not honor .gitignore when invoked on the repository root, so the gate
+  checked generated third-party Dart files.
+signature: dart format root scans generated ignored build output
+measure: Format only tracked Dart files in CI (git ls-files -z '*.dart' | xargs
+  -0 dart format --output=none --set-exit-if-changed). Applied to
+  cross_file_manager's Flutter workflow and documented in AGENTS.md.
+measureKind: code-change
+artifacts:
+  - products/cross_file_manager/.github/workflows/flutter-ci.yml
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16
