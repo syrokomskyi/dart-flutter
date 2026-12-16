@@ -1,0 +1,18 @@
+id: F-0065
+created: 2026-12-16
+session: 2026-12-16-12-50-00-5ab183
+category: self
+friction: A PubDev HTML verification probe embedded Markdown snippets with
+  backticks inside a double-quoted python -c shell string; bash executed the
+  fragments as commands and produced false-negative marker results until the
+  probe was rerun with safe quoting.
+signature: backticks in double quoted shell probes execute as commands
+measure: Documented in AGENTS.md that documentation snippets containing
+  backticks must not be embedded in double-quoted shell strings; use
+  single-quoted literals or a script file and verify probe results.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16
