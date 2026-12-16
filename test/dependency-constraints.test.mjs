@@ -1,0 +1,51 @@
+// requirement dependency-constraints-fresh-explicit (operator direction 2026-12-16):
+// controlled and original internal packages must use explicit current-version
+// caret constraints rather than broad manually bounded ranges. `thematic_images` is a deliberate operator-
+// scoped exclusion; pin its legacy row exactly so the debt cannot grow or shrink
+// silently.
+
+import { describe, expect, it } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse as parseYaml } from "yaml";
+
+function readYaml(path) {
+  return parseYaml(readFileSync(path, "utf8"));
+}
+
+const roster = readYaml("system/products.yaml");
+const catalog = readYaml("system/products-catalog.yaml");
+
+function dependencyPolicyProducts() {
+  return roster.products
+    .filter((product) => {
+      const entry = catalog.products[product.id];
+      return (
+        product.status === "active" &&
+        existsSync(join(product.path, "pubspec.yaml")) &&
+        (entry?.publication === "controlled" ||
+          (entry?.ownership === "original" && entry?.publication === "internal"))
+      );
+    })
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+function broadConstraints(product) {
+  const pubspec = readYaml(join(product.path, "pubspec.yaml"));
+  const rows = [];
+  for (const section of ["dependencies", "dev_dependencies"]) {
+    for (const [name, constraint] of Object.entries(pubspec[section] ?? {})) {
+      if (typeof constraint === "string" && constraint.trim().startsWith(">=")) {
+        rows.push(`${product.id}:${section}:${name}:${constraint}`);
+      }
+    }
+  }
+  return rows;
+}
+
+describe("fleet dependency constraints", () => {
+  it("keeps broad external ranges pinned to the operator-approved thematic_images exception", () => {
+    const actual = dependencyPolicyProducts().flatMap(broadConstraints);
+    expect(actual).toEqual(["thematic_images:dependencies:meta:>=1.19.0 <3.0.0"]);
+  });
+});
