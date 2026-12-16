@@ -1,6 +1,6 @@
 id: F-0060
 created: 2026-12-16
-session: 2026-12-16-09-00-00-c41f7e
+session: 2026-12-16-09-00-00-ce4bd1
 category: tooling
 friction: Cross File Manager's macOS CI kept failing the format step after all
   tracked sources were correctly formatted. The job log showed that flutter pub
