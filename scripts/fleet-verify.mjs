@@ -232,7 +232,12 @@ export function auditStaticFleet(fleet) {
     }
 
     const description = pubspec.description ?? "";
-    if (!isNonEmptyString(description) || description.length < 60 || description.length > 180) {
+    if (
+      !isNonEmptyString(description) ||
+      /[\r\n]/.test(description) ||
+      description.length < 60 ||
+      description.length > 180
+    ) {
       findings.push(
         finding(
           id,
@@ -359,7 +364,7 @@ export function auditStaticFleet(fleet) {
         if (!/channel:\s*["']?stable\b/.test(workflow.text)) {
           findings.push(finding(id, "workflow", "Flutter CI does not pin the stable channel"));
         }
-      } else if (!workflow.text.includes("sdk: stable")) {
+      } else if (!/sdk:\s*["']?stable\b/.test(workflow.text)) {
         findings.push(finding(id, "workflow", "Dart CI does not use the stable SDK"));
       }
     }

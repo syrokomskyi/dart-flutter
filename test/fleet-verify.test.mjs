@@ -77,7 +77,7 @@ function writeFleetFixture(root) {
     join(root, "products", "alpha", "pubspec.yaml"),
     [
       "name: alpha",
-      "description: too short",
+      'description: "too short\\nline"',
       "version: 1.0",
       "repository: https://github.com/stale/alpha",
       "environment:",
@@ -141,6 +141,7 @@ describe("fleet verification harness", () => {
     const errors = auditStaticFleet(loadFleet(root));
     const messages = errors.map((error) => `${error.check}: ${error.message}`).join("\n");
     expect(messages).toContain("pubspec repository");
+    expect(messages).toContain("single line");
     expect(messages).toContain("60..180 characters");
     expect(messages).toContain("ordinary semver");
     expect(messages).toContain("Dart SDK constraint");
