@@ -85,7 +85,7 @@ pnpm exec forge doctor
 
 ## Fleet verification
 
-The control-plane verifier is local-only and does not add GitHub Actions load. The fast static invariant audit is included in `pnpm test` and can also be run directly:
+The control-plane verifier is local-only and does not add GitHub Actions load. The static audit deliberately covers controlled publishable packages; internal, demo, and fork products are not silently promoted into that release policy. The fast static invariant audit is included in `pnpm test` and can also be run directly:
 
 ```sh
 node scripts/fleet-verify.mjs static
