@@ -1,0 +1,20 @@
+id: F-0068
+created: 2026-12-16
+session: 2026-12-16-14-38-00-1e21e9
+category: environment
+friction: "PubDev score surfaces were temporarily inconsistent: the outer score
+  or metrics aggregate could show 0/0 or stale data even when a detailed
+  completed scorecard already existed, and fresh uploads reset visible scores
+  until analysis propagation completed."
+signature: pubdev score endpoints eventually consistent
+measure: "Documented exact verification discipline: inspect metrics
+  packageVersion, taskStatus, and panaReport.result; poll after publication
+  until the detailed scorecard matches the uploaded version, then use the score
+  endpoint as a fleet cross-check."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - docs/reviews/code/pubdev-score-remediation/review-2026-12-16-15-25-pubdev-score-remediation.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16

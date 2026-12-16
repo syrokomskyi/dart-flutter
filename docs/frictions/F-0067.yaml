@@ -1,0 +1,20 @@
+id: F-0067
+created: 2026-12-16
+session: 2026-12-16-14-38-00-1e21e9
+category: environment
+friction: "Local pana 0.23.19 could not produce trustworthy pre-publication
+  evidence on Windows: writable temp/config/cache paths contain drive-letter
+  colons and are rejected by the sandbox output validation, while screenshot
+  conversion also lacks the webpinfo tool."
+signature: pana windows sandbox colon paths
+measure: Documented that local pana is not required release evidence on Windows;
+  use a Linux/WSL SDK when authoritative pre-publication pana evidence is
+  needed, otherwise chain hosted scorecard diagnostics, dart pub outdated,
+  analyze/tests/examples, clean dry-runs, and post-publication metrics.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - docs/reviews/code/pubdev-score-remediation/review-2026-12-16-15-25-pubdev-score-remediation.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16

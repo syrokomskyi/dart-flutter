@@ -1,0 +1,21 @@
+id: F-0070
+created: 2026-12-16
+session: 2026-12-16-14-38-00-1e21e9
+category: tooling
+friction: fresher could not move to the chalkdart 3.x line because the external
+  cli_table dependency pinned chalkdart 2.x, costing PubDev dependency points
+  and pulling a broad stale transitive closure for a narrow table output use
+  case.
+signature: cli table chalkdart major deadlock
+measure: Removed cli_table, upgraded chalkdart to ^3.1.0, implemented a narrow
+  internal terminal table renderer for the used rectangular ANSI-aligned output
+  contract, and covered it with focused tests.
+measureKind: code-change
+artifacts:
+  - products/fresher/pubspec.yaml
+  - products/fresher/lib/src/tool/fresh_all/terminal_table.dart
+  - products/fresher/test/terminal_table_test.dart
+  - products/fresher/lib/src/tool/fresh_all/result.dart
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16

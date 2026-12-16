@@ -1,0 +1,22 @@
+id: F-0069
+created: 2026-12-16
+session: 2026-12-16-14-38-00-1e21e9
+category: process
+friction: Three published packages lost ten PubDev metadata points because their
+  one-line pubspec descriptions were only slightly over the scoring length
+  threshold; readability review did not catch the mechanical violation before
+  release.
+signature: pubdev description length preflight missing
+measure: Added a release rule requiring mechanical description-length checks
+  against current PubDev metadata diagnostics before metadata or dependency
+  patch publication.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - products/datapipe/pubspec.yaml
+  - products/id_gen/pubspec.yaml
+  - products/pure_dart_ui/pubspec.yaml
+  - products/fresher/pubspec.yaml
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16
