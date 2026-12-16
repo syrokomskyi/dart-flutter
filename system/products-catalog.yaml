@@ -1,0 +1,231 @@
+schema: warpgogol/products-catalog@1
+
+# Durable fleet-level product classification for the business control plane.
+# Keyed by roster product id; rendered by scripts/sync-products-readme.mjs.
+# Dynamic pub.dev, GitHub, pubspec, and Fresher facts are validation evidence,
+# not curated data in this file.
+products:
+  wfile:
+    description: "Reads and writes JSON, image, text, binary, and XML files with one-line calls"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  ai_gen:
+    description: "Generates names, images, geo, colors, people, and animals by querying AI — or deterministic fakes"
+    kind: package
+    lifecycle: experimental
+    ownership: original
+    publication: internal
+    maintenance: manual
+  animation_tools:
+    description: "Batch-processes Spine animation folders: copy, scale, rename, remove, and filter across atlas, skeleton, and image files"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  astronomical_measurements:
+    description: "Astronomical distances in one Unit type — millimetres to gigaparsecs with exact-ratio conversions"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  base_server:
+    description: "A base for creating virtual servers"
+    kind: package
+    lifecycle: experimental
+    ownership: original
+    publication: internal
+    maintenance: manual
+  cross_file_manager:
+    description: "Loads files in Flutter apps from assets, filesystem, URLs, or Firebase — plain or zipped — through a prioritized loader chain"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  dart_company_lints:
+    description: "The company lint rule set for Dart, built on the official dart-lang rules"
+    kind: package
+    lifecycle: legacy
+    ownership: fork
+    publication: controlled
+    maintenance: fresher
+  dart_flutter_fresher:
+    description: "Maintenance base of the fleet — the three-tier Fresher template hierarchy that regenerates package files and READMEs"
+    kind: template
+    lifecycle: active
+    ownership: original
+    publication: not-applicable
+    maintenance: manual
+  dart_helpers:
+    description: "General-purpose helpers for Dart development"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: internal
+    maintenance: manual
+  dart_tiledmap:
+    description: "Pure Dart TiledMap library — parses TMX files into useful representations"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  datapipe:
+    description: "Typed pipe-and-pump pipelines for converting data between formats — files, byte lists, Base64, whole directories"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  domain_aim:
+    description: "Appraises top-level domains for a purpose through graded suitability tables"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  domain_available:
+    description: "Checks domain name availability across TLDs through the documented RDAP standard (RFC 7482)"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  domain_price:
+    description: "Estimates domain registration prices in euro from a bundled, extensible price table"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  flutter_grpc_demo:
+    description: "Full-stack Dart demo — Flutter client and gRPC server sharing generated protobuf contracts"
+    kind: demo
+    lifecycle: active
+    ownership: original
+    publication: not-applicable
+    maintenance: manual
+  flutter_helpers:
+    description: "General-purpose helpers for Flutter development"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: internal
+    maintenance: manual
+  flutter_image_converter:
+    description: "Converts images between image.Image, ui.Image, widget.Image, ImageProvider, and Uint8List with extension methods"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  fresher:
+    description: "Keeps many projects up to date from one external base — files, READMEs, and dependencies regenerated from a three-tier template hierarchy"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  id_gen:
+    description: "Identifier generators — random UUIDs, human-readable slugs transliterated from Cyrillic, always-increasing time integers"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  json_dart:
+    description: "JSON extension methods — pretty-printing, typed decoding, secret blurring, insignificant-field dropping"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  magic_draw:
+    description: "Canvas widget for animated interactive effects — gesture paths, tap effects, particle pools orchestrated through BLoC"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  publish_tools:
+    description: "One-command release pipeline — commit to GitHub, publish to pub.dev and Homebrew"
+    kind: package
+    lifecycle: experimental
+    ownership: fork
+    publication: upstream
+    maintenance: manual
+  pure_dart_ui:
+    description: "Pure-Dart adaptations of dart:ui foundation classes — Color, Offset, Size, Rect — for the VM without the Flutter engine"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  replace_palette:
+    description: "Recolors images to a fixed palette with color-model-aware nearest-color matching"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  stacked_card_carousel:
+    description: "Vertical carousel widget with stacked cards"
+    kind: package
+    lifecycle: experimental
+    ownership: fork
+    publication: upstream
+    maintenance: manual
+  thematic_images:
+    description: "Thematic images by keywords and size — openly licensed via the Openverse API or offline bundled datasets"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  thematic_names:
+    description: "Endless streams of curated thematic names — one thousand unique names per theme, looped without repetition"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  tiled_dart:
+    description: "Parses maps produced by the Tiled map editor (the `tiled` package)"
+    kind: workspace
+    lifecycle: experimental
+    ownership: fork
+    publication: upstream
+    maintenance: manual
+  title_widget:
+    description: "Frosted-glass titles — text or any widget blurred over a backdrop, clipped to shapes, with gradients"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  uni_color_model:
+    description: "Universal color structure — any model (CMYK, RGB, HSL…), alpha, channel depth, transformations"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  uni_color_name:
+    description: "Identifies colors by name and vice versa — over 1000 names with fuzzy search"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher
+  uni_color_palette:
+    description: "Color palettes with original sources — Pantone, RAL, Zeplin, Commodore 64, and more"
+    kind: package
+    lifecycle: active
+    ownership: original
+    publication: controlled
+    maintenance: fresher

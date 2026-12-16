@@ -6,43 +6,63 @@ Business control plane for the Warpgogol fleet of Dart and Flutter packages, gov
 
 <!-- forge:products-table -->
 
-The fleet — 32 managed products, each an independent repository:
+The fleet — 32 managed products grouped by publication ownership and lifecycle role:
+
+### Controlled published packages (23)
 
 <!-- prettier-ignore -->
-| Product | Description |
-| --- | --- |
-| [ai_gen](https://github.com/syrokomskyi/ai_gen) | Generates names, images, geo, colors, people, and animals by querying AI — or deterministic fakes |
-| [animation_tools](https://github.com/syrokomskyi/animation_tools) | Batch-processes Spine animation folders: copy, scale, rename, remove, and filter across atlas, skeleton, and image files |
-| [astronomical_measurements](https://github.com/syrokomskyi/astronomical_measurements) | Astronomical distances in one Unit type — millimetres to gigaparsecs with exact-ratio conversions |
-| [base_server](https://github.com/syrokomskyi/base_server) | A base for creating virtual servers |
-| [cross_file_manager](https://github.com/syrokomskyi/cross_file_manager) | Loads files in Flutter apps from assets, filesystem, URLs, or Firebase — plain or zipped — through a prioritized loader chain |
-| [dart_company_lints](https://github.com/syrokomskyi/dart_company_lints) | The company lint rule set for Dart, built on the official dart-lang rules |
-| [dart_flutter_fresher](https://github.com/syrokomskyi/dart_flutter_fresher) | Maintenance base of the fleet — the three-tier Fresher template hierarchy that regenerates package files and READMEs |
-| [dart_helpers](https://github.com/syrokomskyi/dart_helpers) | General-purpose helpers for Dart development |
-| [dart_tiledmap](https://github.com/syrokomskyi/dart_tiledmap) | Pure Dart TiledMap library — parses TMX files into useful representations |
-| [datapipe](https://github.com/syrokomskyi/datapipe) | Typed pipe-and-pump pipelines for converting data between formats — files, byte lists, Base64, whole directories |
-| [domain_aim](https://github.com/syrokomskyi/domain_aim) | Appraises top-level domains for a purpose through graded suitability tables |
-| [domain_available](https://github.com/syrokomskyi/domain_available) | Checks domain name availability across TLDs through the documented RDAP standard (RFC 7482) |
-| [domain_price](https://github.com/syrokomskyi/domain_price) | Estimates domain registration prices in euro from a bundled, extensible price table |
-| [flutter_grpc_demo](https://github.com/syrokomskyi/flutter_grpc_demo) | Full-stack Dart demo — Flutter client and gRPC server sharing generated protobuf contracts |
-| [flutter_helpers](https://github.com/syrokomskyi/flutter_helpers) | General-purpose helpers for Flutter development |
-| [flutter_image_converter](https://github.com/syrokomskyi/flutter_image_converter) | Converts images between image.Image, ui.Image, widget.Image, ImageProvider, and Uint8List with extension methods |
-| [fresher](https://github.com/syrokomskyi/fresher) | Keeps many projects up to date from one external base — files, READMEs, and dependencies regenerated from a three-tier template hierarchy |
-| [id_gen](https://github.com/syrokomskyi/id_gen) | Identifier generators — random UUIDs, human-readable slugs transliterated from Cyrillic, always-increasing time integers |
-| [json_dart](https://github.com/syrokomskyi/json_dart) | JSON extension methods — pretty-printing, typed decoding, secret blurring, insignificant-field dropping |
-| [magic_draw](https://github.com/syrokomskyi/magic_draw) | Canvas widget for animated interactive effects — gesture paths, tap effects, particle pools orchestrated through BLoC |
-| [publish_tools](https://github.com/syrokomskyi/publish_tools) | One-command release pipeline — commit to GitHub, publish to pub.dev and Homebrew |
-| [pure_dart_ui](https://github.com/syrokomskyi/pure_dart_ui) | Pure-Dart adaptations of dart:ui foundation classes — Color, Offset, Size, Rect — for the VM without the Flutter engine |
-| [replace_palette](https://github.com/syrokomskyi/replace_palette) | Recolors images to a fixed palette with color-model-aware nearest-color matching |
-| [stacked_card_carousel](https://github.com/syrokomskyi/stacked_card_carousel) | Vertical carousel widget with stacked cards |
-| [thematic_images](https://github.com/syrokomskyi/thematic_images) | Thematic images by keywords and size — openly licensed via the Openverse API or offline bundled datasets |
-| [thematic_names](https://github.com/syrokomskyi/thematic_names) | Endless streams of curated thematic names — one thousand unique names per theme, looped without repetition |
-| [tiled_dart](https://github.com/syrokomskyi/tiled.dart) | Parses maps produced by the Tiled map editor (the `tiled` package) |
-| [title_widget](https://github.com/syrokomskyi/title_widget) | Frosted-glass titles — text or any widget blurred over a backdrop, clipped to shapes, with gradients |
-| [uni_color_model](https://github.com/syrokomskyi/uni_color_model) | Universal color structure — any model (CMYK, RGB, HSL…), alpha, channel depth, transformations |
-| [uni_color_name](https://github.com/syrokomskyi/uni_color_name) | Identifies colors by name and vice versa — over 1000 names with fuzzy search |
-| [uni_color_palette](https://github.com/syrokomskyi/uni_color_palette) | Color palettes with original sources — Pantone, RAL, Zeplin, Commodore 64, and more |
-| [wfile](https://github.com/syrokomskyi/wfile) | Reads and writes JSON, image, text, binary, and XML files with one-line calls |
+| Product | Profile | Description |
+| --- | --- | --- |
+| [animation_tools](https://github.com/syrokomskyi/animation_tools) | package · active · original · controlled · fresher | Batch-processes Spine animation folders: copy, scale, rename, remove, and filter across atlas, skeleton, and image files |
+| [astronomical_measurements](https://github.com/syrokomskyi/astronomical_measurements) | package · active · original · controlled · fresher | Astronomical distances in one Unit type — millimetres to gigaparsecs with exact-ratio conversions |
+| [cross_file_manager](https://github.com/syrokomskyi/cross_file_manager) | package · active · original · controlled · fresher | Loads files in Flutter apps from assets, filesystem, URLs, or Firebase — plain or zipped — through a prioritized loader chain |
+| [dart_company_lints](https://github.com/syrokomskyi/dart_company_lints) | package · legacy · fork · controlled · fresher | The company lint rule set for Dart, built on the official dart-lang rules |
+| [dart_tiledmap](https://github.com/syrokomskyi/dart_tiledmap) | package · active · original · controlled · fresher | Pure Dart TiledMap library — parses TMX files into useful representations |
+| [datapipe](https://github.com/syrokomskyi/datapipe) | package · active · original · controlled · fresher | Typed pipe-and-pump pipelines for converting data between formats — files, byte lists, Base64, whole directories |
+| [domain_aim](https://github.com/syrokomskyi/domain_aim) | package · active · original · controlled · fresher | Appraises top-level domains for a purpose through graded suitability tables |
+| [domain_available](https://github.com/syrokomskyi/domain_available) | package · active · original · controlled · fresher | Checks domain name availability across TLDs through the documented RDAP standard (RFC 7482) |
+| [domain_price](https://github.com/syrokomskyi/domain_price) | package · active · original · controlled · fresher | Estimates domain registration prices in euro from a bundled, extensible price table |
+| [flutter_image_converter](https://github.com/syrokomskyi/flutter_image_converter) | package · active · original · controlled · fresher | Converts images between image.Image, ui.Image, widget.Image, ImageProvider, and Uint8List with extension methods |
+| [fresher](https://github.com/syrokomskyi/fresher) | package · active · original · controlled · fresher | Keeps many projects up to date from one external base — files, READMEs, and dependencies regenerated from a three-tier template hierarchy |
+| [id_gen](https://github.com/syrokomskyi/id_gen) | package · active · original · controlled · fresher | Identifier generators — random UUIDs, human-readable slugs transliterated from Cyrillic, always-increasing time integers |
+| [json_dart](https://github.com/syrokomskyi/json_dart) | package · active · original · controlled · fresher | JSON extension methods — pretty-printing, typed decoding, secret blurring, insignificant-field dropping |
+| [magic_draw](https://github.com/syrokomskyi/magic_draw) | package · active · original · controlled · fresher | Canvas widget for animated interactive effects — gesture paths, tap effects, particle pools orchestrated through BLoC |
+| [pure_dart_ui](https://github.com/syrokomskyi/pure_dart_ui) | package · active · original · controlled · fresher | Pure-Dart adaptations of dart:ui foundation classes — Color, Offset, Size, Rect — for the VM without the Flutter engine |
+| [replace_palette](https://github.com/syrokomskyi/replace_palette) | package · active · original · controlled · fresher | Recolors images to a fixed palette with color-model-aware nearest-color matching |
+| [thematic_images](https://github.com/syrokomskyi/thematic_images) | package · active · original · controlled · fresher | Thematic images by keywords and size — openly licensed via the Openverse API or offline bundled datasets |
+| [thematic_names](https://github.com/syrokomskyi/thematic_names) | package · active · original · controlled · fresher | Endless streams of curated thematic names — one thousand unique names per theme, looped without repetition |
+| [title_widget](https://github.com/syrokomskyi/title_widget) | package · active · original · controlled · fresher | Frosted-glass titles — text or any widget blurred over a backdrop, clipped to shapes, with gradients |
+| [uni_color_model](https://github.com/syrokomskyi/uni_color_model) | package · active · original · controlled · fresher | Universal color structure — any model (CMYK, RGB, HSL…), alpha, channel depth, transformations |
+| [uni_color_name](https://github.com/syrokomskyi/uni_color_name) | package · active · original · controlled · fresher | Identifies colors by name and vice versa — over 1000 names with fuzzy search |
+| [uni_color_palette](https://github.com/syrokomskyi/uni_color_palette) | package · active · original · controlled · fresher | Color palettes with original sources — Pantone, RAL, Zeplin, Commodore 64, and more |
+| [wfile](https://github.com/syrokomskyi/wfile) | package · active · original · controlled · fresher | Reads and writes JSON, image, text, binary, and XML files with one-line calls |
+
+### Internal / experimental (4)
+
+<!-- prettier-ignore -->
+| Product | Profile | Description |
+| --- | --- | --- |
+| [ai_gen](https://github.com/syrokomskyi/ai_gen) | package · experimental · original · internal · manual | Generates names, images, geo, colors, people, and animals by querying AI — or deterministic fakes |
+| [base_server](https://github.com/syrokomskyi/base_server) | package · experimental · original · internal · manual | A base for creating virtual servers |
+| [dart_helpers](https://github.com/syrokomskyi/dart_helpers) | package · active · original · internal · manual | General-purpose helpers for Dart development |
+| [flutter_helpers](https://github.com/syrokomskyi/flutter_helpers) | package · active · original · internal · manual | General-purpose helpers for Flutter development |
+
+### Infrastructure / demo (2)
+
+<!-- prettier-ignore -->
+| Product | Profile | Description |
+| --- | --- | --- |
+| [dart_flutter_fresher](https://github.com/syrokomskyi/dart_flutter_fresher) | template · active · original · not-applicable · manual | Maintenance base of the fleet — the three-tier Fresher template hierarchy that regenerates package files and READMEs |
+| [flutter_grpc_demo](https://github.com/syrokomskyi/flutter_grpc_demo) | demo · active · original · not-applicable · manual | Full-stack Dart demo — Flutter client and gRPC server sharing generated protobuf contracts |
+
+### Forks / upstream (3)
+
+<!-- prettier-ignore -->
+| Product | Profile | Description |
+| --- | --- | --- |
+| [publish_tools](https://github.com/syrokomskyi/publish_tools) | package · experimental · fork · upstream · manual | One-command release pipeline — commit to GitHub, publish to pub.dev and Homebrew |
+| [stacked_card_carousel](https://github.com/syrokomskyi/stacked_card_carousel) | package · experimental · fork · upstream · manual | Vertical carousel widget with stacked cards |
+| [tiled_dart](https://github.com/syrokomskyi/tiled.dart) | workspace · experimental · fork · upstream · manual | Parses maps produced by the Tiled map editor (the `tiled` package) |
 
 <!-- /forge:products-table -->
 
