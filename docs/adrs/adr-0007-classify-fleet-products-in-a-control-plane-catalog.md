@@ -5,12 +5,12 @@ title: "Classify fleet products in a control-plane catalog"
 #   proposed → reviewing → accepted → implemented
 #   any → superseded (requires supersededBy)
 #   any → rejected
-status: accepted
+status: implemented
 scope: workspace
 decider: architecture
 createdAt: 2026-12-16
 updatedAt: 2026-12-16
-implementedAt:
+implementedAt: 2026-12-16
 closedAt:
 supersedes: []
 supersededBy:
