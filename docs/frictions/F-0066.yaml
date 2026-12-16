@@ -1,0 +1,20 @@
+id: F-0066
+created: 2026-12-16
+session: 2026-12-16-12-50-00-5ab183
+category: process
+friction: "The mechanical README-standard checklist reached green while manual
+  source review still found substantive inaccuracies: upstream attribution in
+  dart_tiledmap, exact tileByGid and TsxProvider behavior, UniPalette.file
+  semantics, and the limited implemented conversion surface in uni_color_model."
+signature: mechanical readme checklist misses semantic inaccuracies
+measure: Documented in AGENTS.md that a green mechanical checklist is not
+  semantic proof; release verification must compare claims, fingerprints,
+  examples, attribution, licenses, and limitations against source behavior and
+  provenance, then encode corrections in Fresher inputs.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - docs/reviews/code/pubdev-readme-standard-remediation/review-2026-12-16-14-25-pubdev-readme-standard-remediation.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16
