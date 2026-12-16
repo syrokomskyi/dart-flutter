@@ -1,0 +1,20 @@
+id: F-0058
+created: 2026-12-16
+session: 2026-12-16-04-00-00-63f2a6
+category: docs
+friction: Publisher verification after the fleet release required deep PubDev
+  source research because first-time uploads land on the uploader account and
+  bearer-token client credentials cannot perform the publisher transfer; the
+  transfer requires a browser Admin UI session with CSRF.
+signature: pubdev first upload publisher transfer requires browser session
+measure: Documented the ownership-classification and first-upload
+  publisher-transfer rules in AGENTS.md so future release agents verify latest
+  plus publisher through the API and report pending transfers honestly instead
+  of repeating source archaeology or overclaiming automation.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - docs/reviews/code/pubdev-1x-publication/review-2026-12-16-07-58-pubdev-1x-publication.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16
