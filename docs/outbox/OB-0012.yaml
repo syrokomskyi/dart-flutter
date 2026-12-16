@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0012
+contract: business-roster-lifecycle
+need: "Extend forge/business-roster@1 or provide a governed companion registry schema plus validation and rendering surface for product kind, lifecycle, publication eligibility, ownership/upstream state, and maintenance coverage while preserving strict roster rewrites."
+why: "The 2026-12-16 fleet audit of this 32-product business could not represent why 9 active roster rows are intentionally unpublished, experimental, demo, template, or upstream-controlled; ADR-0005 documents that strict businessRosterSchema strips unknown fields, so lifecycle facts currently live only in pubspecs, reviews, and operator memory."
+state: open

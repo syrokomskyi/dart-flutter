@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dart-flutter fleet architecture audit — 2026-12-16</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5d6b7a;
+      --line: #d9e1e8;
+      --paper: #ffffff;
+      --wash: #f5f7fa;
+      --brand: #f36000;
+      --good: #087f5b;
+      --warn: #9a6200;
+      --risk: #b42318;
+      --bad-bg: #fff1f0;
+      --good-bg: #ecfdf3;
+      --warn-bg: #fffaeb;
+      --info-bg: #eef4ff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--wash); line-height: 1.52; }
+    main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 72px; }
+    header { padding: 32px; border-radius: 20px; color: white; background: linear-gradient(135deg, #17202a, #26364a 68%, #34455d); box-shadow: 0 18px 50px rgb(23 32 42 / 18%); }
+    header h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 46px); line-height: 1.05; }
+    header p { max-width: 850px; margin: 8px 0 0; color: #d9e4ef; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 13px; font-weight: 650; }
+    header .pill { border-color: rgb(255 255 255 / 24%); background: rgb(255 255 255 / 10%); color: #f3f7fb; }
+    h2 { margin: 42px 0 14px; font-size: 27px; }
+    h3 { margin: 0 0 8px; font-size: 21px; }
+    h4 { margin: 20px 0 8px; font-size: 16px; }
+    p { margin: 8px 0; }
+    code { padding: 1px 5px; border-radius: 5px; background: #edf1f5; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+    .grid { display: grid; gap: 14px; }
+    .grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid.three { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card { border: 1px solid var(--line); border-radius: 16px; background: var(--paper); padding: 22px; box-shadow: 0 7px 24px rgb(23 32 42 / 6%); }
+    .metric { padding: 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--paper); }
+    .metric strong { display: block; font-size: 31px; line-height: 1; }
+    .metric span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+    .badge.strong { color: var(--good); background: var(--good-bg); }
+    .badge.explore { color: var(--warn); background: var(--warn-bg); }
+    .badge.risk { color: var(--risk); background: var(--bad-bg); }
+    .badge.info { color: #175cd3; background: var(--info-bg); }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-size: 14px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #eef2f6; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    .small { color: var(--muted); font-size: 13px; }
+    .ok { color: var(--good); font-weight: 750; }
+    .warn { color: var(--warn); font-weight: 750; }
+    .risk { color: var(--risk); font-weight: 750; }
+    .candidate { margin-top: 18px; border-left: 5px solid var(--brand); }
+    .candidate h3 { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .files { margin: 10px 0 14px; color: var(--muted); font-size: 13px; }
+    .diagrams { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-top: 14px; }
+    .diagram { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .diagram .caption { padding: 7px 10px; background: #edf1f5; color: var(--muted); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .diagram pre { margin: 0; padding: 14px; overflow-x: auto; background: #fbfcfe; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .arrow { color: var(--brand); font-weight: 900; }
+    .callout { margin: 16px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: #fbfcfe; }
+    .callout.risky { border-color: #f3c2bd; background: var(--bad-bg); }
+    .callout.goodish { border-color: #abefc6; background: var(--good-bg); }
+    .callout.warning { border-color: #fedf89; background: var(--warn-bg); }
+    ul { margin-top: 6px; }
+    li { margin: 4px 0; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>dart-flutter fleet architecture and publication audit</h1>
+    <p>Repository-root review of all 32 managed Dart and Flutter products: publication truth on pub.dev, portfolio lifecycle coherence, release professionalism, verification depth, and deepening opportunities expressed in module/interface/depth/seam/adapter/leverage/locality vocabulary.</p>
+    <div class="meta">
+      <span class="pill">Scope: repository root</span>
+      <span class="pill">Date: 2026-12-16 17:59 +01:00</span>
+      <span class="pill">Mode: EXPLORE / document-only</span>
+      <span class="pill">Evidence: local Git + pubspecs, pub.dev API, GitHub API, persisted reviews</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Executive answer</h2>
+    <div class="grid three">
+      <div class="metric"><strong>23/23</strong><span>controlled publishable packages are on pub.dev with matching local latest versions</span></div>
+      <div class="metric"><strong>160/160</strong><span>current pub.dev score for every controlled publishable package</span></div>
+      <div class="metric"><strong>9</strong><span>roster products are not controlled published packages and need explicit lifecycle treatment</span></div>
+    </div>
+    <div class="callout goodish">
+      <p><strong>Publication conclusion.</strong> Every product in the controlled publishable set is published under <code>warpgogol.com</code>, the local version equals the pub.dev latest version, and the public score is full. The verified publisher search exposes 22 packages because <code>dart_company_lints</code> is marked discontinued/unlisted; its package publisher endpoint still confirms <code>warpgogol.com</code>.</p>
+      <p><strong>Missing-product conclusion.</strong> No pub.dev package owned by <code>warpgogol.com</code> is absent from the local roster. The legacy <code>syrokomskyi.com</code> publisher page currently exposes zero packages. A caveat remains: pub.dev does not provide a complete public inventory for unverified personal uploaders, so this negative answer is evidence-based rather than mathematically absolute.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Publication inventory</h2>
+    <table>
+      <thead><tr><th>Package</th><th>Local</th><th>pub.dev latest</th><th>Publisher</th><th>Score</th><th>Inventory note</th></tr></thead>
+      <tbody>
+        <tr><td><code>wfile</code></td><td>1.1.0</td><td>1.1.0</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>animation_tools</code></td><td>1.1.0</td><td>1.1.0</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>astronomical_measurements</code></td><td>1.0.1</td><td>1.0.1</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>cross_file_manager</code></td><td>1.1.0</td><td>1.1.0</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>dart_company_lints</code></td><td>1.0.2</td><td>1.0.2</td><td>warpgogol.com</td><td>160/160</td><td class="warn">match, but discontinued/unlisted</td></tr>
+        <tr><td><code>dart_tiledmap</code></td><td>1.1.1</td><td>1.1.1</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match; repository is public now</td></tr>
+        <tr><td><code>datapipe</code></td><td>1.1.1</td><td>1.1.1</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>domain_aim</code></td><td>1.0.1</td><td>1.0.1</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>domain_available</code></td><td>1.1.0</td><td>1.1.0</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>domain_price</code></td><td>1.0.1</td><td>1.0.1</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>flutter_image_converter</code></td><td>1.0.1</td><td>1.0.1</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>fresher</code></td><td>1.1.1</td><td>1.1.1</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>id_gen</code></td><td>1.1.1</td><td>1.1.1</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>json_dart</code></td><td>1.1.0</td><td>1.1.0</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>magic_draw</code></td><td>1.1.0</td><td>1.1.0</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>pure_dart_ui</code></td><td>1.0.2</td><td>1.0.2</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match; one open issue needs triage</td></tr>
+        <tr><td><code>replace_palette</code></td><td>1.1.0</td><td>1.1.0</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>thematic_images</code></td><td>1.1.0</td><td>1.1.0</td><td>warpgogol.com</td><td>160/160</td><td class="warn">match; embedded-data architecture risk</td></tr>
+        <tr><td><code>thematic_names</code></td><td>1.0.1</td><td>1.0.1</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>title_widget</code></td><td>1.0.0</td><td>1.0.0</td><td>warpgogol.com</td><td>160/160</td><td class="ok">match</td></tr>
+        <tr><td><code>uni_color_model</code></td><td>1.1.1</td><td>1.1.1</td><td>warpgogol.com</td><td>160/160</td><td class="warn">match; I/O leakage narrows platforms</td></tr>
+        <tr><td><code>uni_color_name</code></td><td>1.1.1</td><td>1.1.1</td><td>warpgogol.com</td><td>160/160</td><td class="warn">match; inherits platform narrowing</td></tr>
+        <tr><td><code>uni_color_palette</code></td><td>1.1.1</td><td>1.1.1</td><td>warpgogol.com</td><td>160/160</td><td class="warn">match; inherits platform narrowing</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>The nine roster exceptions</h2>
+    <table>
+      <thead><tr><th>Product</th><th>Current state</th><th>Evidence</th><th>Professional decision needed</th></tr></thead>
+      <tbody>
+        <tr><td><code>ai_gen</code></td><td>internal, <code>publish_to: none</code></td><td>real AI backend explicitly unimplemented; path dependencies; no CI; stale <code>signmotion</code> repository metadata</td><td>either harden and publish after replacing path dependencies/canonicalizing metadata, or classify as internal</td></tr>
+        <tr><td><code>base_server</code></td><td>internal experimental, private/invisible GitHub repo</td><td><code>publish_to: none</code>; no LICENSE/SECURITY/CONTRIBUTING; no CI; path dependency on <code>dart_helpers</code></td><td>classify as experimental infrastructure; only productize after visibility/license/CI decisions</td></tr>
+        <tr><td><code>dart_flutter_fresher</code></td><td>template/overlay base, no root pubspec</td><td>no root LICENSE or workflow despite being public infrastructure</td><td>classify as infrastructure and give it first-class license/verification ownership</td></tr>
+        <tr><td><code>dart_helpers</code></td><td>internal utility package</td><td><code>publish_to: none</code>; pub.dev name is occupied by unrelated <code>hanlogy.com</code> package; umbrella module re-exports third-party packages</td><td>do not publish under the occupied name; either split/rename or formally keep internal</td></tr>
+        <tr><td><code>flutter_grpc_demo</code></td><td>demo workspace</td><td>no root pubspec, LICENSE, or CI; nested client/server/share manifests are all <code>publish_to: none</code></td><td>classify as demo/example, not a product awaiting publication</td></tr>
+        <tr><td><code>flutter_helpers</code></td><td>internal utility package</td><td><code>publish_to: none</code>; no CI; depends by path on unpublished <code>dart_helpers</code></td><td>same lifecycle decision as <code>dart_helpers</code>; publication is blocked by the helper chain</td></tr>
+        <tr><td><code>publish_tools</code></td><td>fork/workspace</td><td>pub.dev package is owned by <code>muayid.com</code> at 1.0.1+1; local pubspec still points to upstream <code>faithoflifedev</code></td><td>contribute upstream, rebrand under an owned name, or mark as non-owned fork</td></tr>
+        <tr><td><code>stacked_card_carousel</code></td><td>fork/workspace</td><td>pub.dev package is upstream 0.0.4 with substantial usage; local 1.0.0 is unpublished and metadata points to upstream</td><td>upstream contribution, owned rename, or explicit fork status</td></tr>
+        <tr><td><code>tiled_dart</code></td><td>fork workspace</td><td>checked out on <code>parse_multilinetext_fix</code>, 16 commits ahead of fork <code>main</code>; pub.dev <code>tiled</code> is owned by <code>flame-engine.org</code></td><td>decide whether this is an upstream contribution branch, a fork to archive, or an independently renamed product</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Deepening opportunities</h2>
+    <p class="small">The candidates below use the deep-module vocabulary deliberately: a deep module hides meaningful implementation complexity behind a small interface; a seam is the replaceable edge; an adapter translates across that seam; leverage means one improvement helps many consumers; locality means reasoning, changing, and testing stay in one place.</p>
+
+    <article class="card candidate">
+      <h3>1. Deepen the fleet registry module <span class="badge strong">Strong</span></h3>
+      <div class="files"><strong>Files:</strong> <code>system/products.yaml</code>, <code>system/products-descriptions.yaml</code>, <code>README.md</code>, <code>scripts/sync-products-readme.mjs</code>, product <code>pubspec.yaml</code> files, persisted publication reviews</div>
+      <h4>Problem</h4>
+      <p>The roster module is shallow: its interface exposes little more than <code>id/path/remote/status</code>, but the real meaning of “product” is scattered across pubspec <code>publish_to</code> fields, pub.dev ownership, upstream forks, Fresher overlay presence, review prose, and operator memory. Understanding why <code>dart_company_lints</code> is discontinued yet “active”, or why <code>tiled_dart</code> is not publishable, requires bouncing between many small surfaces.</p>
+      <h4>Solution</h4>
+      <p>Create a deep fleet-registry module whose small interface answers lifecycle questions directly: controlled publishable, legacy/discontinued, internal library, demo, infrastructure, upstream fork, or rename candidate. Because the Forge roster schema is strict, either upstream schema support is needed or a control-plane-owned companion registry must version the additional facts. Render the README table with lifecycle visibility rather than presenting all 32 products as equivalent.</p>
+      <h4>Benefits</h4>
+      <ul>
+        <li><strong>Locality:</strong> lifecycle classification is changed once, not reconstructed in each release review.</li>
+        <li><strong>Leverage:</strong> publication sweeps, documentation generation, audits, and operator reporting consume the same seam.</li>
+        <li><strong>Tests:</strong> the registry can enforce impossible states mechanically — for example, a discontinued package cannot remain presentationally “active” without an explicit waiver.</li>
+      </ul>
+      <div class="diagrams">
+        <div class="diagram"><div class="caption">Before — shallow registry</div><pre>roster.yaml
+  id/path/remote/status=active
+        │
+        ├─ pubspec publish_to?
+        ├─ pub.dev owner?
+        ├─ Fresher overlay?
+        ├─ fork or original?
+        └─ review prose memory?
+             ↓
+ classification reconstructed every time</pre></div>
+        <div class="diagram"><div class="caption">After — deep registry module</div><pre>small interface:
+  lifecycle(product)
+  publication(product)
+  ownership(product)
+        │
+        ▼
+fleet registry module
+  hides roster + pubspec + pub.dev
+  + upstream/fork metadata
+        │
+        └─ adapters → README, audit, release planner</pre></div>
+      </div>
+    </article>
+
+    <article class="card candidate">
+      <h3>2. Deepen release provenance behind one seam <span class="badge strong">Strong</span></h3>
+      <div class="files"><strong>Files:</strong> product <code>CHANGELOG.md</code>, product <code>pubspec.yaml</code>, Git tags, <code>.github/workflows/*</code>, <code>publish_tools</code>, <code>docs/reviews/code/pubdev-*</code></div>
+      <h4>Problem</h4>
+      <p>Release truth is distributed across changelogs, pubspec versions, commit hashes, pub.dev API responses, and review documents. Controlled product repositories currently have no version tags at all. A previous review also accepted formatting-only commits after some publications, so parts of GitHub source are not byte-identical to the corresponding pub.dev archives. The release “module” is therefore shallow in practice: its interface is easy to ask (“what exactly was published?”), but the answer requires manual archaeology.</p>
+      <h4>Solution</h4>
+      <p>Introduce a release-provenance module: tag every published version at the exact publish commit, generate GitHub Releases or machine-readable release records, and make publication verification write back one evidence object. The seam can be implemented through tag-driven publishing or a control-plane release ledger; <code>publish_tools</code> should either serve that role intentionally or stop being treated as a fleet product.</p>
+      <h4>Benefits</h4>
+      <ul>
+        <li><strong>Locality:</strong> artifact version ↔ commit ↔ archive evidence is resolved in one place.</li>
+        <li><strong>Leverage:</strong> every package inherits the same provenance contract instead of relying on release-session discipline.</li>
+        <li><strong>Tests:</strong> a fleet audit can fail when a pub.dev latest version lacks a matching tag or evidence record.</li>
+      </ul>
+      <div class="diagrams">
+        <div class="diagram"><div class="caption">Before — scattered evidence</div><pre>pubspec ─┐
+changelog ├─ reviewer reconstructs
+git HEAD ─┤   “what was published?”
+pub.dev ──┘
+(no release tags)</pre></div>
+        <div class="diagram"><div class="caption">After — provenance seam</div><pre>release query
+     │
+     ▼
+release ledger / tag
+ version + commit + archive sha
+     │
+     ├─ adapter → pub.dev verification
+     └─ adapter → GitHub release/tag audit</pre></div>
+      </div>
+    </article>
+
+    <article class="card candidate">
+      <h3>3. Remove the I/O leak from the Uni Color core module <span class="badge strong">Strong</span></h3>
+      <div class="files"><strong>Files:</strong> <code>products/uni_color_model/lib/src/palette.dart</code>, <code>products/uni_color_model/lib/uni_color_model.dart</code>, <code>products/uni_color_model/pubspec.yaml</code>, downstream <code>uni_color_name</code>, <code>uni_color_palette</code>, <code>replace_palette</code></div>
+      <h4>Problem</h4>
+      <p><code>uni_color_model</code> is conceptually a pure-Dart core module, but one convenience constructor, <code>UniPalette.file</code>, imports <code>wfile</code> and therefore <code>dart:io</code>. That single edge makes the core and downstream color family lose web/Wasm platform tags on pub.dev. The implementation is mostly pure, yet the interface leaks filesystem concerns across the module seam.</p>
+      <h4>Solution</h4>
+      <p>Keep palette construction in the core as pure data transformation — rows, bytes, JSON strings, or iterables — and move file loading into an adapter. Possible shapes: a separate <code>uni_color_model_io</code> package, a small <code>wfile</code> extension package, or a major-version redesign of <code>UniPalette.file</code>. Because the constructor is public in a 1.x package, this is a governed versioning decision rather than a silent edit.</p>
+      <h4>Benefits</h4>
+      <ul>
+        <li><strong>Locality:</strong> color semantics stay in the color core; filesystem failure and path handling stay in the I/O adapter.</li>
+        <li><strong>Leverage:</strong> <code>uni_color_model</code>, <code>uni_color_name</code>, and <code>uni_color_palette</code> can become web/Wasm-compatible together.</li>
+        <li><strong>Tests:</strong> pure palette validation can run in browser/Wasm lanes; file errors are tested once behind the adapter seam.</li>
+      </ul>
+      <div class="diagrams">
+        <div class="diagram"><div class="caption">Before — leaky seam</div><pre>uni_color_model (pure concept)
+        │
+        ├─ colors/palettes
+        └─ UniPalette.file ── wfile ── dart:io
+                  │
+                  ▼
+      whole family loses web/Wasm</pre></div>
+        <div class="diagram"><div class="caption">After — adapter at the seam</div><pre>uni_color_model core
+  rows/json/iterables only
+        ▲
+        │ pure interface
+        │
+uni_color_model_io adapter
+  file paths + dart:io errors</pre></div>
+      </div>
+    </article>
+
+    <article class="card candidate">
+      <h3>4. Replace the generated image byte array with a data adapter and provenance manifest <span class="badge strong">Strong</span></h3>
+      <div class="files"><strong>Files:</strong> <code>products/thematic_images/lib/src/images/local_images_data.dart</code>, <code>products/thematic_images/lib/src/images/local_images.dart</code>, <code>products/thematic_images/tool/README.md</code>, <code>products/thematic_images/LICENSE</code></div>
+      <h4>Problem</h4>
+      <p><code>thematic_images</code> embeds 76 images as decimal byte arrays in a generated Dart file. The committed file is about 40 MB in HEAD and roughly 43–44 MB in the working tree with line-ending expansion; a formatting commit exploded it to millions of lines. This is compile-input and repository-weight complexity with almost no corresponding interface depth. Separately, the bundled offline image dataset has no per-image source/license/author manifest even though the package claims openly licensed images; some open licenses require attribution.</p>
+      <h4>Solution</h4>
+      <p>Introduce a dataset adapter behind the existing small <code>LocalImages</code> interface. Store compact binary payloads or compressed/base64 resources, generate a manifest containing source, license, author, and attribution requirements, and consider separating the offline dataset into an optional package. Keep a tiny test fixture inside the core test suite and validate the manifest mechanically.</p>
+      <h4>Benefits</h4>
+      <ul>
+        <li><strong>Locality:</strong> image decoding remains in <code>LocalImages</code>; storage representation and provenance live behind the dataset adapter.</li>
+        <li><strong>Leverage:</strong> smaller repositories, faster analysis/compilation, cleaner publication archives, and clearer legal evidence help every consumer.</li>
+        <li><strong>Tests:</strong> adapter tests can verify byte integrity and license-manifest completeness without parsing a 40 MB Dart literal.</li>
+      </ul>
+      <div class="diagrams">
+        <div class="diagram"><div class="caption">Before — shallow data blob</div><pre>LocalImages
+    │
+    ▼
+40 MB generated Dart literal
+  76 images as decimal bytes
+  no per-image license metadata</pre></div>
+        <div class="diagram"><div class="caption">After — deep dataset module</div><pre>LocalImages
+    │ small interface: next bytes
+    ▼
+dataset adapter
+  compact binary/encoded resources
+  provenance + license manifest
+  integrity checks</pre></div>
+      </div>
+    </article>
+
+    <article class="card candidate">
+      <h3>5. Decompose or formally internalize the helper umbrella modules <span class="badge explore">Worth exploring</span></h3>
+      <div class="files"><strong>Files:</strong> <code>products/dart_helpers/lib/dart_helpers.dart</code>, <code>products/dart_helpers/pubspec.yaml</code>, <code>products/flutter_helpers/lib/flutter_helpers.dart</code>, consumers in <code>base_server</code> and <code>flutter_grpc_demo</code></div>
+      <h4>Problem</h4>
+      <p><code>dart_helpers</code> is an umbrella interface over unrelated helpers plus direct re-exports of <code>dartx</code>, <code>json_dart</code>, <code>strings</code>, and <code>vector_math</code>. That makes the interface broad but shallow: consumers cannot tell which concepts are owned by the module and which are merely passed through. The pub.dev name is already occupied by an unrelated publisher, while local products depend on it through path dependencies. <code>flutter_helpers</code> inherits the ambiguity.</p>
+      <h4>Solution</h4>
+      <p>First decide the lifecycle: internal workspace utility, renamed publishable product, or decomposition. If productized, split by cohesive concepts — geometry/anchoring, color conversion, JSON converters, filesystem/logging — and stop re-exporting third-party packages as if they were the module's own interface. If internal, remove publication ambiguity and treat it as shared workspace infrastructure rather than a product.</p>
+      <h4>Benefits</h4>
+      <ul>
+        <li><strong>Locality:</strong> each helper concept has an owner instead of being hidden inside a grab-bag.</li>
+        <li><strong>Leverage:</strong> smaller modules can be reused without importing unrelated dependencies.</li>
+        <li><strong>Tests:</strong> behavior moves closer to call sites and cohesive invariants, rather than testing an umbrella export list.</li>
+      </ul>
+      <div class="diagrams">
+        <div class="diagram"><div class="caption">Before — broad shallow umbrella</div><pre>consumer
+   │
+   ▼
+dart_helpers
+ ├─ own helpers
+ ├─ re-export dartx
+ ├─ re-export strings
+ ├─ re-export vector_math
+ └─ re-export json_dart</pre></div>
+        <div class="diagram"><div class="caption">After — cohesive deep modules</div><pre>consumer ─┬─ geometry module
+          ├─ json-converter module
+          └─ io/logging module
+small interfaces, owned implementations
+third-party packages stay dependencies,
+not re-exported identity</pre></div>
+      </div>
+    </article>
+
+    <article class="card candidate">
+      <h3>6. Turn fleet verification from prose evidence into an executable deep module <span class="badge strong">Strong</span></h3>
+      <div class="files"><strong>Files:</strong> <code>products/*/.github/workflows/*</code>, <code>scripts/</code>, <code>test/products-readme.test.mjs</code>, persisted review matrices, <code>AGENTS.md</code> verification rules</div>
+      <h4>Problem</h4>
+      <p>The fleet has strong session evidence, but much of it is prose in reviews rather than a recurring executable interface. Dart package CI generally runs only Ubuntu + stable; coverage is not measured; lower SDK bounds are not tested; dependency-policy violations such as future-major ranges are not mechanically ratcheted; GitHub metadata and pub.dev drift require ad hoc scripts. The verification module is shallow relative to the operational complexity it hides only during manual sessions.</p>
+      <h4>Solution</h4>
+      <p>Create a fleet audit command/module in the control plane with a small interface and machine-readable output. It should verify publication drift, tag/provenance presence, semver constraint policy, lifecycle classification, license/supporting documents, GitHub metadata synchronization, lower-bound SDK lanes, and coverage thresholds. Product CI can remain distributed, while the control plane owns fleet invariants.</p>
+      <h4>Benefits</h4>
+      <ul>
+        <li><strong>Locality:</strong> fleet invariants live in executable policy rather than review memory.</li>
+        <li><strong>Leverage:</strong> one audit improvement applies to every current and future product.</li>
+        <li><strong>Tests:</strong> negative probes can prove the audit catches dirty publication state, missing tags, unsafe constraints, and lifecycle drift.</li>
+      </ul>
+      <div class="diagrams">
+        <div class="diagram"><div class="caption">Before — manual reconstruction</div><pre>session agent
+  ├─ query pub.dev
+  ├─ inspect pubspecs
+  ├─ inspect GitHub
+  ├─ read old reviews
+  └─ write prose matrix</pre></div>
+        <div class="diagram"><div class="caption">After — executable audit seam</div><pre>fleet audit interface
+        │
+        ▼
+deep verification module
+  adapters → pub.dev, GitHub, pubspecs, CI
+  machine report + negative probes</pre></div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Professionalism findings outside the deepening cards</h2>
+    <table>
+      <thead><tr><th>Finding</th><th>Evidence</th><th>Why it matters</th><th>Suggested direction</th></tr></thead>
+      <tbody>
+        <tr><td>Unsafe future-major dependency ranges</td><td>8 controlled packages use ranges such as <code>path &gt;=1.9.1 &lt;3.0.0</code>, <code>meta &gt;=1.19.0 &lt;3.0.0</code>, or <code>collection &gt;=1.19.1 &lt;=3.0.0</code></td><td>a future breaking 2.x/3.x dependency can be selected without a human review; pub points do not measure this risk</td><td>tighten to semver-compatible upper bounds or adopt an explicit documented wide-range policy with solver probes</td></tr>
+        <tr><td>GitHub presentation is stale</td><td>23/23 controlled GitHub descriptions differ from current pubspec descriptions; 30/31 visible repositories have no GitHub topics; the only non-empty topic set contains the typo <code>transfrom</code></td><td>the public portfolio looks less maintained than the packages actually are; discovery is weakened</td><td>generate/synchronize repository description, homepage, and topics from the same fleet metadata seam</td></tr>
+        <tr><td>Verification depth below the documentation standard's aspirations</td><td>Dart CI is generally Ubuntu + stable only; no coverage reporting; lower SDK bounds are not exercised; Flutter environment constraints are inconsistent</td><td>the honest README verification sections disclose exactly these gaps; full pub points do not imply full engineering assurance</td><td>add coverage and lower-bound/stable matrices selectively, starting with high-leverage packages</td></tr>
+        <tr><td>Lifecycle/legal metadata gaps</td><td><code>dart_flutter_fresher</code> and <code>flutter_grpc_demo</code> are public but have no root license; <code>base_server</code> is invisible/private and has no license; <code>thematic_images</code> lacks per-image provenance</td><td>open-source professionalism and downstream legal certainty depend on these surfaces</td><td>license sweep plus dataset attribution manifest; decide visibility deliberately</td></tr>
+        <tr><td>Dependency update automation is absent</td><td>only <code>dart_company_lints</code> has a Dependabot config, inherited from upstream; fleet updates are manual release waves</td><td>manual waves are powerful but episodic; security and compatibility decay between waves</td><td>prefer a scheduled Fresher/control-plane dependency sweep over 23 inconsistent per-repo configs</td></tr>
+        <tr><td>Community management residue</td><td><code>pure_dart_ui</code> issue #2 “Support Locale” has been open since 2025-05-18</td><td>even one stale issue makes the maintained-portfolio signal weaker</td><td>triage as accepted/rejected/out-of-scope and record the answer publicly</td></tr>
+        <tr><td>Workspace hygiene</td><td>local ignored Flutter build artifacts consume many GB, especially <code>cross_file_manager/example</code> (~11 GB) and large example build trees; root clean script does not target Dart/Flutter build artifacts</td><td>not a package defect, but it slows local audit and increases backup/indexing cost</td><td>extend documented cleanup policy carefully; never delete without operator-approved cleanup rules</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Top recommendation</h2>
+    <div class="callout warning">
+      <p><strong>Start with the fleet lifecycle registry, not with another publication wave.</strong> It is the highest-leverage deepening because the current audit had to reconstruct the publishable set from four different surfaces. Once lifecycle is explicit, the fork decisions, deprecated package presentation, publication eligibility, README rendering, release audits, and operator conversations all become simpler and safer.</p>
+      <p>The first engineering workstream after that should be the Uni Color I/O split: it is small, concrete, and unlocks measurable platform value. The highest legal/professional risk is the <code>thematic_images</code> embedded dataset provenance; it deserves its own focused audit before further feature work.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Verification evidence used</h2>
+    <ul>
+      <li>Local inventory of 32 roster products, including pubspec metadata, examples, tests, workflows, licenses, topics, screenshots, and recursive package manifests.</li>
+      <li>Git state probe: all 32 product repositories were clean and checked-out HEAD equalled their configured upstream; <code>tiled_dart</code> is the branch-topology exception because the upstream is a feature branch.</li>
+      <li>pub.dev API probes: package metadata, publisher endpoint, score endpoint, and publisher search for <code>warpgogol.com</code> and <code>syrokomskyi.com</code>.</li>
+      <li>GitHub API probes: repository visibility, fork status, license detection, descriptions, topics, homepage metadata, and open issue counts.</li>
+      <li>Persisted same-day reviews: <code>pubdev-1x-publication</code>, <code>pubdev-dependency-refresh</code>, <code>pubdev-readme-standard-remediation</code>, and <code>pubdev-score-remediation</code>.</li>
+      <li>Control-plane verification during this audit: <code>pnpm test</code> passed and <code>forge doctor --json</code> reported <code>allPass: true</code>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Generated as a document-only architecture review. No product source code was modified. The missing upstream support-file references in the synced <code>fo-architecture</code> skill are already covered by OB-0009; this report therefore uses the deep-module vocabulary required by the skill body without relying on the absent auxiliary files.
+  </footer>
+</main>
+</body>
+</html>
