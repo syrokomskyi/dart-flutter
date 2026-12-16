@@ -12,6 +12,8 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
+import { compareArchiveToCommit } from "../scripts/sync-products-releases.mjs";
+
 const SCRIPT = resolve("scripts/sync-products-releases.mjs");
 const tempRoots = [];
 
@@ -129,6 +131,35 @@ describe("release provenance ledger", () => {
     const root = makeFixture();
     const result = runSync(root);
     expect(result.status, outputOf(result)).toBe(0);
+  });
+
+  it("normalizes text line endings on both archive and commit sides", () => {
+    const root = makeFixture();
+    const productRoot = join(root, "products", "alpha");
+    writeFileSync(join(productRoot, "crlf.txt"), "one\r\ntwo\r\n");
+    git(productRoot, ["add", "crlf.txt"]);
+    git(productRoot, [
+      "-c",
+      "user.name=Fixture",
+      "-c",
+      "user.email=fixture@example.com",
+      "commit",
+      "-qm",
+      "add crlf fixture",
+    ]);
+    const commit = git(productRoot, ["rev-parse", "HEAD"]);
+
+    const comparison = compareArchiveToCommit(
+      [{ name: "crlf.txt", data: Buffer.from("one\ntwo\n", "utf8") }],
+      productRoot,
+      commit,
+    );
+    expect(comparison).toEqual({
+      archiveFileCount: 1,
+      matchedFileCount: 1,
+      missingFileCount: 0,
+      mismatchedFileCount: 0,
+    });
   });
 
   it("fails when the current controlled package version has no provenance entry", () => {

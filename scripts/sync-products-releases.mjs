@@ -12,7 +12,8 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { parse as parseYaml } from "yaml";
 
@@ -192,7 +193,7 @@ function normalizedText(data) {
   return Buffer.from(data.toString("utf8").replace(/\r\n/g, "\n"), "utf8");
 }
 
-function compareArchiveToCommit(files, productPath, commit) {
+export function compareArchiveToCommit(files, productPath, commit) {
   let missingFileCount = 0;
   let mismatchedFileCount = 0;
 
@@ -207,7 +208,8 @@ function compareArchiveToCommit(files, productPath, commit) {
     if (committed.equals(file.data)) {
       continue;
     }
-    if (!isProbablyBinary(file.name, file.data) && committed.equals(normalizedText(file.data))) {
+    const binary = isProbablyBinary(file.name, file.data) || isProbablyBinary(file.name, committed);
+    if (!binary && normalizedText(committed).equals(normalizedText(file.data))) {
       continue;
     }
     mismatchedFileCount += 1;
@@ -454,15 +456,25 @@ function validateLedger(controlPlane) {
   );
 }
 
-const controlPlane = loadControlPlane();
+async function main() {
+  const controlPlane = loadControlPlane();
 
-if (checkMode) {
-  validateLedger(controlPlane);
-} else {
+  if (checkMode) {
+    validateLedger(controlPlane);
+    return;
+  }
+
   try {
     await refreshLedger(controlPlane);
     validateLedger(controlPlane);
   } catch (error) {
     fail(error instanceof Error ? error.message : String(error));
   }
+}
+
+const invokedAsScript =
+  process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+
+if (invokedAsScript) {
+  await main();
 }
