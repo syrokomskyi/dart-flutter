@@ -13,9 +13,11 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 import { compareArchiveToCommit } from "../scripts/sync-products-releases.mjs";
+import { fleetCheckoutState } from "./fleet-checkout.mjs";
 
 const SCRIPT = resolve("scripts/sync-products-releases.mjs");
 const tempRoots = [];
+const fleetIt = fleetCheckoutState(process.cwd()).mode === "control-plane-only" ? it.skip : it;
 
 function runSync(cwd, args = ["--check"]) {
   return spawnSync(process.execPath, [SCRIPT, ...args], {
@@ -119,13 +121,17 @@ afterEach(() => {
 });
 
 describe("release provenance ledger", () => {
-  it("keeps the committed controlled-release ledger valid offline", () => {
-    const result = runSync(process.cwd());
-    expect(
-      result.status,
-      `release provenance ledger is stale or invalid — run \`node scripts/sync-products-releases.mjs\` after publishing and commit the diff.\n${outputOf(result)}`,
-    ).toBe(0);
-  }, 30_000);
+  fleetIt(
+    "keeps the committed controlled-release ledger valid offline",
+    () => {
+      const result = runSync(process.cwd());
+      expect(
+        result.status,
+        `release provenance ledger is stale or invalid — run \`node scripts/sync-products-releases.mjs\` after publishing and commit the diff.\n${outputOf(result)}`,
+      ).toBe(0);
+    },
+    30_000,
+  );
 
   it("accepts a fixture entry whose commit exists and carries the released pubspec", () => {
     const root = makeFixture();

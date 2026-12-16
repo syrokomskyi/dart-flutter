@@ -12,8 +12,11 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
+import { fleetCheckoutState } from "./fleet-checkout.mjs";
+
 const SCRIPT = resolve("scripts/sync-products-readme.mjs");
 const tempRoots = [];
+const fleetIt = fleetCheckoutState(process.cwd()).mode === "control-plane-only" ? it.skip : it;
 
 function runSync(cwd, args = ["--check"]) {
   return spawnSync(process.execPath, [SCRIPT, ...args], { cwd, encoding: "utf8" });
@@ -74,7 +77,7 @@ afterEach(() => {
 });
 
 describe("README products catalog projection (ADR-0007)", () => {
-  it("keeps the committed README synchronized with system/products-catalog.yaml", () => {
+  fleetIt("keeps the committed README synchronized with system/products-catalog.yaml", () => {
     const result = runSync(process.cwd());
     expect(
       result.status,

@@ -9,6 +9,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
 
+import { fleetCheckoutState } from "./fleet-checkout.mjs";
+
+const fleetIt = fleetCheckoutState(process.cwd()).mode === "control-plane-only" ? it.skip : it;
+
 function readYaml(path) {
   return parseYaml(readFileSync(path, "utf8"));
 }
@@ -44,11 +48,14 @@ function nonCaretConstraints(product) {
 }
 
 describe("fleet dependency constraints", () => {
-  it("keeps non-caret hosted constraints pinned to the operator-approved thematic_images exception", () => {
-    const actual = dependencyPolicyProducts().flatMap(nonCaretConstraints);
-    expect(
-      actual,
-      "Hosted dependency policy requires explicit fresh caret constraints. If this fails, either restore caret form or record a deliberate scoped exception; do not reintroduce broad manual ranges.",
-    ).toEqual(["thematic_images:dependencies:meta:>=1.19.0 <3.0.0"]);
-  });
+  fleetIt(
+    "keeps non-caret hosted constraints pinned to the operator-approved thematic_images exception",
+    () => {
+      const actual = dependencyPolicyProducts().flatMap(nonCaretConstraints);
+      expect(
+        actual,
+        "Hosted dependency policy requires explicit fresh caret constraints. If this fails, either restore caret form or record a deliberate scoped exception; do not reintroduce broad manual ranges.",
+      ).toEqual(["thematic_images:dependencies:meta:>=1.19.0 <3.0.0"]);
+    },
+  );
 });

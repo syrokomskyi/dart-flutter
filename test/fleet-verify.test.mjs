@@ -21,9 +21,11 @@ import {
   parseLcovCoverage,
   renderPubspecOverrides,
 } from "../scripts/fleet-verify.mjs";
+import { fleetCheckoutState } from "./fleet-checkout.mjs";
 
 const SCRIPT = resolve("scripts/fleet-verify.mjs");
 const tempRoots = [];
+const fleetIt = fleetCheckoutState(process.cwd()).mode === "control-plane-only" ? it.skip : it;
 
 function makeProduct(id, name, dependencies = {}, devDependencies = {}) {
   return {
@@ -99,7 +101,7 @@ afterEach(() => {
 });
 
 describe("fleet verification harness", () => {
-  it("keeps the committed controlled fleet within the offline static policy", () => {
+  fleetIt("keeps the committed controlled fleet within the offline static policy", () => {
     const fleet = loadFleet(process.cwd());
     expect(
       auditStaticFleet(fleet),
@@ -107,7 +109,7 @@ describe("fleet verification harness", () => {
     ).toEqual([]);
   });
 
-  it("exposes a passing static CLI contract for the root test suite", () => {
+  fleetIt("exposes a passing static CLI contract for the root test suite", () => {
     const result = spawnSync(process.execPath, [SCRIPT, "static"], {
       cwd: process.cwd(),
       encoding: "utf8",
@@ -234,7 +236,7 @@ describe("fleet verification harness", () => {
     expect(coverage).toEqual({ files: 2, linesHit: 3, linesFound: 4, percent: 75 });
   });
 
-  it("derives controlled GitHub presentation from pubspec metadata", () => {
+  fleetIt("derives controlled GitHub presentation from pubspec metadata", () => {
     const fleet = loadFleet(process.cwd());
     const expected = expectedGitHubPresentation(fleet);
 
