@@ -1,0 +1,21 @@
+id: F-0057
+created: 2026-12-16
+session: 2026-12-16-01-42-00-09b12f
+category: tooling
+friction: A root .pubignore added to exclude the large magic_draw README
+  animation silently replaced the root .gitignore during pub archive assembly,
+  so the dry-run archive grew from 29 MB to 61 MB by re-including ignored build
+  output.
+signature: root pubignore re-includes ignored build artifacts
+measure: Documented the rule to scope nested .pubignore files beside excluded
+  assets and to rerun pub publish --dry-run while checking both archive size and
+  file list; magic_draw now uses images/screenshots/.pubignore and the verified
+  archive is 1 MB.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - products/magic_draw/images/screenshots/.pubignore
+  - products/magic_draw/CHANGELOG.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16
