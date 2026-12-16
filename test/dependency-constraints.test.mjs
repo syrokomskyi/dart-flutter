@@ -30,12 +30,12 @@ function dependencyPolicyProducts() {
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
-function broadConstraints(product) {
+function nonCaretConstraints(product) {
   const pubspec = readYaml(join(product.path, "pubspec.yaml"));
   const rows = [];
   for (const section of ["dependencies", "dev_dependencies"]) {
     for (const [name, constraint] of Object.entries(pubspec[section] ?? {})) {
-      if (typeof constraint === "string" && constraint.trim().startsWith(">=")) {
+      if (typeof constraint === "string" && !constraint.trim().startsWith("^")) {
         rows.push(`${product.id}:${section}:${name}:${constraint}`);
       }
     }
@@ -44,8 +44,11 @@ function broadConstraints(product) {
 }
 
 describe("fleet dependency constraints", () => {
-  it("keeps broad external ranges pinned to the operator-approved thematic_images exception", () => {
-    const actual = dependencyPolicyProducts().flatMap(broadConstraints);
-    expect(actual).toEqual(["thematic_images:dependencies:meta:>=1.19.0 <3.0.0"]);
+  it("keeps non-caret hosted constraints pinned to the operator-approved thematic_images exception", () => {
+    const actual = dependencyPolicyProducts().flatMap(nonCaretConstraints);
+    expect(
+      actual,
+      "Hosted dependency policy requires explicit fresh caret constraints. If this fails, either restore caret form or record a deliberate scoped exception; do not reintroduce broad manual ranges.",
+    ).toEqual(["thematic_images:dependencies:meta:>=1.19.0 <3.0.0"]);
   });
 });
