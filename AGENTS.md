@@ -394,6 +394,13 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - Fleet closure needs an explicit cutoff: foreign work discovered before the final audit may be integrated only when it is approved and explicitly in scope; work appearing after that verification is post-cutoff parallel work to report, not to chase recursively. A repeated operator closure request after seeing it is the explicit assignment that makes it in scope.
 - When the operator authorizes pushing a repository that has no configured remote and branch protection permits the push, push the explicit refspec `HEAD:<branch>` directly to the supplied URL and verify exact hash equality with `git ls-remote`; do not edit git config merely to create a remote for that push.
 
+## Local fleet verification harness (learned 2026-12)
+
+- `node scripts/fleet-verify.mjs static` is the fast offline controlled-package invariant audit included in the root test suite. It validates canonical pubspec metadata, publishability hygiene, runtime SDK closure coherence, required documents, and existing CI evidence; it does not probe the network.
+- `node scripts/fleet-verify.mjs presentation` is the explicit online GitHub metadata audit. It uses the public API without a token, is not part of `pnpm test`, and adds no GitHub Actions load.
+- `node scripts/fleet-verify.mjs deep --product <id> --lanes baseline,lower-deps,coverage,wasm` runs expensive lanes in disposable copies of the current product working tree. Internal fleet dependencies are copied as a closure and wired through temporary `pubspec_overrides.yaml` files so unpublished cross-product changes are tested without committing override files.
+- `lower-deps` is a lower dependency-resolution probe with test-harness repair, not a lower-SDK runtime proof. Coverage floors in the verifier are regression floors rather than targets, and the Wasm smoke list is a deliberate capability whitelist — do not silently broaden either policy.
+
 ## Forge evidence verifier on Windows (learned 2026-12)
 
 - Forge 11.6.1 carries the reworked win32 evidence contour. On this host it passes without any `TMP`/`TEMP` override: a direct `verifierGit` `merge-base --is-ancestor` probe returned exit 0, `adr.implement.stamp --dry-run` no longer fabricates `ADR-IMP-03`/`ADR-IMP-04`, and a real `friction.add` reservation/write produced F-0046. Treat this as positive but narrow evidence, not full Windows certification; Linux/WSL clean clones remain the high-trust gate environment.

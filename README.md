@@ -83,6 +83,35 @@ pnpm install
 pnpm exec forge doctor
 ```
 
+## Fleet verification
+
+The control-plane verifier is local-only and does not add GitHub Actions load. The fast static invariant audit is included in `pnpm test` and can also be run directly:
+
+```sh
+node scripts/fleet-verify.mjs static
+```
+
+GitHub presentation drift is an explicit online audit against the public GitHub API; it is not part of the offline test suite:
+
+```sh
+node scripts/fleet-verify.mjs presentation
+```
+
+Expensive product lanes run in disposable copies of the current working trees. Internal fleet dependencies are copied as a closure and wired through temporary `pubspec_overrides.yaml` files, so unpublished local product changes are tested without committing override files:
+
+```sh
+node scripts/fleet-verify.mjs deep \
+  --products uni_color_model,uni_color_palette,uni_color_name \
+  --lanes baseline,lower-deps,coverage,wasm
+```
+
+Lanes:
+
+- `baseline` — dependency resolution, static analysis, and product tests;
+- `lower-deps` — lower dependency resolution probe followed by analysis/tests (not a lower-SDK runtime proof);
+- `coverage` — line-hit coverage measurement with deliberate regression floors;
+- `wasm` — pure-Dart WebAssembly smoke compilation for the deliberately listed Uni Color packages.
+
 ## Stack
 
 - Engine: @warpgogol/forge

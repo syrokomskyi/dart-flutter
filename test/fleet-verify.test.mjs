@@ -1,0 +1,266 @@
+// requirement verification-depth-local-only (operator direction 2026-12-16):
+// deepen fleet verification without adding GitHub CI load. These tests cover
+// the local verifier's static policy, metadata comparisons, closure planning,
+// and coverage parsing; expensive Dart/Flutter lanes remain explicit local runs.
+
+import { afterEach, describe, expect, it } from "vitest";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+import {
+  auditStaticFleet,
+  compareGitHubPresentation,
+  expectedGitHubPresentation,
+  internalDependencyClosure,
+  loadFleet,
+  parseDartVmCoverageDocuments,
+  parseLcovCoverage,
+  renderPubspecOverrides,
+} from "../scripts/fleet-verify.mjs";
+
+const SCRIPT = resolve("scripts/fleet-verify.mjs");
+const tempRoots = [];
+
+function makeProduct(id, name, dependencies = {}, devDependencies = {}) {
+  return {
+    id,
+    path: `products/${id}`,
+    remote: `git@github.com:example/${id}.git`,
+    status: "active",
+    pubspec: {
+      name,
+      dependencies,
+      dev_dependencies: devDependencies,
+    },
+    catalog: {
+      publication: "controlled",
+    },
+  };
+}
+
+function writeFleetFixture(root) {
+  mkdirSync(join(root, "system"), { recursive: true });
+  mkdirSync(join(root, "products", "alpha"), { recursive: true });
+  writeFileSync(
+    join(root, "system", "products.yaml"),
+    [
+      "schema: forge/business-roster@1",
+      "products:",
+      "  - id: alpha",
+      "    path: products/alpha",
+      "    remote: git@github.com:example/alpha.git",
+      "    profile: forge-shell",
+      "    status: active",
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    join(root, "system", "products-catalog.yaml"),
+    [
+      "schema: warpgogol/products-catalog@1",
+      "products:",
+      "  alpha:",
+      '    description: "Alpha package"',
+      "    kind: package",
+      "    lifecycle: active",
+      "    ownership: original",
+      "    publication: controlled",
+      "    maintenance: manual",
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    join(root, "products", "alpha", "pubspec.yaml"),
+    [
+      "name: alpha",
+      "description: too short",
+      "version: 1.0",
+      "repository: https://github.com/stale/alpha",
+      "environment:",
+      '  sdk: ">=2.19.0"',
+      "topics:",
+      "  - INVALID_TOPIC",
+      "dependencies:",
+      "  beta:",
+      "    path: ../beta",
+      "",
+    ].join("\n"),
+  );
+}
+
+afterEach(() => {
+  for (const root of tempRoots.splice(0)) {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+describe("fleet verification harness", () => {
+  it("keeps the committed controlled fleet within the offline static policy", () => {
+    const fleet = loadFleet(process.cwd());
+    expect(
+      auditStaticFleet(fleet),
+      "Static fleet verification must stay green; inspect the named product/check before changing either the product or the policy.",
+    ).toEqual([]);
+  });
+
+  it("exposes a passing static CLI contract for the root test suite", () => {
+    const result = spawnSync(process.execPath, [SCRIPT, "static"], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+    });
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    expect(result.stdout).toContain("fleet-verify static: pass");
+  });
+
+  it("reports concrete static violations instead of a generic failure", () => {
+    const root = mkdtempSync(join(tmpdir(), "fleet-verify-fixture-"));
+    tempRoots.push(root);
+    writeFleetFixture(root);
+
+    const errors = auditStaticFleet(loadFleet(root));
+    const messages = errors.map((error) => `${error.check}: ${error.message}`).join("\n");
+    expect(messages).toContain("pubspec repository");
+    expect(messages).toContain("60..180 characters");
+    expect(messages).toContain("ordinary semver");
+    expect(messages).toContain("Dart SDK constraint");
+    expect(messages).toContain("invalid lowercase");
+    expect(messages).toContain("publish-blocking path dependency dependencies.beta");
+    expect(messages).toContain("missing LICENSE");
+    expect(messages).toContain("no CI workflow");
+  });
+
+  it("resolves internal dependencies transitively by package name", () => {
+    const target = makeProduct("target", "target", { dep_one: "^1.0.0" }, { dep_two: "^1.0.0" });
+    const depOne = makeProduct("dep_one", "dep_one", { dep_leaf: "^1.0.0" });
+    const depTwo = makeProduct("dep_two", "dep_two");
+    const depLeaf = makeProduct("dep_leaf", "dep_leaf");
+    const externalOnly = makeProduct("external_only", "external_only");
+    const fleet = { products: [target, depOne, depTwo, depLeaf, externalOnly] };
+
+    const closure = internalDependencyClosure(fleet, "target");
+    expect(closure.map((product) => product.id)).toEqual(["dep_leaf", "dep_one", "dep_two"]);
+
+    const runtimeClosure = internalDependencyClosure(fleet, "target", {
+      sections: ["dependencies"],
+    });
+    expect(runtimeClosure.map((product) => product.id)).toEqual(["dep_leaf", "dep_one"]);
+  });
+
+  it("renders local pubspec overrides for copied fleet dependency closures", () => {
+    const dependency = makeProduct("uni_color_model", "uni_color_model");
+    expect(renderPubspecOverrides([dependency])).toBe(
+      "dependency_overrides:\n  uni_color_model:\n    path: ../uni_color_model\n",
+    );
+  });
+
+  it("parses aggregate line coverage from lcov records", () => {
+    const coverage = parseLcovCoverage(
+      [
+        "SF:lib/a.dart",
+        "DA:1,1",
+        "DA:2,0",
+        "LF:2",
+        "LH:1",
+        "end_of_record",
+        "SF:lib/b.dart",
+        "DA:1,3",
+        "DA:2,1",
+        "LF:2",
+        "LH:2",
+        "end_of_record",
+        "",
+      ].join("\n"),
+    );
+    expect(coverage).toEqual({ files: 2, linesHit: 3, linesFound: 4, percent: 75 });
+  });
+
+  it("merges Dart VM coverage by source line and ignores non-product libraries", () => {
+    const productRoot = resolve("products", "alpha");
+    const fileSource = pathToFileURL(join(productRoot, "lib", "b.dart")).href;
+    const coverage = parseDartVmCoverageDocuments(
+      [
+        {
+          coverage: [
+            { source: "package:alpha/src/a.dart", hits: [1, 1, 2, 0] },
+            { source: "package:beta/src/ignored.dart", hits: [1, 1] },
+            { source: fileSource, hits: [1, 1, 2, 0] },
+          ],
+        },
+        {
+          coverage: [{ source: "package:alpha/src/a.dart", hits: [2, 2] }],
+        },
+      ],
+      "alpha",
+      productRoot,
+    );
+
+    expect(coverage).toEqual({ files: 2, linesHit: 3, linesFound: 4, percent: 75 });
+  });
+
+  it("derives controlled GitHub presentation from pubspec metadata", () => {
+    const fleet = loadFleet(process.cwd());
+    const expected = expectedGitHubPresentation(fleet);
+
+    expect(expected.size).toBe(30);
+    expect(expected.has("thematic_images")).toBe(false);
+    expect(expected.has("base_server")).toBe(false);
+    expect(expected.get("wfile")).toEqual({
+      product: "wfile",
+      repo: "wfile",
+      description:
+        "Read and write JSON, image, text, binary, and XML files with one-line calls in Dart: typed content accessors, MIME type detection, and platform-independent path handling.",
+      homepage: "https://pub.dev/packages/wfile",
+      topics: ["crossplatform", "files", "filesystem", "image", "xml"],
+    });
+  });
+
+  it("compares GitHub presentation exactly while normalizing absent remote fields", () => {
+    const fleet = {
+      products: [
+        {
+          id: "alpha",
+          status: "active",
+          remote: "git@github.com:example/alpha.git",
+        },
+      ],
+    };
+    const expected = new Map([
+      [
+        "alpha",
+        {
+          product: "alpha",
+          repo: "alpha",
+          description: "Alpha description",
+          homepage: "https://pub.dev/packages/alpha",
+          topics: ["alpha", "tools"],
+        },
+      ],
+    ]);
+
+    const passing = compareGitHubPresentation(
+      expected,
+      [
+        {
+          name: "alpha",
+          description: "Alpha description",
+          homepage: "https://pub.dev/packages/alpha",
+          topics: ["tools", "alpha"],
+        },
+      ],
+      fleet,
+    );
+    expect(passing.errors).toEqual([]);
+
+    const failing = compareGitHubPresentation(
+      expected,
+      [{ name: "alpha", description: null, homepage: null, topics: ["alpha"] }],
+      fleet,
+    );
+    expect(failing.errors.join("\n")).toContain("description differs");
+    expect(failing.errors.join("\n")).toContain("homepage is <empty>");
+    expect(failing.errors.join("\n")).toContain("topics are [alpha]");
+  });
+});
