@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0010
+contract: documentation-standard-seed
+need: "Provide documentation-standard seed machinery upstream: embed the brandless core as a versioned asset, implement the declarative profile model and composition engine, and seed the composed vendored projection at business creation with silent fill, opt-out, and retrofit collision detection."
+why: "This business authored and accepted docs/specs/documentation-standard/ (status: accepted, reviewers: human:signmotion) as the cold-handoff specification; its documents core-standard.md, profile-format.md, and machinery-requirements.md carry the complete normative requirements and the implementation roadmap in forge-spec.yaml rfcs[]/waves[]. Runtime 11.6.1 exposes no seed, profile, or composition capability — business.create does not seed any specification. The specification is consumable manually today; the machinery automates what is already manually possible."
+state: open

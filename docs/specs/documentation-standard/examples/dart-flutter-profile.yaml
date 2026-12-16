@@ -1,0 +1,37 @@
+# ILLUSTRATIVE INSTANCE ONLY — non-normative.
+# This file demonstrates how a Dart/Flutter business binds the documentation
+# core standard. It is not core content and must not be embedded into any
+# generic infrastructure. Consumers author their own profiles.
+schema: forge/docs-profile@1
+id: dart-flutter
+spec:
+  id: documentation-standard
+  coreVersion: 0.1.0
+parameters:
+  imprint:
+    empty: true # brand layer deliberately unbound in this illustration
+  repository-url: https://github.com/syrokomskyi/flutter_image_converter
+  attribution: |
+    Originally created by Andrii Syrokomskyi.
+    Maintained by Warpgogol as part of Warpgogol Open Engineering.
+  signature:
+    empty: true # brand layer deliberately unbound in this illustration
+  provenance: Maintained using [fresher](https://github.com/syrokomskyi/fresher).
+  generator: dart_flutter_fresher
+  badge-version: https://img.shields.io/pub/v/<package>.svg
+  badge-ci: https://github.com/<org>/<repo>/actions/workflows/flutter-ci.yml/badge.svg
+  badge-quality: https://img.shields.io/pub/points/<package>.svg
+  diagram-render-format: webp-absolute-url
+overrides:
+  - element: core-standard.md#5.1
+    replacement: Template-first generation is mandatory, not optional, because dart_flutter_fresher exists for every product in this business.
+    rationale: The business operates a fleet-wide generator with per-product overlays; hand-edited documentation has demonstrably drifted before the standard existed.
+checkCommands:
+  - id: fresher-projection-freshness
+    run: dart ../fresher/bin/fresher.dart --projects <id> --no-upgrade --no-git-logs --no-changes .
+    expect: exit code 0 and no modified or added files reported
+    appliesTo: roster
+provenance:
+  authoredBy: agent:documentation-standard-decomposition
+  authoredAt: 2026-12-16
+  copiedFrom: warpgogol-readme-standard v0.3.3 decisions D-002, D-007, D-018

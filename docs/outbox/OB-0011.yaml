@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0011
+contract: documentation-verification
+need: "Provide the documentation verification command family upstream: roster-wide and per-product layer-1 checks (existence, structure, prohibited content, verbatim bindings, parameter completeness, projection freshness), execution of profile-declared check commands, and agent-actionable remediation output in JSON plus text as a general Forge command convention."
+why: "The operator requires deterministic verification that documentation exists for all products and is current, with commands emitting instructions an agent can execute immediately. Normative requirements live in docs/specs/documentation-standard/machinery-requirements.md section 6; the accepted spec package is the cold-handoff input. Runtime 11.6.1 exposes no documentation verification commands."
+state: open

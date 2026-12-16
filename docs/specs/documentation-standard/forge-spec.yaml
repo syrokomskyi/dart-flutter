@@ -1,0 +1,146 @@
+schema: forge/spec@1
+id: documentation-standard
+title: Documentation Standard System — brandless core, profile format, and Forge machinery requirements
+version: 0.1.0
+status: accepted
+reviewers:
+  - human:signmotion
+sourceNote: authored in-repo from the operator-approved grilling session of 2026-12-16 (the grilling transcript is agent-local memory and intentionally not committed; every decision is carried inline in decisions[]); content extracted and generalized from warpgogol-readme-standard v0.3.3
+vendoredAt: 2026-12-16
+documents:
+  core: core-standard.md
+  profileFormat: profile-format.md
+  machinery: machinery-requirements.md
+  illustrativeProfile: examples/dart-flutter-profile.yaml
+decisions:
+  - id: D-001
+    title: Hybrid split — brandless core embedded in Forge, brand and stack content in profiles
+    status: accepted
+    rationale: Forge is generic portable infrastructure; embedding any brand or stack content would make it unusable outside one ecosystem, while machinery without content solves nothing. The core carries only universal documentation philosophy and structure.
+  - id: D-002
+    title: Customization uses the extension-point model with three zone classes
+    status: accepted
+    rationale: Forbidden core is never overridable; required parameters must be bound or validly declared-empty; overridable decisions require documented rationale. Free-form editing destroys uniformity; parameter-only templates forbid legitimate deviation. The profile is declarative and agent-understandable.
+  - id: D-003
+    title: The standard seeds only at business creation, never at standalone project creation
+    status: accepted
+    rationale: The operator directed that plain forge projects need not carry documentation governance; businesses are the entities that produce product documentation across a roster.
+  - id: D-004
+    title: Distribution is by vendored committed projection, never by npm spec packages
+    status: accepted
+    rationale: The operator directed that businesses should not need to publish or consume npm packages for documentation governance; the specification content must travel with the business repository in git so agents read it locally in any clone.
+  - id: D-005
+    title: The projection is a composed generated artifact, never hand-edited
+    status: accepted
+    rationale: One source of truth (core plus profiles) regenerates every committed projection; hand edits create undetectable drift. Integrity metadata makes tampering machine-detectable.
+  - id: D-006
+    title: Seeding is silent and default with opt-out via configuration flag
+    status: accepted
+    rationale: Onboarding hides governance jargon from creator operators; the cost of an unused specification directory is near zero while the benefit of uniform documentation governance is fleet-wide.
+  - id: D-007
+    title: Retrofit detects existing specification presence and never clobbers authored artifacts
+    status: accepted
+    rationale: Businesses created before the capability existed may carry authored documentation specifications; silent overwrite would destroy operator-owned normative content. Detected artifacts become adoption candidates surfaced to the operator.
+  - id: D-008
+    title: Brand content is entirely outside the Forge scope
+    status: accepted
+    rationale: Brand layers live as local profiles in reference businesses and propagate to new businesses by copying and fleet rollout; a generic tool must not carry any organization's identity, and no cross-business brand authority machinery is justified for a centrally controlled fleet.
+  - id: D-009
+    title: Verification v1 covers layer-1 generic checks plus profile-declared check commands
+    status: accepted
+    rationale: Existence, structure, prohibited content, verbatim bindings, parameter completeness, and projection freshness are mechanically checkable without stack knowledge; generation drift is supplied by the profile. CI-claim cross-checking is deferred as a fragile heuristic unfit for the first version.
+  - id: D-010
+    title: Agent-actionable remediation output is a general Forge command convention
+    status: accepted
+    rationale: The operator required that verification commands emit instructions an agent can execute immediately; this is a first-class output channel for every command that detects fixable conditions, not a documentation-specific feature.
+  - id: D-011
+    title: Profile fill is silent for machine-derivable values and lazy for the rest
+    status: accepted
+    rationale: Onboarding interrogation contradicts the creator-facing philosophy; unbound parameters surface through verification instructions, making customization an on-demand agent workflow at any lifecycle moment.
+  - id: D-012
+    title: The template-first generation principle lives in core, activated only where a generator exists
+    status: accepted
+    rationale: Single-source-of-truth generation is a philosophical pillar of the standard, not a stack accident; without it documentation becomes handwritten and drifts. The principle does not activate for stacks without a generator, keeping it normatively honest.
+  - id: D-013
+    title: Product-specific verbatim content moves from the specification into product generator inputs
+    status: accepted
+    rationale: The source specification mixed fleet-wide rules with reference-product fixed inputs; the specification carries only the pattern, and product taglines, fingerprints, and recipe prompts live where they are consumed.
+  - id: D-014
+    title: Content decomposition is authored by the originating business and embedded by Forge
+    status: accepted
+    rationale: Extraction of universal content from a brand-bound specification requires normative judgment about which teeth must not be lost; the originating business is the specification authority and carries that judgment.
+  - id: D-015
+    title: The specification package is consumable today with zero upstream dependency
+    status: accepted
+    rationale: The operator corrected the deliverable from RFC documents to a handoff specification; any business folder can ingest this package with existing tooling and apply the standard manually, while the machinery automates what is already manually possible.
+  - id: D-016
+    title: Adoption migration preserves specification identity
+    status: accepted
+    rationale: Existing compliance references (decision records, agent guides, review evidence) point at specification ids; migration replaces the authored copy with the composed projection under the same id so references remain valid.
+rfcs:
+  - id: embed-core
+    title: Embed the brandless core standard into the Forge package as a versioned seed asset
+    dependsOn: []
+    wave: 1
+    sources:
+      - core
+  - id: profile-model
+    title: Implement the declarative documentation profile schema and conformance validation
+    dependsOn: []
+    wave: 1
+    sources:
+      - profileFormat
+  - id: composition-engine
+    title: Implement composition of core plus profiles into the vendored projection with integrity, provenance, upgrade recomposition, and conflict surfacing
+    dependsOn:
+      - embed-core
+      - profile-model
+    wave: 1
+    sources:
+      - profileFormat
+      - machinery
+  - id: business-create-seed
+    title: Seed the projection at business creation with silent fill, opt-out flag, and retrofit collision detection
+    dependsOn:
+      - composition-engine
+    wave: 2
+    sources:
+      - machinery
+  - id: docs-verify
+    title: Implement the documentation verification command family with layer-1 checks, profile-declared check commands, and agent-actionable output
+    dependsOn:
+      - profile-model
+      - composition-engine
+    wave: 2
+    sources:
+      - machinery
+      - core
+  - id: adoption-migration
+    title: Implement adoption-migration assistance for businesses with pre-existing authored documentation specifications
+    dependsOn:
+      - business-create-seed
+    wave: 3
+    sources:
+      - machinery
+waves:
+  - id: 1
+    name: Foundation
+    goal: Core asset, profile model, and composition engine exist inside Forge with full conformance validation.
+  - id: 2
+    name: Surfaces
+    goal: Business creation seeds the projection and the verification command family is operational with agent-actionable output.
+  - id: 3
+    name: Migration
+    goal: Businesses with pre-existing authored documentation specifications migrate through the assisted adoption path.
+frame:
+  lane: program
+  seams:
+    - id: composition-fidelity
+      surface: composition engine output vs spec intent when overrides apply
+      status: pending
+    - id: retrofit-detection
+      surface: detection of existing spec presence in real business repositories
+      status: pending
+    - id: agent-instruction-quality
+      surface: machine-generated remediation instructions executability by a cold agent
+      status: pending

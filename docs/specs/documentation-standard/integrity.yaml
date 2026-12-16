@@ -1,0 +1,6 @@
+schema: forge/spec-integrity@1
+files:
+  core-standard.md: sha256:0802bf22bc614dc9976636d575c49346cb37a8703c41ea69b707ef999d149ccf
+  profile-format.md: sha256:aa184364a128fa15a8ec435f16a7c549d99c45ddf8451fbdb0be0de33a5274f7
+  machinery-requirements.md: sha256:3d8066c4e32cf32220dcbdf17fa5b6c674493d781b3cab159d2ece5c0df8a6dd
+  examples/dart-flutter-profile.yaml: sha256:3c07c2b708ffb57a49fb85af5144992207d18ed5a0aa6c10bd77a413ee88e7f1
