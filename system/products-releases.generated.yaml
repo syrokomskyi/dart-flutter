@@ -1,0 +1,325 @@
+schema: warpgogol/products-releases@1
+generatedAt: "2026-12-16T19:21:55.507Z"
+releases:
+  - product: "animation_tools"
+    package: "animation_tools"
+    version: "1.1.0"
+    publishedAt: "2026-12-16T10:33:40.565959Z"
+    archiveUrl: "https://pub.dev/api/archives/animation_tools-1.1.0.tar.gz"
+    archiveSha256: "a71cf3b83f4d5bc504a2de6217fe8dca53349b36aafabe0fc063213c1c5976a6"
+    commit: "a30793d0e8e5f65ee30f26af58de90ae36699602"
+    committedAt: "2026-12-16T11:31:28+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 39
+      matchedFileCount: 39
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "astronomical_measurements"
+    package: "astronomical_measurements"
+    version: "1.0.1"
+    publishedAt: "2026-12-16T10:25:30.514649Z"
+    archiveUrl: "https://pub.dev/api/archives/astronomical_measurements-1.0.1.tar.gz"
+    archiveSha256: "334bda5e20ad6a36cff430ce17ee06cfff02938d121a7169b7fc85a9b831f291"
+    commit: "4b443d7e42029232bb48ff925ebd21bd2027caca"
+    committedAt: "2026-12-16T11:21:05+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 21
+      matchedFileCount: 21
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "cross_file_manager"
+    package: "cross_file_manager"
+    version: "1.1.0"
+    publishedAt: "2026-12-16T10:25:43.219227Z"
+    archiveUrl: "https://pub.dev/api/archives/cross_file_manager-1.1.0.tar.gz"
+    archiveSha256: "0ca4f4a02d13dc4777a12784a86e5a6d66d6e5f60ba26527c8041d2646b0d423"
+    commit: "9bd4a9c2b2f61c042498a0fabf54f0b6c63ef3a9"
+    committedAt: "2026-12-16T11:21:05+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 138
+      matchedFileCount: 138
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "dart_company_lints"
+    package: "dart_company_lints"
+    version: "1.0.2"
+    publishedAt: "2026-12-16T13:14:56.637873Z"
+    archiveUrl: "https://pub.dev/api/archives/dart_company_lints-1.0.2.tar.gz"
+    archiveSha256: "3edcbfa1cf0bec9bbbf0f3a6cf64a475653a74c7e9af2cb3550207af8b5e141f"
+    commit: "efabc8e31297038cbf3fcec477f45b66dc54f3a4"
+    committedAt: "2026-12-16T14:07:22+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 16
+      matchedFileCount: 16
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "dart_tiledmap"
+    package: "dart_tiledmap"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T13:14:45.260566Z"
+    archiveUrl: "https://pub.dev/api/archives/dart_tiledmap-1.1.1.tar.gz"
+    archiveSha256: "14bebdb827400db3ff21905c886d3157ab2d5b066d0fad4a4e496ad2342a8f66"
+    commit: "228ed0946069576fa4778cefec4265715d7cb205"
+    committedAt: "2026-12-16T14:08:21+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 105
+      matchedFileCount: 105
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "datapipe"
+    package: "datapipe"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T14:16:36.283056Z"
+    archiveUrl: "https://pub.dev/api/archives/datapipe-1.1.1.tar.gz"
+    archiveSha256: "3ca98f6f538346ce0a6a98b0942bb06bdc81d6de06d43cbe5d15abb0b3e44556"
+    commit: "5a292824161a3e66f56ed6650b1503f2aeb0d957"
+    committedAt: "2026-12-16T15:12:51+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 109
+      matchedFileCount: 109
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "domain_aim"
+    package: "domain_aim"
+    version: "1.0.1"
+    publishedAt: "2026-12-16T10:26:11.541985Z"
+    archiveUrl: "https://pub.dev/api/archives/domain_aim-1.0.1.tar.gz"
+    archiveSha256: "3e3d74bcea8b610238b1cee2b6a41ccf047e16534cdfbbb6645db14d1aab5811"
+    commit: "64e816edccdf848048c83e3340327e4e3e9ebee9"
+    committedAt: "2026-12-16T11:21:07+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 22
+      matchedFileCount: 22
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "domain_available"
+    package: "domain_available"
+    version: "1.1.0"
+    publishedAt: "2026-12-16T10:26:17.001416Z"
+    archiveUrl: "https://pub.dev/api/archives/domain_available-1.1.0.tar.gz"
+    archiveSha256: "b4eb36789c50f3f576aaf98cce4fed4c56d06fca7b5842ce907e671502469a52"
+    commit: "784e10a80bd44bc886f20a9e4f028b78d8d72111"
+    committedAt: "2026-12-16T11:21:08+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 30
+      matchedFileCount: 30
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "domain_price"
+    package: "domain_price"
+    version: "1.0.1"
+    publishedAt: "2026-12-16T10:26:22.293406Z"
+    archiveUrl: "https://pub.dev/api/archives/domain_price-1.0.1.tar.gz"
+    archiveSha256: "8099634f6e0b965495b9dfabe7078809ce8ef9c9322d6a4c14634295141e086c"
+    commit: "4e49b3c7d61112fd64464266d68b9cb398044ebb"
+    committedAt: "2026-12-16T11:21:08+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 20
+      matchedFileCount: 20
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "flutter_image_converter"
+    package: "flutter_image_converter"
+    version: "1.0.1"
+    publishedAt: "2026-12-16T10:26:36.958705Z"
+    archiveUrl: "https://pub.dev/api/archives/flutter_image_converter-1.0.1.tar.gz"
+    archiveSha256: "74e2479c96655967424cc4004cba7932602ec6297ecbb221e8563fa594128b16"
+    commit: "69a10f20730455c370878381c6c337af1c7f2d01"
+    committedAt: "2026-12-16T11:21:09+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 161
+      matchedFileCount: 161
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "fresher"
+    package: "fresher"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T14:16:24.514271Z"
+    archiveUrl: "https://pub.dev/api/archives/fresher-1.1.1.tar.gz"
+    archiveSha256: "df40aad209bc9d6e93935d4e02beae63188ffbbb3e36e687bcc27a212183e47b"
+    commit: "7866248d4479b2a7e2adc423f7b15e43f4a720e2"
+    committedAt: "2026-12-16T15:12:46+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 104
+      matchedFileCount: 104
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "id_gen"
+    package: "id_gen"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T14:16:43.452875Z"
+    archiveUrl: "https://pub.dev/api/archives/id_gen-1.1.1.tar.gz"
+    archiveSha256: "6d23bccac1e2d38860309737ff0fa5dae0200f0bc2fc02c1c69fe29618bc2e83"
+    commit: "a7dfbb953325b14572a6b100cdc0ed0749045fe1"
+    committedAt: "2026-12-16T15:12:54+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 44
+      matchedFileCount: 44
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "json_dart"
+    package: "json_dart"
+    version: "1.1.0"
+    publishedAt: "2026-12-16T10:26:51.016628Z"
+    archiveUrl: "https://pub.dev/api/archives/json_dart-1.1.0.tar.gz"
+    archiveSha256: "3f8f2974bdb3d07c196b8d151e30bd25dc2df6168cd760b86d5a05355848c7ce"
+    commit: "13d9ee3fac3b1fbd0941a43cfd2fb44d93e38e92"
+    committedAt: "2026-12-16T11:21:11+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 29
+      matchedFileCount: 29
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "magic_draw"
+    package: "magic_draw"
+    version: "1.1.0"
+    publishedAt: "2026-12-16T10:27:10.983045Z"
+    archiveUrl: "https://pub.dev/api/archives/magic_draw-1.1.0.tar.gz"
+    archiveSha256: "51049aa63aed96f7ad144ad6c9971c571b4819ca9ead5a930ebad9ef63719ed6"
+    commit: "42bede94d26576b5759bc9bf02896fb8ab7075ff"
+    committedAt: "2026-12-16T11:21:12+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 183
+      matchedFileCount: 183
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "pure_dart_ui"
+    package: "pure_dart_ui"
+    version: "1.0.2"
+    publishedAt: "2026-12-16T14:16:51.101342Z"
+    archiveUrl: "https://pub.dev/api/archives/pure_dart_ui-1.0.2.tar.gz"
+    archiveSha256: "03de4c03d49a9b2510113f7625f4759694146ee91560fc524837b02a85484c5b"
+    commit: "126749b1547148d2a16176d01ec09b8c78d77653"
+    committedAt: "2026-12-16T15:12:57+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 24
+      matchedFileCount: 24
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "replace_palette"
+    package: "replace_palette"
+    version: "1.1.0"
+    publishedAt: "2026-12-16T11:00:05.332312Z"
+    archiveUrl: "https://pub.dev/api/archives/replace_palette-1.1.0.tar.gz"
+    archiveSha256: "71fcca5cf3ffdf5ab77437dbca60a4bdad82aec48bb9d34641777455c6f66233"
+    commit: "25673213540e633bc6a4eac1c642cb6e4b9c775f"
+    committedAt: "2026-12-16T11:59:36+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 42
+      matchedFileCount: 42
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "thematic_images"
+    package: "thematic_images"
+    version: "1.1.0"
+    publishedAt: "2026-12-16T10:28:15.486087Z"
+    archiveUrl: "https://pub.dev/api/archives/thematic_images-1.1.0.tar.gz"
+    archiveSha256: "a7278aaf8c62d25a55493903585b5ca201180f6c9746430bfdf950f8d7cfbea0"
+    commit: "c1b09e492698b8c2d0d6ac95e750ec002222455f"
+    committedAt: "2026-12-16T11:21:14+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 29
+      matchedFileCount: 29
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "thematic_names"
+    package: "thematic_names"
+    version: "1.0.1"
+    publishedAt: "2026-12-16T10:28:21.998396Z"
+    archiveUrl: "https://pub.dev/api/archives/thematic_names-1.0.1.tar.gz"
+    archiveSha256: "c8a3044bf54b758deae51829553e50a0576e335f73a66f6ee55e13916812a443"
+    commit: "bef00b41b63b2170263272d0130784486899fbbc"
+    committedAt: "2026-12-16T11:21:14+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 40
+      matchedFileCount: 40
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "title_widget"
+    package: "title_widget"
+    version: "1.0.0"
+    publishedAt: "2026-12-16T07:36:41.989338Z"
+    archiveUrl: "https://pub.dev/api/archives/title_widget-1.0.0.tar.gz"
+    archiveSha256: "604d9e2d86422f08f169d4506eb8dfa5f3f597275e4d10e5971f48e0a20434a3"
+    commit: "1f03159e67b51c0e7891747e2072df648704f067"
+    committedAt: "2026-12-16T01:57:03+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 147
+      matchedFileCount: 147
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "uni_color_model"
+    package: "uni_color_model"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T13:14:23.692723Z"
+    archiveUrl: "https://pub.dev/api/archives/uni_color_model-1.1.1.tar.gz"
+    archiveSha256: "1fee6f5c3297c63764db2c768088ff28891dd9d8d30e9c25def161fc6d9ddbac"
+    commit: "011b52e8b534ee851c7a972f5668389785a63997"
+    committedAt: "2026-12-16T14:09:20+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 63
+      matchedFileCount: 63
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "uni_color_name"
+    package: "uni_color_name"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T13:20:42.253636Z"
+    archiveUrl: "https://pub.dev/api/archives/uni_color_name-1.1.1.tar.gz"
+    archiveSha256: "fe9ac0ba23f4778deeb1296e16d41ff822ddadab38c0b4e81cbaabefa744eef1"
+    commit: "7a7c33b122eece2d5a3dc75e92cfe173a4f9daa8"
+    committedAt: "2026-12-16T14:20:12+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 21
+      matchedFileCount: 21
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "uni_color_palette"
+    package: "uni_color_palette"
+    version: "1.1.1"
+    publishedAt: "2026-12-16T13:18:12.357432Z"
+    archiveUrl: "https://pub.dev/api/archives/uni_color_palette-1.1.1.tar.gz"
+    archiveSha256: "3ae6373f3b89789a80a6265f34820f2a72a304c87f53ec3db18f842b14789c85"
+    commit: "24547f50bd4f210e5368bd8e02a1e4b4caf42b03"
+    committedAt: "2026-12-16T14:17:30+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 307
+      matchedFileCount: 307
+      missingFileCount: 0
+      mismatchedFileCount: 0
+  - product: "wfile"
+    package: "wfile"
+    version: "1.1.0"
+    publishedAt: "2026-12-16T10:33:07.985249Z"
+    archiveUrl: "https://pub.dev/api/archives/wfile-1.1.0.tar.gz"
+    archiveSha256: "f305d1b741d2359ca3acf1be99df532a9ae3d42edaf39eba9abc4b942b85b6c7"
+    commit: "64747d11e5a05f4caef3b365c898443b6ddc0b59"
+    committedAt: "2026-12-16T11:31:23+01:00"
+    verification:
+      mode: "pubdev-archive-tree-normalized-text-eol"
+      archiveFileCount: 44
+      matchedFileCount: 44
+      missingFileCount: 0
+      mismatchedFileCount: 0

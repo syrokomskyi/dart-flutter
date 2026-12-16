@@ -1,0 +1,144 @@
+// requirement release-provenance-local-only (operator direction 2026-12-16):
+// controlled pub.dev releases must be bound to product commits by evidence that
+// is validated locally, without adding GitHub Actions or other hosted CI load.
+//
+// The network refresh lives in scripts/sync-products-releases.mjs. These tests
+// exercise only the offline `--check` contract: the committed fleet ledger must
+// remain complete, and fixture mutations must fail before drift becomes silent.
+
+import { afterEach, describe, expect, it } from "vitest";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const SCRIPT = resolve("scripts/sync-products-releases.mjs");
+const tempRoots = [];
+
+function runSync(cwd, args = ["--check"]) {
+  return spawnSync(process.execPath, [SCRIPT, ...args], {
+    cwd,
+    encoding: "utf8",
+    timeout: 30_000,
+  });
+}
+
+function outputOf(result) {
+  return `${result.stdout}\n${result.stderr}`;
+}
+
+function git(root, args) {
+  return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+}
+
+function makeFixture() {
+  const root = mkdtempSync(join(tmpdir(), "products-releases-"));
+  tempRoots.push(root);
+  const productRoot = join(root, "products", "alpha");
+  mkdirSync(join(root, "system"), { recursive: true });
+  mkdirSync(productRoot, { recursive: true });
+
+  writeFileSync(
+    join(root, "system", "products.yaml"),
+    [
+      "schema: forge/business-roster@1",
+      "products:",
+      "  - id: alpha",
+      "    path: products/alpha",
+      "    remote: git@github.com:example/alpha.git",
+      "    profile: forge-shell",
+      "    status: active",
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    join(root, "system", "products-catalog.yaml"),
+    [
+      "schema: warpgogol/products-catalog@1",
+      "products:",
+      "  alpha:",
+      '    description: "Alpha package"',
+      "    kind: package",
+      "    lifecycle: active",
+      "    ownership: original",
+      "    publication: controlled",
+      "    maintenance: manual",
+      "",
+    ].join("\n"),
+  );
+
+  writeFileSync(join(productRoot, "pubspec.yaml"), "name: alpha\nversion: 1.0.0\n");
+  git(productRoot, ["init", "-q"]);
+  git(productRoot, ["config", "core.autocrlf", "false"]);
+  git(productRoot, ["add", "pubspec.yaml"]);
+  git(productRoot, [
+    "-c",
+    "user.name=Fixture",
+    "-c",
+    "user.email=fixture@example.com",
+    "commit",
+    "-qm",
+    "release alpha",
+  ]);
+  const commit = git(productRoot, ["rev-parse", "HEAD"]);
+  const committedAt = git(productRoot, ["show", "-s", "--format=%cI", "HEAD"]);
+
+  writeFileSync(
+    join(root, "system", "products-releases.generated.yaml"),
+    [
+      "schema: warpgogol/products-releases@1",
+      'generatedAt: "2026-12-16T00:00:00.000Z"',
+      "releases:",
+      '  - product: "alpha"',
+      '    package: "alpha"',
+      '    version: "1.0.0"',
+      '    publishedAt: "2026-12-16T00:00:00.000Z"',
+      '    archiveUrl: "https://pub.dev/api/archives/alpha-1.0.0.tar.gz"',
+      `    archiveSha256: "${"0".repeat(64)}"`,
+      `    commit: "${commit}"`,
+      `    committedAt: "${committedAt}"`,
+      "    verification:",
+      '      mode: "pubdev-archive-tree-normalized-text-eol"',
+      "      archiveFileCount: 1",
+      "      matchedFileCount: 1",
+      "      missingFileCount: 0",
+      "      mismatchedFileCount: 0",
+      "",
+    ].join("\n"),
+  );
+
+  return root;
+}
+
+afterEach(() => {
+  for (const root of tempRoots.splice(0)) {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+describe("release provenance ledger", () => {
+  it("keeps the committed controlled-release ledger valid offline", () => {
+    const result = runSync(process.cwd());
+    expect(
+      result.status,
+      `release provenance ledger is stale or invalid — run \`node scripts/sync-products-releases.mjs\` after publishing and commit the diff.\n${outputOf(result)}`,
+    ).toBe(0);
+  }, 30_000);
+
+  it("accepts a fixture entry whose commit exists and carries the released pubspec", () => {
+    const root = makeFixture();
+    const result = runSync(root);
+    expect(result.status, outputOf(result)).toBe(0);
+  });
+
+  it("fails when the current controlled package version has no provenance entry", () => {
+    const root = makeFixture();
+    writeFileSync(join(root, "products", "alpha", "pubspec.yaml"), "name: alpha\nversion: 1.0.1\n");
+
+    const result = runSync(root);
+    expect(result.status).toBe(1);
+    expect(outputOf(result)).toContain(
+      "alpha: current controlled release alpha@1.0.1 has no provenance entry",
+    );
+  });
+});
