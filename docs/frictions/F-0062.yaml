@@ -1,0 +1,20 @@
+id: F-0062
+created: 2026-12-16
+session: 2026-12-16-12-50-00-5ab183
+category: environment
+friction: dart_tiledmap accepts SSH pushes and its generated README is correct,
+  but anonymous GitHub, raw asset, workflow badge, license, and test URLs return
+  404; PubDev visitors cannot resolve the GitHub-hosted evidence while the
+  repository remains private or otherwise invisible.
+signature: private github repository breaks published readme evidence links
+measure: "Requires an explicit owner decision to make the repository public or
+  change the documentation hosting strategy. Detection rule is already
+  documented in AGENTS.md: anonymously probe repository/raw/badge/license links
+  before treating published README evidence as externally visible."
+measureKind: external
+artifacts:
+  - AGENTS.md
+  - docs/reviews/code/pubdev-readme-standard-remediation/review-2026-12-16-14-25-pubdev-readme-standard-remediation.md
+status: open
+recurrences: 0
+lastSeen: 2026-12-16

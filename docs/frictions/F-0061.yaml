@@ -1,0 +1,22 @@
+id: F-0061
+created: 2026-12-16
+session: 2026-12-16-12-50-00-5ab183
+category: tooling
+friction: Shared Fresher README/link/workflow templates assumed master, so
+  products whose default branch is main would receive incorrect repository
+  links, raw asset URLs, and CI triggers if the templates were projected
+  unchanged.
+signature: fresher templates hardcode repository default branch
+measure: Corrected the shared templates to use the Fresher default-branch
+  variable before product generation and documented the rule in AGENTS.md;
+  verification now requires at least one master and one main product plus the
+  exact --no-changes projection.
+measureKind: code-change
+artifacts:
+  - AGENTS.md
+  - products/dart_flutter_fresher/dart/+/.github/workflows/dart-ci.yml
+  - products/dart_flutter_fresher/flutter/+/.github/workflows/flutter-ci.yml
+  - products/dart_flutter_fresher/+/+README.md/text_links.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16

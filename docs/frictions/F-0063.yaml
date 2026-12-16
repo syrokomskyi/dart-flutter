@@ -1,0 +1,19 @@
+id: F-0063
+created: 2026-12-16
+session: 2026-12-16-12-50-00-5ab183
+category: docs
+friction: Publisher state could not be verified from the documented base package
+  metadata endpoint because /api/packages/<package> does not expose publisherId;
+  relying on memory or HTML inference risked repeating the stale manual-transfer
+  warning after the state had already changed.
+signature: base pubdev package api omits publisher field
+measure: Documented in AGENTS.md that release verification must query
+  /api/packages/<package> for latest and /api/packages/<package>/publisher for
+  publisherId, then report only the current API state.
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+  - .agents/memory/MEMORY.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16

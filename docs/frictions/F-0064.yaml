@@ -1,0 +1,18 @@
+id: F-0064
+created: 2026-12-16
+session: 2026-12-16-12-50-00-5ab183
+category: self
+friction: While authoring package overlays, two accidental writes landed under
+  the visually similar but invalid '+ +README.md' path instead of the literal
+  '+/+README.md' overlay directory; they had to be detected and removed before
+  generation.
+signature: fresher overlay plus path miswritten
+measure: "Documented the exact overlay path rule in AGENTS.md: verify
+  dart/<product>/+/+README.md mechanically after creating inputs and remove only
+  session-created mispaths before running Fresher."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16
