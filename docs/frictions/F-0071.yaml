@@ -1,0 +1,22 @@
+id: F-0071
+created: 2026-12-16
+session: 2026-12-16-22-55-00-1a9a94
+category: self
+friction: Control-plane CI failed after the release bookkeeping push because
+  fleet-integration tests implicitly required product worktrees that a
+  control-plane-only GitHub checkout never has. The full local fleet checkout
+  masked the topology mismatch, so the failure was discovered only after
+  publication bookkeeping reached GitHub.
+signature: fleet tests assume complete checkout in control-plane ci
+measure: "Added environment-aware fleet-checkout detection, fixture tests for
+  absent/partial/complete product checkouts, and an AGENTS.md rule: whole-fleet
+  assertions skip only when no active products exist, while partial checkouts
+  still fail honestly."
+measureKind: code-change
+artifacts:
+  - AGENTS.md
+  - test/fleet-checkout.mjs
+  - test/fleet-checkout.test.mjs
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-16

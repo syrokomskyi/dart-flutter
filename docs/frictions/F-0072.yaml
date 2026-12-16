@@ -1,0 +1,18 @@
+id: F-0072
+created: 2026-12-16
+session: 2026-12-16-22-55-00-1a9a94
+category: tooling
+friction: The fleet-verify lower-deps lane correctly surfaced failures in
+  cross_file_manager and fresher, but the output did not mechanically
+  distinguish unchanged legacy lower-bound debt from a regression introduced by
+  the release wave. Classifying the failures required manual dependency-chain
+  and test-harness archaeology before publication could proceed with confidence.
+signature: lower deps failure cause requires manual archaeology
+measure: Enhance the lower-deps lane to report the minimal failing dependency
+  chain, whether the direct lower bounds changed in the current wave, and a
+  machine-readable classification of legacy debt versus candidate regression.
+measureKind: code-change
+artifacts: []
+status: open
+recurrences: 0
+lastSeen: 2026-12-16
