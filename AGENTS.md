@@ -400,6 +400,7 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - `node scripts/fleet-verify.mjs presentation` is the explicit online GitHub metadata audit. It uses the public API without a token, is not part of `pnpm test`, and adds no GitHub Actions load.
 - `node scripts/fleet-verify.mjs deep --product <id> --lanes baseline,lower-deps,coverage,wasm` runs expensive lanes in disposable copies of the current product working tree. The target copy retains local `.git` metadata when available so git-aware product tests execute honestly. Internal fleet dependencies are copied as a closure and wired through temporary `pubspec_overrides.yaml` files so unpublished cross-product changes are tested without committing override files.
 - `lower-deps` is a lower dependency-resolution probe with test-harness repair, not a lower-SDK runtime proof. Coverage floors in the verifier are regression floors rather than targets, and the Wasm smoke list is a deliberate capability whitelist — do not silently broaden either policy.
+- A failure that occurs only in the disposable copy can expose clean-checkout drift rather than a product regression. Ignored files required by tests — for example fixture lockfiles — are not copied; commit them intentionally as fixtures or generate them in test setup. Do not weaken copy semantics by copying all ignored build artifacts.
 
 ## Forge evidence verifier on Windows (learned 2026-12)
 
