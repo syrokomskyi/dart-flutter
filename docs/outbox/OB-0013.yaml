@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0013
+contract: governance-evidence
+need: "Make docs.archive/adr.archive evidence bookkeeping recognize its own archive moves as command-owned mutation and stage the byte-identical move atomically, with a regression probe for implemented ADR archival on Windows."
+why: "F-0002 has now recurred on runtime 11.6.1 while archiving implemented ADR-0007 here: docs.archive moved the file byte-identically but refused its own post-move surface drift as EVIDENCE-REFUSED before staging, forcing manual recovery of a correct mutation."
+state: open
