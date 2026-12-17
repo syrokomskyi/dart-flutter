@@ -8,11 +8,17 @@ friction: The fleet-verify lower-deps lane correctly surfaced failures in
   the release wave. Classifying the failures required manual dependency-chain
   and test-harness archaeology before publication could proceed with confidence.
 signature: lower deps failure cause requires manual archaeology
-measure: Enhance the lower-deps lane to report the minimal failing dependency
-  chain, whether the direct lower bounds changed in the current wave, and a
-  machine-readable classification of legacy debt versus candidate regression.
+measure: Implemented schema-tagged lower-deps diagnostics that report the
+  shortest resolved failing dependency chain, compare direct lower bounds with
+  the latest proven release commit as the release-wave baseline, and classify
+  failures as legacy debt, candidate regression, or inconclusive in machine-readable
+  output.
 measureKind: code-change
-artifacts: []
-status: open
+artifacts:
+  - scripts/fleet-verify.mjs
+  - test/fleet-verify.test.mjs
+  - README.md
+  - AGENTS.md
+status: addressed
 recurrences: 0
 lastSeen: 2026-12-16

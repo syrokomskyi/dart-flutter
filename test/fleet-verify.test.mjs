@@ -12,14 +12,21 @@ import { pathToFileURL } from "node:url";
 
 import {
   auditStaticFleet,
+  classifyLowerDepsFailure,
+  compareDirectLowerBounds,
   compareGitHubPresentation,
+  compareLowerBoundsWithPublishedBaseline,
   copyGitMetadata,
   expectedGitHubPresentation,
+  extractFailurePackageEvidence,
   internalDependencyClosure,
   loadFleet,
   parseDartVmCoverageDocuments,
   parseLcovCoverage,
+  parsePubDepsDocument,
   renderPubspecOverrides,
+  selectFailingPackage,
+  shortestDependencyChain,
 } from "../scripts/fleet-verify.mjs";
 import { fleetCheckoutState } from "./fleet-checkout.mjs";
 
@@ -298,5 +305,251 @@ describe("fleet verification harness", () => {
     expect(failing.errors.join("\n")).toContain("description differs");
     expect(failing.errors.join("\n")).toContain("homepage is <empty>");
     expect(failing.errors.join("\n")).toContain("topics are [alpha]");
+  });
+
+  it("extracts hosted-cache and package-uri evidence from compiler output", () => {
+    const evidence = extractFailurePackageEvidence(
+      [
+        "C:\\Users\\x\\AppData\\Local\\Pub\\Cache\\hosted\\pub.dev\\platform-3.0.0\\lib\\src\\interface\\platform.dart:61:67: Error: The getter 'packageRoot' isn't defined.",
+        "/home/x/.pub-cache/hosted/pub.dev/process-5.0.0/lib/src/process.dart:12:3: Error: example.",
+        "package:platform/src/interface/platform.dart",
+      ].join("\n"),
+    );
+
+    expect(evidence).toEqual({
+      hosted: [
+        { name: "platform", version: "3.0.0" },
+        { name: "process", version: "5.0.0" },
+      ],
+      packageUris: ["platform"],
+    });
+  });
+
+  it("parses pub deps JSON and derives the shortest dependency chain", () => {
+    const document = parsePubDepsDocument(
+      JSON.stringify({
+        root: "alpha",
+        packages: [
+          {
+            name: "alpha",
+            version: "1.0.0",
+            kind: "root",
+            source: "root",
+            dependencies: ["process"],
+          },
+          {
+            name: "process",
+            version: "5.0.0",
+            kind: "direct",
+            source: "hosted",
+            dependencies: ["platform"],
+          },
+          {
+            name: "platform",
+            version: "3.0.0",
+            kind: "transitive",
+            source: "hosted",
+            dependencies: [],
+          },
+        ],
+      }),
+    );
+
+    expect(shortestDependencyChain(document, "platform")).toEqual([
+      { name: "alpha", version: "1.0.0", kind: "root", source: "root" },
+      { name: "process", version: "5.0.0", kind: "direct", source: "hosted" },
+      { name: "platform", version: "3.0.0", kind: "transitive", source: "hosted" },
+    ]);
+    expect(shortestDependencyChain(document, "absent")).toBeNull();
+  });
+
+  it("selects the strongest failing package candidate present in the resolution", () => {
+    const document = parsePubDepsDocument(
+      JSON.stringify({
+        root: "alpha",
+        packages: [
+          { name: "alpha", version: "1.0.0", kind: "root", source: "root", dependencies: [] },
+          {
+            name: "platform",
+            version: "3.0.0",
+            kind: "transitive",
+            source: "hosted",
+            dependencies: [],
+          },
+        ],
+      }),
+    );
+
+    expect(
+      selectFailingPackage(
+        { hosted: [{ name: "platform", version: "3.0.0" }], packageUris: [] },
+        document,
+      ),
+    ).toEqual({ name: "platform", version: "3.0.0", evidence: "hosted-cache-path" });
+    expect(selectFailingPackage({ hosted: [], packageUris: ["platform"] }, document)).toEqual({
+      name: "platform",
+      version: "3.0.0",
+      evidence: "package-uri",
+    });
+  });
+
+  it("compares direct lower bounds without reporting upper-bound-only edits", () => {
+    const before = {
+      dependencies: {
+        meta: "^1.18.0",
+        process: "^5.0.0",
+      },
+      dev_dependencies: {
+        test: "^1.29.0",
+      },
+    };
+    const after = {
+      dependencies: {
+        meta: "^1.19.0",
+        platform: "^3.2.0",
+        process: ">=5.0.0 <6.0.0",
+      },
+      dev_dependencies: {
+        test: "^1.29.0",
+      },
+    };
+
+    expect(compareDirectLowerBounds(before, after)).toEqual([
+      {
+        section: "dependencies",
+        package: "meta",
+        before: "1.18.0",
+        after: "1.19.0",
+        beforeConstraint: "^1.18.0",
+        afterConstraint: "^1.19.0",
+        kind: "raised",
+      },
+      {
+        section: "dependencies",
+        package: "platform",
+        before: null,
+        after: "3.2.0",
+        beforeConstraint: null,
+        afterConstraint: "^3.2.0",
+        kind: "added",
+      },
+    ]);
+  });
+
+  it("classifies unchanged lower bounds as legacy debt and related changes as candidate regressions", () => {
+    const chain = [{ name: "alpha" }, { name: "process" }, { name: "platform" }];
+
+    expect(
+      classifyLowerDepsFailure({
+        failingPackage: null,
+        dependencyChain: null,
+        directLowerBounds: { status: "unchanged", changes: [] },
+      }).classification,
+    ).toBe("legacy-debt");
+    expect(
+      classifyLowerDepsFailure({
+        failingPackage: { name: "platform" },
+        dependencyChain: chain,
+        directLowerBounds: {
+          status: "changed",
+          changes: [{ package: "process", kind: "lowered" }],
+        },
+      }).classification,
+    ).toBe("candidate-regression");
+    expect(
+      classifyLowerDepsFailure({
+        failingPackage: { name: "platform" },
+        dependencyChain: chain,
+        directLowerBounds: {
+          status: "changed",
+          changes: [{ package: "unrelated", kind: "lowered" }],
+        },
+      }).classification,
+    ).toBe("inconclusive");
+    expect(
+      classifyLowerDepsFailure({
+        failingPackage: { name: "platform" },
+        dependencyChain: chain,
+        directLowerBounds: { status: "unavailable", changes: [] },
+      }).classification,
+    ).toBe("inconclusive");
+  });
+
+  it("compares current direct lower bounds with the latest proven release commit", () => {
+    const root = mkdtempSync(join(tmpdir(), "fleet-verify-lower-baseline-"));
+    tempRoots.push(root);
+    const productRoot = join(root, "repo");
+    mkdirSync(join(root, "system"), { recursive: true });
+    mkdirSync(productRoot, { recursive: true });
+
+    const git = (args) => {
+      const result = spawnSync("git", args, { cwd: productRoot, encoding: "utf8" });
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+      return result.stdout.trim();
+    };
+    git(["init"]);
+    writeFileSync(
+      join(productRoot, "pubspec.yaml"),
+      ["name: alpha", "dependencies:", "  process: ^5.0.0", ""].join("\n"),
+    );
+    git(["add", "pubspec.yaml"]);
+    git([
+      "-c",
+      "user.name=fleet-test",
+      "-c",
+      "user.email=fleet-test@localhost",
+      "commit",
+      "-m",
+      "baseline",
+    ]);
+    const commit = git(["rev-parse", "HEAD"]);
+
+    writeFileSync(
+      join(root, "system", "products-releases.generated.yaml"),
+      [
+        "schema: warpgogol/products-releases@1",
+        "releases:",
+        '  - product: "alpha"',
+        '    package: "alpha"',
+        '    version: "1.0.0"',
+        '    publishedAt: "2026-01-01T00:00:00Z"',
+        `    commit: "${commit}"`,
+        "",
+      ].join("\n"),
+    );
+    writeFileSync(
+      join(productRoot, "pubspec.yaml"),
+      ["name: alpha", "dependencies:", "  process: ^5.0.0", "  platform: ^3.2.0", ""].join("\n"),
+    );
+
+    const comparison = compareLowerBoundsWithPublishedBaseline({
+      controlPlaneRoot: root,
+      productRoot,
+      productId: "alpha",
+      currentPubspec: {
+        dependencies: {
+          process: "^5.0.0",
+          platform: "^3.2.0",
+        },
+      },
+    });
+
+    expect(comparison.status).toBe("changed");
+    expect(comparison.baseline).toEqual({
+      version: "1.0.0",
+      commit,
+      publishedAt: "2026-01-01T00:00:00Z",
+    });
+    expect(comparison.changes).toEqual([
+      {
+        section: "dependencies",
+        package: "platform",
+        before: null,
+        after: "3.2.0",
+        beforeConstraint: null,
+        afterConstraint: "^3.2.0",
+        kind: "added",
+      },
+    ]);
   });
 });

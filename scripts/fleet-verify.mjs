@@ -34,6 +34,8 @@ import { parse as parseYaml } from "yaml";
 const ROSTER_PATH = "system/products.yaml";
 const CATALOG_PATH = "system/products-catalog.yaml";
 const CONTROLLED_SCHEMA = "warpgogol/products-catalog@1";
+const RELEASES_LEDGER_PATH = "system/products-releases.generated.yaml";
+const LOWER_DEPS_DIAGNOSTICS_SCHEMA = "warpgogol/fleet-verify-lower-deps-diagnostics@1";
 
 // WebAssembly smoke compilation is a deliberate product capability, not a
 // fleet-wide requirement. The Uni Color family is in the policy because the
@@ -557,7 +559,7 @@ export function copyFleetClosure(fleet, targetId, destinationProductsRoot) {
   };
 }
 
-export function runCommand(command, args, cwd, timeoutMs = 180_000) {
+function runCommandDetailed(command, args, cwd, timeoutMs = 180_000) {
   const started = Date.now();
   let result;
   if (process.platform === "win32") {
@@ -565,12 +567,24 @@ export function runCommand(command, args, cwd, timeoutMs = 180_000) {
     // quoted as a standalone first token. Lane arguments are controlled and
     // relative, so the shell line is deliberately simple.
     const line = [command, ...args].join(" ");
-    result = spawnSync(line, { cwd, encoding: "utf8", shell: true, timeout: timeoutMs });
+    result = spawnSync(line, {
+      cwd,
+      encoding: "utf8",
+      shell: true,
+      timeout: timeoutMs,
+      maxBuffer: 16 * 1024 * 1024,
+    });
   } else {
-    result = spawnSync(command, args, { cwd, encoding: "utf8", timeout: timeoutMs });
+    result = spawnSync(command, args, {
+      cwd,
+      encoding: "utf8",
+      timeout: timeoutMs,
+      maxBuffer: 16 * 1024 * 1024,
+    });
   }
   const stdout = result.stdout ?? "";
   const stderr = result.stderr ?? "";
+  const output = `${stdout}\n${stderr}`.trim();
   return {
     command: [command, ...args].join(" "),
     cwd,
@@ -578,13 +592,35 @@ export function runCommand(command, args, cwd, timeoutMs = 180_000) {
     signal: result.signal,
     error: result.error?.message,
     durationMs: Date.now() - started,
-    outputTail: `${stdout}\n${stderr}`.trim().slice(-4_000),
+    stdout,
+    stderr,
+    output,
+    outputTail: output.slice(-4_000),
   };
 }
 
-function step(name, command, args, cwd, timeoutMs) {
-  const result = runCommand(command, args, cwd, timeoutMs);
-  return { name, ...result, ok: result.status === 0 };
+function summarizeCommandResult(detailed) {
+  const { stdout: _stdout, stderr: _stderr, output: _output, ...summary } = detailed;
+  return summary;
+}
+
+export function runCommand(command, args, cwd, timeoutMs = 180_000) {
+  return summarizeCommandResult(runCommandDetailed(command, args, cwd, timeoutMs));
+}
+
+function step(name, command, args, cwd, timeoutMs, options = {}) {
+  const detailed = runCommandDetailed(command, args, cwd, timeoutMs);
+  const result = summarizeCommandResult(detailed);
+  const publicResult = { name, ...result, ok: result.status === 0 };
+  if (!options.captureOutput) {
+    return publicResult;
+  }
+  Object.defineProperties(publicResult, {
+    stdout: { value: detailed.stdout, enumerable: false },
+    stderr: { value: detailed.stderr, enumerable: false },
+    output: { value: detailed.output, enumerable: false },
+  });
+  return publicResult;
 }
 
 function packageManagerFor(product) {
@@ -617,6 +653,352 @@ function lockfilePackages(cwd) {
   return new Set(Object.keys(lock?.packages ?? {}));
 }
 
+export function extractFailurePackageEvidence(text) {
+  const hosted = [];
+  const packageUris = [];
+  const seenHosted = new Set();
+  const seenUris = new Set();
+  const hostedPattern =
+    /(?:hosted[\\/]pub\.dev[\\/]|pub\.dev[\\/])([a-z0-9_]+)-(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)[\\/]/gi;
+  const uriPattern = /package:([a-z0-9_]+)\//g;
+
+  for (const match of text.matchAll(hostedPattern)) {
+    const name = match[1].toLowerCase();
+    const version = match[2];
+    const key = `${name}@${version}`;
+    if (!seenHosted.has(key)) {
+      seenHosted.add(key);
+      hosted.push({ name, version });
+    }
+  }
+  for (const match of text.matchAll(uriPattern)) {
+    const name = match[1].toLowerCase();
+    if (!seenUris.has(name)) {
+      seenUris.add(name);
+      packageUris.push(name);
+    }
+  }
+  return { hosted, packageUris };
+}
+
+export function parsePubDepsDocument(text) {
+  const trimmed = text.trim();
+  const start = trimmed.indexOf("{");
+  const end = trimmed.lastIndexOf("}");
+  if (start < 0 || end <= start) {
+    throw new Error("pub deps output does not contain a JSON object");
+  }
+  const document = JSON.parse(trimmed.slice(start, end + 1));
+  if (!isNonEmptyString(document.root) || !Array.isArray(document.packages)) {
+    throw new Error("pub deps JSON does not have the expected root/packages shape");
+  }
+  return document;
+}
+
+function dependencyPackageInfo(entry) {
+  return {
+    name: entry?.name ?? null,
+    version: entry?.version ?? null,
+    kind: entry?.kind ?? null,
+    source: entry?.source ?? null,
+  };
+}
+
+export function shortestDependencyChain(document, targetPackage) {
+  const packages = new Map((document?.packages ?? []).map((entry) => [entry.name, entry]));
+  const root = document?.root;
+  if (!root || !packages.has(root) || !packages.has(targetPackage)) {
+    return null;
+  }
+
+  const visited = new Set([root]);
+  const queue = [[root]];
+  while (queue.length > 0) {
+    const path = queue.shift();
+    const current = path.at(-1);
+    if (current === targetPackage) {
+      return path.map((name) => dependencyPackageInfo(packages.get(name)));
+    }
+    for (const dependency of packages.get(current)?.dependencies ?? []) {
+      if (!packages.has(dependency) || visited.has(dependency)) {
+        continue;
+      }
+      visited.add(dependency);
+      queue.push([...path, dependency]);
+    }
+  }
+  return null;
+}
+
+export function selectFailingPackage(evidence, document) {
+  const packages = new Map((document?.packages ?? []).map((entry) => [entry.name, entry]));
+  const root = document?.root;
+  for (const candidate of evidence.hosted ?? []) {
+    if (candidate.name !== root && packages.has(candidate.name)) {
+      return { ...candidate, evidence: "hosted-cache-path" };
+    }
+  }
+  for (const name of evidence.packageUris ?? []) {
+    if (name !== root && packages.has(name)) {
+      return { name, version: packages.get(name)?.version ?? null, evidence: "package-uri" };
+    }
+  }
+  const unresolvedHosted = (evidence.hosted ?? []).find((candidate) => candidate.name !== root);
+  if (unresolvedHosted) {
+    return { ...unresolvedHosted, evidence: "hosted-cache-path" };
+  }
+  return null;
+}
+
+function dependencyConstraintText(constraint) {
+  if (typeof constraint === "string") {
+    return constraint;
+  }
+  if (constraint && typeof constraint === "object" && typeof constraint.version === "string") {
+    return constraint.version;
+  }
+  return null;
+}
+
+export function directDependencyLowerBound(constraint) {
+  const text = dependencyConstraintText(constraint)?.trim();
+  if (!text) {
+    return null;
+  }
+  const version = "\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?";
+  const patterns = [
+    new RegExp(`^\\^\\s*(${version})`),
+    new RegExp(`^>=\\s*(${version})`),
+    new RegExp(`^>\\s*(${version})`),
+    new RegExp(`^(${version})\\s*$`),
+  ];
+  for (const pattern of patterns) {
+    const match = pattern.exec(text);
+    if (match) {
+      return match[1];
+    }
+  }
+  return null;
+}
+
+function versionTriple(version) {
+  const match = /^(\d+)\.(\d+)\.(\d+)/.exec(version ?? "");
+  return match ? match.slice(1).map(Number) : null;
+}
+
+export function compareDirectLowerBounds(beforePubspec, afterPubspec) {
+  const changes = [];
+  for (const section of ["dependencies", "dev_dependencies"]) {
+    const beforeDependencies = beforePubspec?.[section] ?? {};
+    const afterDependencies = afterPubspec?.[section] ?? {};
+    const names = [
+      ...new Set([...Object.keys(beforeDependencies), ...Object.keys(afterDependencies)]),
+    ].sort();
+    for (const name of names) {
+      const beforeConstraint = dependencyConstraintText(beforeDependencies[name]);
+      const afterConstraint = dependencyConstraintText(afterDependencies[name]);
+      if (beforeConstraint === null && afterConstraint === null) {
+        continue;
+      }
+      const before = directDependencyLowerBound(beforeConstraint);
+      const after = directDependencyLowerBound(afterConstraint);
+      let kind = null;
+      if (beforeConstraint === null) {
+        kind = "added";
+      } else if (afterConstraint === null) {
+        kind = "removed";
+      } else if (before && after) {
+        const comparison = compareVersions(versionTriple(before), versionTriple(after));
+        if (comparison < 0) {
+          kind = "raised";
+        } else if (comparison > 0) {
+          kind = "lowered";
+        }
+      } else if (beforeConstraint !== afterConstraint) {
+        kind = "changed";
+      }
+      if (!kind) {
+        continue;
+      }
+      changes.push({
+        section,
+        package: name,
+        before,
+        after,
+        beforeConstraint,
+        afterConstraint,
+        kind,
+      });
+    }
+  }
+  return changes;
+}
+
+function unavailableLowerBoundComparison(error, baseline = null) {
+  return { status: "unavailable", baseline, changes: [], error };
+}
+
+export function compareLowerBoundsWithPublishedBaseline({
+  controlPlaneRoot,
+  productRoot,
+  productId,
+  currentPubspec,
+}) {
+  try {
+    const ledgerPath = join(controlPlaneRoot, RELEASES_LEDGER_PATH);
+    if (!existsSync(ledgerPath)) {
+      return unavailableLowerBoundComparison("release provenance ledger is absent");
+    }
+    const ledger = readYamlFile(ledgerPath);
+    if (ledger?.schema !== "warpgogol/products-releases@1") {
+      return unavailableLowerBoundComparison("release provenance ledger schema is unsupported");
+    }
+    const release = (ledger.releases ?? []).find((entry) => entry.product === productId);
+    if (!release?.commit) {
+      return unavailableLowerBoundComparison("product has no proven release commit in the ledger");
+    }
+    const baseline = {
+      version: release.version == null ? null : String(release.version),
+      commit: String(release.commit),
+      publishedAt: release.publishedAt == null ? null : String(release.publishedAt),
+    };
+    const shown = runCommandDetailed(
+      "git",
+      ["show", `${release.commit}:pubspec.yaml`],
+      productRoot,
+      60_000,
+    );
+    if (shown.status !== 0) {
+      return unavailableLowerBoundComparison(
+        `cannot read pubspec.yaml at proven release commit: ${shown.outputTail || shown.error || "git show failed"}`,
+        baseline,
+      );
+    }
+    const beforePubspec = parseYaml(shown.stdout);
+    const changes = compareDirectLowerBounds(beforePubspec, currentPubspec);
+    return {
+      status: changes.length > 0 ? "changed" : "unchanged",
+      baseline,
+      changes,
+      error: null,
+    };
+  } catch (error) {
+    return unavailableLowerBoundComparison(error instanceof Error ? error.message : String(error));
+  }
+}
+
+export function classifyLowerDepsFailure({ failingPackage, dependencyChain, directLowerBounds }) {
+  if (directLowerBounds.status === "unchanged") {
+    return {
+      classification: "legacy-debt",
+      reason:
+        "direct lower bounds are unchanged since the latest proven release baseline, so the failure is not a candidate direct-bound regression of the current wave",
+    };
+  }
+  if (directLowerBounds.status !== "changed") {
+    return {
+      classification: "inconclusive",
+      reason: `direct lower-bound comparison is unavailable: ${directLowerBounds.error ?? "unknown cause"}`,
+    };
+  }
+
+  const chainNames = new Set((dependencyChain ?? []).map((entry) => entry.name));
+  if (failingPackage?.name) {
+    chainNames.add(failingPackage.name);
+  }
+  const related = directLowerBounds.changes.filter((change) => chainNames.has(change.package));
+  if (related.length > 0) {
+    return {
+      classification: "candidate-regression",
+      reason: `direct lower bounds changed for packages in the failing resolution chain: ${related
+        .map((change) => change.package)
+        .join(", ")}`,
+    };
+  }
+  return {
+    classification: "inconclusive",
+    reason:
+      "direct lower bounds changed since the latest proven release baseline, but the isolated failing chain does not intersect those changes",
+  };
+}
+
+function diagnoseLowerDependenciesFailure(copy, steps) {
+  const cwd = copy.target.destination;
+  const product = copy.target.product;
+  const failingStep = steps.find((candidate) => !candidate.ok) ?? null;
+  const currentPubspec = readYamlIfExists(join(cwd, "pubspec.yaml")) ?? product.pubspec;
+  const directLowerBounds = compareLowerBoundsWithPublishedBaseline({
+    controlPlaneRoot: product.root,
+    productRoot: cwd,
+    productId: product.id,
+    currentPubspec,
+  });
+
+  let depsDocument = null;
+  let depsError = null;
+  const pm = packageManagerFor(product);
+  const deps = runCommandDetailed(pm, ["pub", "deps", "--json"], cwd, 120_000);
+  if (deps.status === 0) {
+    try {
+      depsDocument = parsePubDepsDocument(deps.stdout);
+    } catch (error) {
+      depsError = error instanceof Error ? error.message : String(error);
+    }
+  } else {
+    depsError = deps.outputTail || deps.error || "pub deps --json failed";
+  }
+
+  const evidence = extractFailurePackageEvidence(
+    failingStep?.output ?? failingStep?.outputTail ?? "",
+  );
+  const failingPackage = selectFailingPackage(
+    evidence,
+    depsDocument ?? { root: null, packages: [] },
+  );
+  const dependencyChain =
+    depsDocument && failingPackage
+      ? shortestDependencyChain(depsDocument, failingPackage.name)
+      : null;
+  const classification = classifyLowerDepsFailure({
+    failingPackage,
+    dependencyChain,
+    directLowerBounds,
+  });
+
+  return {
+    schema: LOWER_DEPS_DIAGNOSTICS_SCHEMA,
+    classification: classification.classification,
+    classificationReason: classification.reason,
+    failingStep: failingStep?.name ?? null,
+    failingPackage,
+    minimalDependencyChain: dependencyChain,
+    directLowerBounds,
+    resolution: {
+      status: depsDocument ? "captured" : "unavailable",
+      error: depsError,
+    },
+  };
+}
+
+function unavailableLowerDepsDiagnostics(error, failingStep = null) {
+  const message = error instanceof Error ? error.message : String(error);
+  return {
+    schema: LOWER_DEPS_DIAGNOSTICS_SCHEMA,
+    classification: "inconclusive",
+    classificationReason: `lower-deps diagnostics are unavailable: ${message}`,
+    failingStep,
+    failingPackage: null,
+    minimalDependencyChain: null,
+    directLowerBounds: {
+      status: "unavailable",
+      baseline: null,
+      changes: [],
+      error: message,
+    },
+    resolution: { status: "unavailable", error: message },
+  };
+}
+
 function runLowerDependenciesLane(copy) {
   const cwd = copy.target.destination;
   const pm = packageManagerFor(copy.target.product);
@@ -632,12 +1014,22 @@ function runLowerDependenciesLane(copy) {
     }
   }
   if (steps.at(-1).ok) {
-    steps.push(step("analyze", pm, ["analyze"], cwd));
+    steps.push(step("analyze", pm, ["analyze"], cwd, 180_000, { captureOutput: true }));
   }
   if (steps.at(-1).ok && hasTestDirectory(cwd)) {
-    steps.push(step("test", pm, ["test"], cwd, 300_000));
+    steps.push(step("test", pm, ["test"], cwd, 300_000, { captureOutput: true }));
   }
-  return { lane: "lower-deps", ok: steps.every((candidate) => candidate.ok), steps };
+  const ok = steps.every((candidate) => candidate.ok);
+  const result = { lane: "lower-deps", ok, steps };
+  if (!ok) {
+    const failingStep = steps.find((candidate) => !candidate.ok)?.name ?? null;
+    try {
+      result.diagnostics = diagnoseLowerDependenciesFailure(copy, steps);
+    } catch (error) {
+      result.diagnostics = unavailableLowerDepsDiagnostics(error, failingStep);
+    }
+  }
+  return result;
 }
 
 export function parseLcovCoverage(text) {
@@ -1111,6 +1503,25 @@ function printDeepResult(result) {
     }
     if (lane.problem) {
       console.log(`  problem: ${lane.problem}`);
+    }
+    if (lane.diagnostics) {
+      const diagnostics = lane.diagnostics;
+      console.log(
+        `  diagnosis: ${diagnostics.classification} - ${diagnostics.classificationReason}`,
+      );
+      if (diagnostics.failingPackage) {
+        const chain = diagnostics.minimalDependencyChain?.map((entry) => entry.name).join(" -> ");
+        console.log(
+          `  failing package: ${diagnostics.failingPackage.name}@${diagnostics.failingPackage.version ?? "unknown"}; chain: ${chain || "<unresolved>"}`,
+        );
+      }
+      const baseline = diagnostics.directLowerBounds.baseline;
+      const baselineText = baseline
+        ? ` since ${baseline.version ?? "unknown"} (${baseline.commit.slice(0, 7)})`
+        : "";
+      console.log(
+        `  direct lower bounds: ${diagnostics.directLowerBounds.status}${baselineText}; changes: ${diagnostics.directLowerBounds.changes.length}`,
+      );
     }
     for (const failed of lane.steps.filter((stepResult) => !stepResult.ok)) {
       console.log(`  failed step ${failed.name}: ${failed.command}`);

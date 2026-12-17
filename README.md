@@ -112,6 +112,8 @@ Lanes:
 - `coverage` — line-hit coverage measurement with deliberate regression floors;
 - `wasm` — pure-Dart WebAssembly smoke compilation for the deliberately listed Uni Color packages.
 
+When `lower-deps` fails, the lane emits a `diagnostics` object in `--json` output and a short human summary. The object uses schema `warpgogol/fleet-verify-lower-deps-diagnostics@1`: it isolates failing hosted-package evidence where possible, derives the shortest resolved chain through `pub deps --json`, compares direct dependency and dev-dependency lower bounds with the `pubspec.yaml` at the product's latest proven release commit in `system/products-releases.generated.yaml`, and classifies the failure as `legacy-debt`, `candidate-regression`, or `inconclusive`. That release commit is the control plane's mechanical definition of the current release-wave baseline. A chain is `null` when the resolver or compiler output does not provide enough evidence; the classification then degrades honestly instead of guessing.
+
 ## Stack
 
 - Engine: @warpgogol/forge
