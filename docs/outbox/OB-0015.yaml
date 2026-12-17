@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0015
+contract: release-provenance
+need: "Provide an ecosystem-neutral release provenance capability: a versioned control-plane ledger binding every immutable published artifact of a managed fleet to its exact product commit, version, and publication timestamp, with mechanical archive-to-commit verification and an offline check mode suitable for root test suites, while registry-specific probing stays in consumer-side adapters."
+why: "Observed on runtime 11.6.1 here: no upstream equivalent exists, so this business maintains system/products-releases.generated.yaml (schema warpgogol/products-releases@1) through scripts/sync-products-releases.mjs, proving 23 controlled PubDev releases with 138/138 and 104/104 archive-file matches; the ledger already serves as the mechanical baseline input for lower-deps failure classification (OB-0014), so upstreaming it independently of the lanes keeps both contracts atomic and composable."
+state: open
