@@ -486,6 +486,7 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - Windows can keep a child-process working directory locked briefly after the parent test harness observes process exit. Do not reuse or delete fixed cwd fixtures immediately; use unique system-temp directories and retry or tolerate cleanup.
 - After any scripted multi-file source transformation, inspect `git diff --stat` plus line counts before continuing. Treat disproportionate deletion as transformation corruption, restore from git, and reapply with a narrower script; a zero exit code proves only that the script ran, not that it preserved content.
 - On Windows, Fresher can rewrite an unchanged generated file and leave it apparently dirty because of autocrlf/stat mismatch even when `git diff` is empty. Verify the blob with `git hash-object --path=<path>` against `HEAD`; if equal, use `git add <path>` once only to refresh the index stat, then verify `git diff --cached` is empty.
+- When a scripted probe temporarily patches and restores a text file on Windows, preserve bytes and line endings with binary reads/writes (`read_bytes`/`write_bytes`) or explicit newline control. Python text writes use host newline translation and can turn LF worktree files into CRLF, producing misleading dirty/racy git state even when the blob content is unchanged.
 
 ## README products tables (ADR-0005, ADR-0007)
 

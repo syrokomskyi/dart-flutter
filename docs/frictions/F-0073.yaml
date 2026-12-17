@@ -1,0 +1,18 @@
+id: F-0073
+created: 2026-12-17
+session: 2026-12-17-01-00-00-4cf6cf
+category: environment
+friction: A temporary probe patch restored pubspec.yaml with Python text writes,
+  which translated LF to CRLF on Windows and left the repo apparently dirty or
+  racy despite unchanged blob content; diagnosing the stat and end-of-line
+  mismatch cost time during verification.
+signature: python text rewrite changes line endings
+measure: "Behavioral rule landed in AGENTS.md MSYS hazards: scripted
+  patch/restore probes must preserve bytes and line endings with binary
+  reads/writes or explicit newline control before trusting git cleanliness."
+measureKind: docs-rule
+artifacts:
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-17
