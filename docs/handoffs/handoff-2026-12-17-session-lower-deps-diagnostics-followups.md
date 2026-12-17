@@ -13,7 +13,7 @@ The operator asked for a cross-session handoff to resolve the remaining question
 
 - The pre-existing lower-deps debt in `cross_file_manager` and `fresher` was fixed by direct `platform: ^3.2.0` floors, published as `cross_file_manager` 1.1.2 and `fresher` 1.1.3, and proven in `system/products-releases.generated.yaml`.
 - F-0072 was implemented locally: failing `lower-deps` lanes now emit schema-tagged machine diagnostics (`warpgogol/fleet-verify-lower-deps-diagnostics@1`) instead of requiring manual dependency-chain archaeology.
-- The implementation and session-end bookkeeping are committed locally, but the final three control-plane commits have not been pushed.
+- The implementation and session-end bookkeeping are committed locally. At handoff authorship they formed three control-plane commits that had not been pushed; the handoff commit itself is an additional local commit.
 - Session retro completed. F-0072 and the newly recorded F-0073 are both `addressed`; working trees were clean at handoff creation.
 
 ## References
@@ -34,16 +34,17 @@ The operator asked for a cross-session handoff to resolve the remaining question
 
 ## Current state
 
-- Control-plane branch: `main` at `02ea9a9e926dd8277295da5ad055bc99824bfca5`.
+- Control-plane branch: `main`. The last verified pushed control-plane bookkeeping commit before this closeout was `f4c1409`; every commit after it is local-only until a future authorized push.
 - Working tree: clean at handoff creation (`bash scripts/check-clean-trees.sh` passed before the handoff file was written).
-- Local unpushed control-plane commits:
+- Implementation/retro commit chain after `f4c1409`:
   1. `5b34fccce4ccd47dd1d0a324643b5871a1d3fdd8` — F-0072 diagnostics implementation
   2. `a30973cc60617105353c62d7e0ffbf2f0e0bf581` — Windows line-ending rule and F-0073
   3. `02ea9a9e926dd8277295da5ad055bc99824bfca5` — session transcript/metrics
+- This handoff is itself committed after that chain. Do not treat `02ea9a9` as the final head; at resume run `git log --oneline f4c1409..HEAD` to derive the exact local commit set.
 - The repository deliberately has no convenience remote configured. Use the explicit SSH URL `git@github.com:syrokomskyi/dart-flutter.git` for push and verification; do not add a remote merely for convenience.
 - A read-only `git ls-remote` probe during handoff creation timed out on SSH. Treat that as a network/environment condition to retry, not as proof of missing access.
 - Product repositories were clean after the release wave. `cross_file_manager` 1.1.2 and `fresher` 1.1.3 are published and represented in the release ledger.
-- CI does not yet exist for the three local unpushed commits because they have not reached GitHub.
+- CI does not yet exist for the local commits after `f4c1409` because they have not reached GitHub.
 
 ## System State Transition
 
@@ -83,7 +84,7 @@ git ls-remote git@github.com:syrokomskyi/dart-flutter.git refs/heads/main
 
 Acceptance evidence:
 
-- `ls-remote` prints exactly `02ea9a9e926dd8277295da5ad055bc99824bfca5` for `refs/heads/main` (unless additional local commits are intentionally created first; then verify the new final HEAD).
+- `ls-remote` prints exactly the final local `HEAD` that was pushed for `refs/heads/main`. Do not hard-code `02ea9a9` as the expected head: the handoff commit and any follow-up commits make the final head newer.
 - GitHub Actions for the exact pushed head completes successfully. If the CLI is available, use `gh run list -R syrokomskyi/dart-flutter --commit <final-head-sha>` and inspect failures rather than assuming success.
 - If SSH still times out, report it as an environment blocker and do not retry indefinitely.
 
@@ -132,7 +133,7 @@ These are useful but secondary to the two evidence gaps above:
 
 - `{ item: "F-0072 implementation", state: closed }` — implemented, tested, documented, committed locally in `5b34fcc`.
 - `{ item: "session retro bookkeeping", state: closed }` — transcript and metrics saved; retro commits `a30973c` and `02ea9a9` created.
-- `{ item: "control-plane publication of 5b34fcc, a30973c, 02ea9a9 to GitHub", state: unclosed }` — requires explicit operator authorization; CI for these commits is therefore absent.
+- `{ item: "control-plane publication of the post-f4c1409 commit chain to GitHub", state: unclosed }` — requires explicit operator authorization; derive the exact chain at resume with `git log --oneline f4c1409..HEAD`, and note that CI is absent until the final head is pushed.
 - `{ item: "Flutter-package controlled end-to-end lower-deps diagnostics reproduction", state: unclosed }` — pure-Dart `fresher` was reproduced; the real `flutter pub deps --json` lane was not.
 - `{ item: "evidence-degradation hardening beyond honest inconclusive/null-chain behavior", state: unclosed }` — no concrete missed failure shape is yet recorded; only act if reproduction produces one.
 - `{ item: "candidate-regression semantic", state: closed }` — intentionally a triage hypothesis, documented as not proof.
@@ -197,6 +198,7 @@ state:
     - docs/frictions/F-0073.yaml
     - docs/sessions/2026-12-17-01-00-00-4cf6cf.md
     - docs/metrics/sessions/2026-12-17-01-00-00-4cf6cf.metrics.yaml
+    - docs/handoffs/handoff-2026-12-17-session-lower-deps-diagnostics-followups.md
   validation: { unit: passed, e2e: passed }
   rejected:
     - treating candidate-regression as proof of causality
