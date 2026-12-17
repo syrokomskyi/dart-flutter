@@ -9,6 +9,7 @@ Curated project context (RFC-0664). This file is versioned — daily logs in `da
 - The controlled PubDev fleet was 23/23 at 160/160 after the release wave, with publisher `warpgogol.com` verified at that time. PubDev state is volatile — re-query the API before relying on it.
 - `scripts/fleet-verify.mjs` is local-only: `static` offline invariants run in root tests; `presentation` is an explicit online public-GitHub audit; `deep` lanes run in disposable product copies with temporary internal dependency overrides. Do not move these lanes into GitHub Actions without operator direction.
 - The Uni Color family passes baseline, lower-deps, coverage, and Wasm lanes in the local closure. The `uni_color_model` web/Wasm decoupling is now published; use local overrides only for later unreleased cross-product changes.
+- `cross_file_manager` and `fresher` lower-deps debt is fixed locally by direct `platform: ^3.2.0` floors; deep baseline/lower-deps pass. These constraint changes are not yet version-bumped or published.
 - GitHub presentation is synchronized for 30 policy-covered public repositories. `thematic_images` remains operator-excluded; `base_server` is nonpublic; `dart_tiledmap` is public now — the older invisibility note is obsolete.
 - Control-plane remote is `git@github.com:syrokomskyi/dart-flutter.git`; push explicit `HEAD:main` after authorization and verify exact hash equality with `git ls-remote`. Do not add a convenience remote.
 
