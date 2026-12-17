@@ -999,7 +999,7 @@ function unavailableLowerDepsDiagnostics(error, failingStep = null) {
   };
 }
 
-function runLowerDependenciesLane(copy) {
+export function runLowerDependenciesLane(copy) {
   const cwd = copy.target.destination;
   const pm = packageManagerFor(copy.target.product);
   const steps = [step("downgrade", pm, ["pub", "downgrade"], cwd, 240_000)];
