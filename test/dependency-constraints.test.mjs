@@ -58,4 +58,21 @@ describe("fleet dependency constraints", () => {
       ).toEqual(["thematic_images:dependencies:meta:>=1.19.0 <3.0.0"]);
     },
   );
+
+  fleetIt("keeps the platform transitive lower-bound floor explicit", () => {
+    const required = new Map([
+      ["cross_file_manager", "^3.2.0"],
+      ["fresher", "^3.2.0"],
+    ]);
+    const actual = dependencyPolicyProducts()
+      .filter((product) => required.has(product.id))
+      .map((product) => {
+        const pubspec = readYaml(join(product.path, "pubspec.yaml"));
+        return [product.id, pubspec.dependencies?.platform];
+      });
+    expect(
+      Object.fromEntries(actual),
+      "platform 3.0.0 is syntactically resolvable through current transitive constraints but does not compile on the fleet SDK floor because it references Platform.packageRoot. Keep a direct caret floor in each affected product; do not remove it as an apparently unused import dependency.",
+    ).toEqual(Object.fromEntries(required));
+  });
 });
