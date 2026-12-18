@@ -38,15 +38,23 @@ const RELEASES_LEDGER_PATH = "system/products-releases.generated.yaml";
 const LOWER_DEPS_DIAGNOSTICS_SCHEMA = "warpgogol/fleet-verify-lower-deps-diagnostics@1";
 
 // WebAssembly smoke compilation is a deliberate product capability, not a
-// fleet-wide requirement. The Uni Color family is in the policy because the
-// operator explicitly directed that coupling to be removed.
-const WASM_SMOKE_PRODUCTS = new Set(["uni_color_model", "uni_color_name", "uni_color_palette"]);
+// fleet-wide requirement. Each policy entry is a curated probe under
+// system/wasm-probes that exercises a real public API path; an import-only
+// probe is invalid because tree shaking can erase even dart:io imports.
+const WASM_PROBES_DIR = "system/wasm-probes";
+const WASM_MIN_ARTIFACT_BYTES = 10_000;
 
 // Measured coverage ratchets. A product enters this map only after its local
 // coverage lane has been measured honestly; do not use aspirational values.
-// Initial floors measured on 2026-12-16 carry slack for instrumentation noise:
-// they are regression floors, not coverage targets.
+// Floors measured on 2026-12-16 and 2026-12-18 carry slack for instrumentation
+// noise: they are regression floors, not coverage targets.
 const COVERAGE_MINIMUMS = new Map([
+  ["dart_tiledmap", 80],
+  ["flutter_image_converter", 60],
+  ["id_gen", 65],
+  ["pure_dart_ui", 65],
+  ["replace_palette", 90],
+  ["thematic_images", 75],
   ["uni_color_model", 70],
   ["uni_color_palette", 95],
   ["uni_color_name", 60],
@@ -152,6 +160,25 @@ function isNonEmptyString(value) {
 
 export function isFlutterPackage(pubspec) {
   return Boolean(pubspec?.dependencies?.flutter);
+}
+
+export function readWasmSmokeProbes(root) {
+  const directory = join(root, WASM_PROBES_DIR);
+  const probes = new Map();
+  for (const name of readdirSorted(directory)) {
+    if (!name.endsWith(".dart")) {
+      continue;
+    }
+    probes.set(name.slice(0, -".dart".length), readFileSync(join(directory, name), "utf8"));
+  }
+  return probes;
+}
+
+export function isNontrivialWasmProbe(source) {
+  return (
+    /void\s+main\s*\([^)]*\)\s*(?:async\s*)?\{/.test(source) &&
+    source.includes("throw StateError('probe')")
+  );
 }
 
 function workflowText(product) {
@@ -372,7 +399,11 @@ export function auditStaticFleet(fleet) {
     }
   }
 
-  for (const id of WASM_SMOKE_PRODUCTS) {
+  const wasmProbes = readWasmSmokeProbes(fleet.root);
+  if (wasmProbes.size === 0) {
+    findings.push(finding("fleet", "wasm-policy", `${WASM_PROBES_DIR} contains no Dart probes`));
+  }
+  for (const [id, probeSource] of wasmProbes) {
     const product = fleet.products.find((candidate) => candidate.id === id);
     if (!product) {
       findings.push(finding(id, "wasm-policy", "Wasm smoke product is not present in the roster"));
@@ -385,6 +416,23 @@ export function auditStaticFleet(fleet) {
     }
     if (product.catalog?.publication !== "controlled") {
       findings.push(finding(id, "wasm-policy", "Wasm smoke product must be a controlled package"));
+    }
+    if (
+      product.pubspec?.name &&
+      !probeSource.includes(`package:${product.pubspec.name}/${product.pubspec.name}.dart`)
+    ) {
+      findings.push(
+        finding(id, "wasm-policy", "Wasm probe does not import the package public entrypoint"),
+      );
+    }
+    if (!isNontrivialWasmProbe(probeSource)) {
+      findings.push(
+        finding(
+          id,
+          "wasm-policy",
+          "Wasm probe must exercise a public API and use the probe failure sentinel",
+        ),
+      );
     }
   }
 
@@ -1182,7 +1230,8 @@ function runWasmLane(copy) {
   const product = copy.target.product;
   const packageName = product.pubspec?.name;
   const steps = [];
-  if (!WASM_SMOKE_PRODUCTS.has(product.id)) {
+  const probeSource = readWasmSmokeProbes(product.root).get(product.id);
+  if (!probeSource) {
     return {
       lane: "wasm",
       ok: false,
@@ -1211,11 +1260,7 @@ function runWasmLane(copy) {
   steps.push(step("resolve", "dart", ["pub", "get"], cwd));
   if (steps.at(-1).ok) {
     mkdirSync(join(cwd, "tool"), { recursive: true });
-    writeFileSync(
-      join(cwd, "tool", "fleet_verify_wasm_probe.dart"),
-      `import 'package:${packageName}/${packageName}.dart';\n\nvoid main() {}\n`,
-      "utf8",
-    );
+    writeFileSync(join(cwd, "tool", "fleet_verify_wasm_probe.dart"), probeSource, "utf8");
     mkdirSync(join(cwd, ".dart_tool", "fleet-verify"), { recursive: true });
     steps.push(
       step(
@@ -1235,13 +1280,20 @@ function runWasmLane(copy) {
   }
 
   const wasmPath = join(cwd, ".dart_tool", "fleet-verify", "probe.wasm");
-  const produced = existsSync(wasmPath) && statSync(wasmPath).size > 0;
+  const artifactBytes = existsSync(wasmPath) ? statSync(wasmPath).size : 0;
+  const produced = artifactBytes > 0;
+  const substantial = artifactBytes >= WASM_MIN_ARTIFACT_BYTES;
   return {
     lane: "wasm",
-    ok: steps.every((candidate) => candidate.ok) && produced,
+    ok: steps.every((candidate) => candidate.ok) && produced && substantial,
     steps,
     artifact: produced ? wasmPath : null,
-    problem: produced ? null : "Wasm module was not produced",
+    artifactBytes,
+    problem: !produced
+      ? "Wasm module was not produced"
+      : !substantial
+        ? `Wasm artifact is only ${artifactBytes} bytes; the probe was probably tree-shaken instead of exercising the package API`
+        : null,
   };
 }
 

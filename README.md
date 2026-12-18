@@ -110,7 +110,7 @@ Lanes:
 - `baseline` — dependency resolution, static analysis, and product tests;
 - `lower-deps` — lower dependency resolution probe followed by analysis/tests (not a lower-SDK runtime proof);
 - `coverage` — line-hit coverage measurement with deliberate regression floors;
-- `wasm` — pure-Dart WebAssembly smoke compilation for the deliberately listed Uni Color packages.
+- `wasm` — pure-Dart WebAssembly compilation of curated public-API probes under `system/wasm-probes/` for deliberately listed controlled packages; import-only probes are rejected because tree shaking can make them vacuous.
 
 When `lower-deps` fails, the lane emits a `diagnostics` object in `--json` output and a short human summary. The object uses schema `warpgogol/fleet-verify-lower-deps-diagnostics@1`: it isolates failing hosted-package evidence where possible, derives the shortest resolved chain through `pub deps --json`, compares direct dependency and dev-dependency lower bounds with the `pubspec.yaml` at the product's latest proven release commit in `system/products-releases.generated.yaml`, and classifies the failure as `legacy-debt`, `candidate-regression`, or `inconclusive`. That release commit is the control plane's mechanical definition of the current release-wave baseline. A chain is `null` when the resolver or compiler output does not provide enough evidence; the classification then degrades honestly instead of guessing.
 
@@ -125,6 +125,13 @@ The probe copies the closure exactly as in `deep` mode, removes one direct depen
 ### Release provenance and dependency sweeps
 
 `system/products-releases.generated.yaml` binds the latest stable pub.dev release of every controlled package to the exact product commit whose tree matches the published archive. Offline validation also recognizes an unpublished **forward development version** when the product pubspec is strictly ahead of the latest proven release and `CHANGELOG.md` already contains that version's section; immutable publication evidence is still required before that version can become the proven release baseline.
+
+Each proven release also carries an annotated `v<version>` tag in its product repository. The tags are generated from the ledger — including the initial evidence-based backfill — and are validated locally; pushing tags remains part of the explicit fleet push. GitHub Releases are not mechanically created: pub.dev is the distribution artifact, the ledger is canonical provenance, and hand-written release notes are a separate product decision.
+
+```sh
+node scripts/sync-release-tags.mjs --create
+node scripts/sync-release-tags.mjs
+```
 
 Direct dependency update candidates are swept locally, without hosted CI load and without letting committed library lockfiles masquerade as constraint drift:
 

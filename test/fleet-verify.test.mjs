@@ -20,10 +20,12 @@ import {
   expectedGitHubPresentation,
   extractFailurePackageEvidence,
   internalDependencyClosure,
+  isNontrivialWasmProbe,
   loadFleet,
   parseDartVmCoverageDocuments,
   parseLcovCoverage,
   parsePubDepsDocument,
+  readWasmSmokeProbes,
   renderPubspecOverrides,
   selectFailingPackage,
   shortestDependencyChain,
@@ -140,6 +142,48 @@ describe("fleet verification harness", () => {
     );
     expect(vacuousLanes.status).toBe(1);
     expect(vacuousLanes.stderr).toContain("--lanes must name at least one lane");
+  });
+
+  fleetIt("keeps curated Wasm probes tied to controlled package entrypoints", () => {
+    const fleet = loadFleet(process.cwd());
+    const probes = readWasmSmokeProbes(process.cwd());
+    expect([...probes.keys()].sort()).toEqual(
+      [
+        "astronomical_measurements",
+        "dart_tiledmap",
+        "domain_aim",
+        "domain_available",
+        "domain_price",
+        "id_gen",
+        "json_dart",
+        "pure_dart_ui",
+        "thematic_images",
+        "thematic_names",
+        "uni_color_model",
+        "uni_color_name",
+        "uni_color_palette",
+      ].sort(),
+    );
+
+    for (const [productId, source] of probes) {
+      const product = fleet.products.find((candidate) => candidate.id === productId);
+      expect(product, productId).toBeDefined();
+      expect(source, productId).toContain(
+        `package:${product.pubspec.name}/${product.pubspec.name}.dart`,
+      );
+      expect(isNontrivialWasmProbe(source), productId).toBe(true);
+    }
+  });
+
+  it("rejects import-only Wasm probes because tree shaking makes them vacuous", () => {
+    expect(isNontrivialWasmProbe("import 'package:alpha/alpha.dart';\n\nvoid main() {}\n")).toBe(
+      false,
+    );
+    expect(
+      isNontrivialWasmProbe(
+        "import 'package:alpha/alpha.dart';\n\nvoid main() {\n  if (alpha() == null) throw StateError('probe');\n}\n",
+      ),
+    ).toBe(true);
   });
 
   it("reports concrete static violations instead of a generic failure", () => {
