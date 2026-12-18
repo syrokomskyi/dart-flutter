@@ -109,7 +109,18 @@ describe("release tag policy", () => {
 
   it("accepts an annotated tag peeled to the proven release commit", () => {
     const { root, expected } = makeProductFixture();
-    git(root, ["tag", "-a", expected.tag, expected.commit, "-m", "alpha 1.0.0"]);
+    git(root, [
+      "-c",
+      "user.name=Fixture",
+      "-c",
+      "user.email=fixture@example.com",
+      "tag",
+      "-a",
+      expected.tag,
+      expected.commit,
+      "-m",
+      "alpha 1.0.0",
+    ]);
 
     expect(inspectReleaseTag(root, expected)).toEqual({ status: "ok", problem: null });
   });
