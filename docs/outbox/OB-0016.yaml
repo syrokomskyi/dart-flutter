@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0016
+contract: dependency-policy
+need: "Provide an ecosystem-neutral dependency-update sweep capability for managed product fleets: resolve each controlled product in a disposable lockfile-free copy, compare direct dependency constraints with newer stable registry releases, apply an explicit adoption-age floor, classify adoption candidates versus held/metadata-unavailable entries, and emit a versioned operator-reviewable report with an offline validation mode, while registry and package-manager probing remain consumer-side adapters."
+why: "Observed on runtime 11.6.1 here: no business.* capability performs fleet dependency governance, so this business re-implemented it locally as scripts/propose-dependency-sweep.mjs and system/dependency-sweep.generated.yaml under ADR-0009, covering 23 controlled Dart products with a seven-day adoption floor and proving the contract mature enough to canonicalize."
+state: open

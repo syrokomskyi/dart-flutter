@@ -1,0 +1,6 @@
+schema: forge/outbox@1
+id: OB-0017
+contract: release-navigation
+need: "Provide an ecosystem-neutral release navigation capability for managed product fleets: derive required release tags from the proven release ledger, validate that each tag is annotated and peels to the exact proven commit, optionally create missing local tags without pushing them, and keep registry-specific publication and hosting-side release creation outside the generic mechanism."
+why: "Observed on runtime 11.6.1 here: release provenance existed without local navigation evidence, so this business implemented scripts/sync-release-tags.mjs under ADR-0009 and created/validated 23 annotated v<version> tags in product repositories; no upstream Forge capability currently generalizes that ledger-to-tag contract."
+state: open
