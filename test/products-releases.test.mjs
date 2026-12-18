@@ -12,7 +12,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-import { compareArchiveToCommit } from "../scripts/sync-products-releases.mjs";
+import { compareArchiveToCommit, compareDartVersions } from "../scripts/sync-products-releases.mjs";
 import { fleetCheckoutState } from "./fleet-checkout.mjs";
 
 const SCRIPT = resolve("scripts/sync-products-releases.mjs");
@@ -168,14 +168,46 @@ describe("release provenance ledger", () => {
     });
   });
 
-  it("fails when the current controlled package version has no provenance entry", () => {
+  it("accepts an unpublished forward development version with a changelog section", () => {
+    const root = makeFixture();
+    writeFileSync(join(root, "products", "alpha", "pubspec.yaml"), "name: alpha\nversion: 1.0.1\n");
+    writeFileSync(
+      join(root, "products", "alpha", "CHANGELOG.md"),
+      "# Changelog\n\n## Unreleased\n\n## 1.0.1\n\n- Forward development.\n",
+    );
+
+    const result = runSync(root);
+    expect(result.status, outputOf(result)).toBe(0);
+    expect(outputOf(result)).toContain("forward development versions: alpha@1.0.1");
+  });
+
+  it("rejects an unpublished forward development version without a changelog section", () => {
     const root = makeFixture();
     writeFileSync(join(root, "products", "alpha", "pubspec.yaml"), "name: alpha\nversion: 1.0.1\n");
 
     const result = runSync(root);
     expect(result.status).toBe(1);
     expect(outputOf(result)).toContain(
-      "alpha: current controlled release alpha@1.0.1 has no provenance entry",
+      "alpha: forward development version alpha@1.0.1 lacks a CHANGELOG.md section",
     );
+  });
+
+  it("rejects a missing provenance entry that is not ahead of the latest proven release", () => {
+    const root = makeFixture();
+    writeFileSync(join(root, "products", "alpha", "pubspec.yaml"), "name: alpha\nversion: 0.9.0\n");
+
+    const result = runSync(root);
+    expect(result.status).toBe(1);
+    expect(outputOf(result)).toContain(
+      "alpha: current controlled release alpha@0.9.0 has no provenance entry and is not ahead of latest proven version 1.0.0",
+    );
+  });
+});
+
+describe("Dart version comparison", () => {
+  it("orders semantic versions and treats release versions as newer than prereleases", () => {
+    expect(compareDartVersions("1.0.1", "1.0.0")).toBeGreaterThan(0);
+    expect(compareDartVersions("1.0.0", "1.0.0-dev.1")).toBeGreaterThan(0);
+    expect(compareDartVersions("1.0.0+2", "1.0.0+1")).toBe(0);
   });
 });

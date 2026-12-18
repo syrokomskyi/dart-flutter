@@ -114,6 +114,82 @@ function readCommitPubspec(productPath, commit) {
   }
 }
 
+function parseVersion(version) {
+  const withoutBuild = version.split("+", 1)[0];
+  const hyphen = withoutBuild.indexOf("-");
+  const core = hyphen === -1 ? withoutBuild : withoutBuild.slice(0, hyphen);
+  const prerelease = hyphen === -1 ? null : withoutBuild.slice(hyphen + 1);
+  const parts = core.split(".").map((part) => (/^\d+$/.test(part) ? Number(part) : Number.NaN));
+  if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part) || part < 0)) {
+    return null;
+  }
+  return { parts, prerelease };
+}
+
+function comparePrerelease(left, right) {
+  if (left === right) {
+    return 0;
+  }
+  if (left === null) {
+    return 1;
+  }
+  if (right === null) {
+    return -1;
+  }
+  const leftParts = left.split(".");
+  const rightParts = right.split(".");
+  for (let index = 0; index < Math.max(leftParts.length, rightParts.length); index += 1) {
+    const a = leftParts[index];
+    const b = rightParts[index];
+    if (a === undefined) {
+      return -1;
+    }
+    if (b === undefined) {
+      return 1;
+    }
+    const aNumeric = /^\d+$/.test(a);
+    const bNumeric = /^\d+$/.test(b);
+    if (aNumeric && bNumeric) {
+      const difference = Number(a) - Number(b);
+      if (difference !== 0) {
+        return difference;
+      }
+    } else if (aNumeric !== bNumeric) {
+      return aNumeric ? -1 : 1;
+    } else if (a !== b) {
+      return a < b ? -1 : 1;
+    }
+  }
+  return 0;
+}
+
+export function compareDartVersions(left, right) {
+  const a = parseVersion(left);
+  const b = parseVersion(right);
+  if (a === null || b === null) {
+    throw new Error(`cannot compare unsupported Dart versions ${left} and ${right}`);
+  }
+  for (let index = 0; index < 3; index += 1) {
+    const difference = a.parts[index] - b.parts[index];
+    if (difference !== 0) {
+      return difference;
+    }
+  }
+  return comparePrerelease(a.prerelease, b.prerelease);
+}
+
+function latestStableVersion(versions) {
+  const stable = versions
+    .map((entry) => entry?.version)
+    .filter((version) => typeof version === "string" && !version.includes("-"));
+  if (stable.length === 0) {
+    return null;
+  }
+  return stable.reduce((best, version) =>
+    compareDartVersions(version, best) > 0 ? version : best,
+  );
+}
+
 async function fetchJson(url) {
   const response = await fetch(url, {
     headers: { "user-agent": "dart-flutter-control-plane release provenance" },
@@ -289,12 +365,25 @@ function renderLedger(releases, generatedAt) {
   return `${lines.join("\n")}\n`;
 }
 
+function changelogHasVersion(productPath, version) {
+  const path = join(productPath, "CHANGELOG.md");
+  if (!existsSync(path)) {
+    return false;
+  }
+  const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|\\n)##\\s+\\[?${escaped}\\]?(?:\\s|$)`).test(readFileSync(path, "utf8"));
+}
+
 async function refreshLedger(controlPlane) {
   const releases = [];
   for (const product of controlledProducts(controlPlane)) {
     const pubspec = readRootPubspec(product);
     const packageName = pubspec.name;
-    const version = pubspec.version;
+    const packageMetadata = await fetchJson(`https://pub.dev/api/packages/${packageName}`);
+    const version = latestStableVersion(packageMetadata?.versions ?? []);
+    if (version === null) {
+      throw new Error(`${product.id}: pub.dev package ${packageName} has no stable versions`);
+    }
     const metadata = await fetchJson(
       `https://pub.dev/api/packages/${packageName}/versions/${version}`,
     );
@@ -328,8 +417,12 @@ async function refreshLedger(controlPlane) {
         ...match.comparison,
       },
     });
+    const forwardNote =
+      pubspec.version === version
+        ? ""
+        : `; local ${pubspec.version} is unpublished forward development`;
     console.log(
-      `sync-products-releases: ${product.id}@${version} -> ${match.commit.slice(0, 12)} (${files.length} files matched)`,
+      `sync-products-releases: ${product.id}@${version} -> ${match.commit.slice(0, 12)} (${files.length} files matched${forwardNote})`,
     );
   }
 
@@ -439,11 +532,38 @@ function validateLedger(controlPlane) {
     }
   }
 
+  const forwardDevelopments = [];
   for (const product of controlledProducts(controlPlane)) {
     const pubspec = readRootPubspec(product);
     const key = `${pubspec.name}@${pubspec.version}`;
-    if (!seen.has(key)) {
-      errors.push(`${product.id}: current controlled release ${key} has no provenance entry`);
+    if (seen.has(key)) {
+      continue;
+    }
+
+    const productReleases = ledger.releases.filter(
+      (release) => release.product === product.id && release.package === pubspec.name,
+    );
+    if (productReleases.length === 0) {
+      errors.push(`${product.id}: controlled package ${pubspec.name} has no provenance entries`);
+      continue;
+    }
+    const latest = productReleases.reduce((best, release) =>
+      compareDartVersions(release.version, best.version) > 0 ? release : best,
+    );
+    if (compareDartVersions(pubspec.version, latest.version) > 0) {
+      if (!changelogHasVersion(product.path, pubspec.version)) {
+        errors.push(
+          `${product.id}: forward development version ${pubspec.name}@${pubspec.version} lacks a CHANGELOG.md section`,
+        );
+      } else {
+        forwardDevelopments.push(
+          `${product.id}@${pubspec.version} (latest proven ${latest.version})`,
+        );
+      }
+    } else {
+      errors.push(
+        `${product.id}: current controlled release ${key} has no provenance entry and is not ahead of latest proven version ${latest.version}`,
+      );
     }
   }
 
@@ -451,8 +571,12 @@ function validateLedger(controlPlane) {
     fail(`release ledger validation failed:\n- ${errors.join("\n- ")}`);
   }
 
+  const forwardText =
+    forwardDevelopments.length === 0
+      ? ""
+      : `; forward development versions: ${forwardDevelopments.join(", ")}`;
   console.log(
-    `sync-products-releases: ${LEDGER_PATH} is valid (${controlledProducts(controlPlane).length} controlled current releases proven)`,
+    `sync-products-releases: ${LEDGER_PATH} is valid (${ledger.releases.length} published releases proven${forwardText})`,
   );
 }
 
