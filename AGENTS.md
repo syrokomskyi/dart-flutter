@@ -413,6 +413,7 @@ Use default RTK settings only — do not enable `--ultra-compact` or aggressive 
 - When `lower-deps` fails in a transitive package, do not mask the result by expanding post-downgrade repair beyond the test-harness allowance. Trace the dependency chain; if the lowest resolution is uncompilable because upstream metadata overclaims SDK compatibility, pin that transitive floor with a direct caret dependency in the affected product and ratchet it in the root dependency tests.
 - A failure that occurs only in the disposable copy can expose clean-checkout drift rather than a product regression. Ignored files required by tests — for example fixture lockfiles — are not copied; commit them intentionally as fixtures or generate them in test setup. Do not weaken copy semantics by copying all ignored build artifacts.
 - Fixture tests that create git commits or annotated tags must pass a command-scoped fixture identity (`git -c user.name=... -c user.email=...`) rather than depending on workstation-global git configuration; control-plane-only CI runners do not share the operator's ambient identity.
+- Never treat `forge-tmp/` or other scratch verifier output as current evidence merely because the file exists. Check the embedded lane, product, candidate/commit, and generation context, and re-run the cheap probe when evidence may predate a fix; stale failure output must not be resurrected as a current defect.
 
 ## Forge evidence verifier on Windows (learned 2026-12)
 
