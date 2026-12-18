@@ -44,7 +44,7 @@ The adapted evidence harness contains 18 tests. Against unmodified upstream, **3
 
 An upstream contribution **is justified**. Current upstream already covers the original multiline-text fix and the empty-image-layer behavior, but significant independent parser-contract gaps remain. The correct contribution shape is a sequence of narrow upstream patches with regression tests, not wholesale upstreaming of the local fork or fleet modernization.
 
-The first minimal patch was extracted and submitted:
+The first minimal patch was extracted, submitted, and merged upstream:
 
 - upstream issue: <https://github.com/flame-engine/tiled.dart/issues/103>
 - upstream PR: <https://github.com/flame-engine/tiled.dart/pull/104>
@@ -52,6 +52,7 @@ The first minimal patch was extracted and submitted:
 - scope: lowercase text-object fields in TMX/JSON only
 - local verification before submission: `dart analyze` clean, focused tests 2/2, full upstream tests 170/170
 - hosted verification after submission: No AI Attribution, title validation, dartdoc, analyze, format, and test checks all succeeded
+- merged upstream by `spydon` at 2026-12-18T10:14:03Z as merge commit `0f48d89c3c5f776c4365596f2b557c85f608971d`; issue #103 closed at 2026-12-18T10:14:04Z
 
 The upstream repository has an explicit policy/CI check disallowing AI attribution in commits and PR descriptions. The upstream commit and PR therefore intentionally omit the fleet's normal generated-by attribution; this control-plane document is the provenance record for that externally visible contribution.
 
@@ -69,4 +70,4 @@ No open upstream issues or PRs matching `wang`, `objectById`, `ObjectGroup`, `gr
 
 ## Fleet boundary
 
-This evidence does not change the controlled-product boundary. `dart_tiledmap` remains the controlled fleet parser; `tiled_dart` remains an upstream-contribution workspace. Further upstream work should be scheduled as a distinct maintainer-facing workstream after PR #104 receives feedback.
+This evidence does not change the controlled-product boundary. `dart_tiledmap` remains the controlled fleet parser; `tiled_dart` remains an upstream-contribution workspace. Further upstream work should be scheduled as a distinct maintainer-facing workstream now that PR #104 has been merged; it is intentionally outside this release-closure scope.

@@ -7,16 +7,16 @@ This document records externally visible portfolio boundaries and upstream work.
 
 ## Summary
 
-| Product                                                    | Local boundary                                                                 | Current external state                                                                                                                            |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tiled_dart`                                               | Experimental upstream-contribution workspace; not the controlled fleet parser. | First narrow upstream patch submitted as PR #104. Remaining parser-contract gaps are evidence-backed split candidates, not a wholesale fork push. |
-| `dart_tiledmap`                                            | Controlled pure-Dart Tiled parser product.                                     | `1.2.0` published and release-proven; continue normal controlled-product maintenance.                                                             |
-| `stacked_card_carousel`                                    | Non-published upstream fork and evaluation workspace.                          | Still requires an explicit strategic choice: update upstream PR #5 or pursue an owned hard fork.                                                  |
-| `publish_tools`                                            | Upstream-contribution fork; no wholesale modernization push.                   | Narrow Homebrew deletion patch submitted as upstream PR #2. Residual is maintainer review and follow-through.                                     |
-| `dart_company_lints`                                       | Deprecated legacy controlled package for existing consumers.                   | Still requires a separate end-of-life decision: keep listed as deprecated, unlist, or formally discontinue with migration guidance.               |
-| `ai_gen`, `base_server`, `dart_helpers`, `flutter_helpers` | Internal packages; not controlled publications.                                | Productize only after concrete external demand and a product-specific candidate decision.                                                         |
-| `flutter_grpc_demo`                                        | Non-published full-stack demo.                                                 | Optionally use as an integration showcase after its ownership and verification expectations are explicitly accepted.                              |
-| `dart_flutter_fresher`                                     | Fleet maintenance infrastructure.                                              | None; it is internal infrastructure by design.                                                                                                    |
+| Product                                                    | Local boundary                                                                 | Current external state                                                                                                                                      |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tiled_dart`                                               | Experimental upstream-contribution workspace; not the controlled fleet parser. | First narrow upstream patch was merged upstream as PR #104. Remaining parser-contract gaps are evidence-backed split candidates, not a wholesale fork push. |
+| `dart_tiledmap`                                            | Controlled pure-Dart Tiled parser product.                                     | `1.2.0` published and release-proven; continue normal controlled-product maintenance.                                                                       |
+| `stacked_card_carousel`                                    | Non-published upstream fork and evaluation workspace.                          | Still requires an explicit strategic choice: update upstream PR #5 or pursue an owned hard fork.                                                            |
+| `publish_tools`                                            | Upstream-contribution fork; no wholesale modernization push.                   | Narrow Homebrew deletion patch submitted as upstream PR #2. Residual is maintainer review and follow-through.                                               |
+| `dart_company_lints`                                       | Deprecated legacy controlled package for existing consumers.                   | Still requires a separate end-of-life decision: keep listed as deprecated, unlist, or formally discontinue with migration guidance.                         |
+| `ai_gen`, `base_server`, `dart_helpers`, `flutter_helpers` | Internal packages; not controlled publications.                                | Productize only after concrete external demand and a product-specific candidate decision.                                                                   |
+| `flutter_grpc_demo`                                        | Non-published full-stack demo.                                                 | Optionally use as an integration showcase after its ownership and verification expectations are explicitly accepted.                                        |
+| `dart_flutter_fresher`                                     | Fleet maintenance infrastructure.                                              | None; it is internal infrastructure by design.                                                                                                              |
 
 ## `tiled_dart`
 
@@ -36,8 +36,9 @@ Executed narrow contribution:
 - Scope: parse the lowercase text-object fields used by both TMX and JSON (`fontfamily`, `pixelsize`, `halign`, `valign`).
 - Verification before submission: `dart analyze` clean, focused tests 2/2, full upstream tests 170/170.
 - Hosted PR checks after submission: No AI Attribution, title validation, dartdoc, analyze, format, and test all succeeded.
+- Merged upstream by `spydon` at 2026-12-18T10:14:03Z as merge commit `0f48d89c3c5f776c4365596f2b557c85f608971d`; upstream `main` now equals that commit and issue #103 is closed.
 
-Remaining residual: monitor PR #104 and respond to maintainer feedback. If the approach is accepted, split the remaining evidence into separate maintainer-facing issues/PRs in this order:
+Remaining residual: schedule the separate maintainer-facing follow-up workstream. With PR #104 merged, split the remaining evidence into separate maintainer-facing issues/PRs in this order:
 
 1. object/group correctness (`Group.type`, recursive `objectById`, `ObjectGroup.defaultColorHex`);
 2. Wang parsing (`List<int>` casting, direct TMX `<wangtile>` children, legacy hexadecimal wangids), with unified modern `colors` treated as a separate API-design discussion;
