@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run --passWithNoTests",
+    "sweep:dependencies": "node scripts/propose-dependency-sweep.mjs",
     "upgrade-packages": "pnpm up"
   },
   "devDependencies": {

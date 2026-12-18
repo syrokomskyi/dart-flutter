@@ -122,6 +122,18 @@ node scripts/probe-lower-deps-diagnostics.mjs --product cross_file_manager --rem
 
 The probe copies the closure exactly as in `deep` mode, removes one direct dependency line from the disposable copy's `pubspec.yaml` only, and then runs the real lower-deps lane on the mutated copy. The mutation never touches the real product working tree or the release ledger, so the reproduction needs no patch/restore dance and leaves no repository trace.
 
+### Release provenance and dependency sweeps
+
+`system/products-releases.generated.yaml` binds the latest stable pub.dev release of every controlled package to the exact product commit whose tree matches the published archive. Offline validation also recognizes an unpublished **forward development version** when the product pubspec is strictly ahead of the latest proven release and `CHANGELOG.md` already contains that version's section; immutable publication evidence is still required before that version can become the proven release baseline.
+
+Direct dependency update candidates are swept locally, without hosted CI load and without letting committed library lockfiles masquerade as constraint drift:
+
+```sh
+pnpm sweep:dependencies
+```
+
+The command copies each controlled product to a disposable directory, removes lockfiles there, evaluates stable hosted updates, applies the seven-day dependency-adoption floor, and rewrites `system/dependency-sweep.generated.yaml` as an operator-reviewable report. Root tests validate only the report structure and roster coverage; they do not contact pub.dev.
+
 ## Cross-product suites
 
 Executable fleet-composition examples live in [`suites/`](suites/README.md). They cover color/image, file/data, game-tooling, and naming/domain workflows through public product APIs. In a complete local fleet checkout with Dart on PATH, `pnpm test` includes their `dart test` harness; they can also be run directly:

@@ -1,0 +1,102 @@
+schema: warpgogol/dependency-sweep@1
+generatedAt: 2026-12-18T04:29:16.486Z
+adoptionFloorDays: 7
+mode: direct-hosted-dependencies-lockfiles-removed-stable-only
+summary:
+  controlledProducts: 23
+  errorProducts: 0
+  adoptionCandidates: 0
+  heldByAdoptionFloor: 0
+products:
+  - product: animation_tools
+    package: animation_tools
+    status: ok
+    candidates: []
+  - product: astronomical_measurements
+    package: astronomical_measurements
+    status: ok
+    candidates: []
+  - product: cross_file_manager
+    package: cross_file_manager
+    status: ok
+    candidates: []
+  - product: dart_company_lints
+    package: dart_company_lints
+    status: ok
+    candidates: []
+  - product: dart_tiledmap
+    package: dart_tiledmap
+    status: ok
+    candidates: []
+  - product: datapipe
+    package: datapipe
+    status: ok
+    candidates: []
+  - product: domain_aim
+    package: domain_aim
+    status: ok
+    candidates: []
+  - product: domain_available
+    package: domain_available
+    status: ok
+    candidates: []
+  - product: domain_price
+    package: domain_price
+    status: ok
+    candidates: []
+  - product: flutter_image_converter
+    package: flutter_image_converter
+    status: ok
+    candidates: []
+  - product: fresher
+    package: fresher
+    status: ok
+    candidates: []
+  - product: id_gen
+    package: id_gen
+    status: ok
+    candidates: []
+  - product: json_dart
+    package: json_dart
+    status: ok
+    candidates: []
+  - product: magic_draw
+    package: magic_draw
+    status: ok
+    candidates: []
+  - product: pure_dart_ui
+    package: pure_dart_ui
+    status: ok
+    candidates: []
+  - product: replace_palette
+    package: replace_palette
+    status: ok
+    candidates: []
+  - product: thematic_images
+    package: thematic_images
+    status: ok
+    candidates: []
+  - product: thematic_names
+    package: thematic_names
+    status: ok
+    candidates: []
+  - product: title_widget
+    package: title_widget
+    status: ok
+    candidates: []
+  - product: uni_color_model
+    package: uni_color_model
+    status: ok
+    candidates: []
+  - product: uni_color_name
+    package: uni_color_name
+    status: ok
+    candidates: []
+  - product: uni_color_palette
+    package: uni_color_palette
+    status: ok
+    candidates: []
+  - product: wfile
+    package: wfile
+    status: ok
+    candidates: []
