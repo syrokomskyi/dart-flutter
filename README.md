@@ -110,7 +110,7 @@ Lanes:
 - `baseline` — dependency resolution, static analysis, and product tests;
 - `lower-deps` — lower dependency resolution probe followed by analysis/tests (not a lower-SDK runtime proof);
 - `coverage` — line-hit coverage measurement with deliberate regression floors;
-- `wasm` — pure-Dart WebAssembly compilation of curated public-API probes under `system/wasm-probes/` for deliberately listed controlled packages; import-only probes are rejected because tree shaking can make them vacuous.
+- `wasm` — deterministic offline VM execution plus pure-Dart WebAssembly compilation of curated public-API probes under `system/wasm-probes/` for deliberately listed controlled packages; import-only probes are rejected because tree shaking can make them vacuous.
 
 When a product declares a `network` tag in `dart_test.yaml`, the hermetic `baseline`, `lower-deps`, and `coverage` lanes pass `--exclude-tags network`. Live-service smoke tests therefore remain explicit product CI or operator-selected evidence rather than unstable inputs to local fleet verification.
 

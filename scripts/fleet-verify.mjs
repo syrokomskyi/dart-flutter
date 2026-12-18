@@ -1281,37 +1281,45 @@ function runWasmLane(copy) {
     writeFileSync(join(cwd, "tool", "fleet_verify_wasm_probe.dart"), probeSource, "utf8");
     mkdirSync(join(cwd, ".dart_tool", "fleet-verify"), { recursive: true });
     steps.push(
-      step(
-        "compile-wasm",
-        "dart",
-        [
-          "compile",
-          "wasm",
-          "tool/fleet_verify_wasm_probe.dart",
-          "-o",
-          ".dart_tool/fleet-verify/probe.wasm",
-        ],
-        cwd,
-        240_000,
-      ),
+      step("run-probe-vm", "dart", ["run", "tool/fleet_verify_wasm_probe.dart"], cwd, 180_000),
     );
+    if (steps.at(-1).ok) {
+      steps.push(
+        step(
+          "compile-wasm",
+          "dart",
+          [
+            "compile",
+            "wasm",
+            "tool/fleet_verify_wasm_probe.dart",
+            "-o",
+            ".dart_tool/fleet-verify/probe.wasm",
+          ],
+          cwd,
+          240_000,
+        ),
+      );
+    }
   }
 
   const wasmPath = join(cwd, ".dart_tool", "fleet-verify", "probe.wasm");
   const artifactBytes = existsSync(wasmPath) ? statSync(wasmPath).size : 0;
   const produced = artifactBytes > 0;
   const substantial = artifactBytes >= WASM_MIN_ARTIFACT_BYTES;
+  const failedStep = steps.find((candidate) => !candidate.ok);
   return {
     lane: "wasm",
-    ok: steps.every((candidate) => candidate.ok) && produced && substantial,
+    ok: !failedStep && produced && substantial,
     steps,
     artifact: produced ? wasmPath : null,
     artifactBytes,
-    problem: !produced
-      ? "Wasm module was not produced"
-      : !substantial
-        ? `Wasm artifact is only ${artifactBytes} bytes; the probe was probably tree-shaken instead of exercising the package API`
-        : null,
+    problem: failedStep
+      ? `${failedStep.name} failed for the curated Wasm probe`
+      : !produced
+        ? "Wasm module was not produced"
+        : !substantial
+          ? `Wasm artifact is only ${artifactBytes} bytes; the probe was probably tree-shaken instead of exercising the package API`
+          : null,
   };
 }
 

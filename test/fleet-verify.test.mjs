@@ -199,6 +199,12 @@ describe("fleet verification harness", () => {
     }
   });
 
+  fleetIt("keeps the Uni Color Wasm probe consistent with documented alpha discard", () => {
+    const probe = readWasmSmokeProbes(process.cwd()).get("uni_color_model");
+    expect(probe).toContain("hsl.channel0 != null");
+    expect(probe).not.toContain("hsl.channel0 == null");
+  });
+
   it("rejects import-only Wasm probes because tree shaking makes them vacuous", () => {
     expect(isNontrivialWasmProbe("import 'package:alpha/alpha.dart';\n\nvoid main() {}\n")).toBe(
       false,
