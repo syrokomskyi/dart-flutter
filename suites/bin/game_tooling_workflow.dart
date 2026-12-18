@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:animation_tools/spine/spine_animation_tools.dart';
 import 'package:dart_tiledmap/dart_tiledmap.dart';
+import 'package:pure_dart_ui/pure_dart_ui.dart' as pure_dart_ui;
 
 Future<void> main() async {
   const tmx = '''
@@ -17,7 +18,7 @@ Future<void> main() async {
 ''';
 
   final map = TileMapParser.parseTmx(tmx);
-  final firstTileRect = Rect.fromLTWH(
+  final firstTileRect = pure_dart_ui.Rect.fromLTWH(
     0,
     0,
     map.tileWidth.toDouble(),

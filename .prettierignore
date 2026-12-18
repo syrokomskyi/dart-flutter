@@ -60,3 +60,7 @@ docs/queues/session-*.yaml
 /docs/handoffs/
 /pnpm-lock.yaml
 .playwright-mcp/
+
+# Dart suite package resolution and disposable workflow evidence
+suites/.dart_tool/
+suites/_output/

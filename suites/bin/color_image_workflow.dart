@@ -3,18 +3,21 @@ import 'dart:io';
 
 import 'package:image/image.dart';
 import 'package:replace_palette/replace_palette.dart';
+import 'package:uni_color_model/uni_color_model.dart' as color_model;
 import 'package:uni_color_name/uni_color_name.dart';
+import 'package:uni_color_palette/uni_color_palette.dart' as color_palette;
 
 Future<void> main() async {
-  final sourceHsl = HslDoubleColor.hsl(214, 0.72, 0.48);
+  final sourceHsl = color_model.HslDoubleColor.hsl(214, 0.72, 0.48);
   final sourceRgb = sourceHsl.rgbInt8Color;
 
-  final paletteColors = zeplinPalette.list.take(16).toList(growable: false);
+  final paletteColors =
+      color_palette.zeplinPalette.list.take(16).toList(growable: false);
   final palette = UniPalette<int>(
     paletteColors,
     name: 'Zeplin workflow sample',
-    license: zeplinPalette.license,
-    source: zeplinPalette.source,
+    license: color_palette.zeplinPalette.license,
+    source: color_palette.zeplinPalette.source,
   );
   final names = UniColorName<int>(palette);
   final closest = names.closest(sourceRgb, const RgbColorSquareDistance<int>());

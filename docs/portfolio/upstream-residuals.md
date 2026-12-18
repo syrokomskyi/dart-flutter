@@ -1,7 +1,7 @@
 # Portfolio upstream residuals
 
 Date: 2026-12-18  
-Decision record: ADR-0008, `docs/adrs/adr-0008-define-fleet-portfolio-boundaries.md`
+Decision record: ADR-0008, `docs/adrs/archive/implemented/adr-0008-define-fleet-portfolio-boundaries.md`
 
 This document records the external portfolio actions that were deliberately **not** performed during the autonomous local implementation round. They involve public package identity, upstream maintainer decisions, or externally visible pull-request state and therefore remain explicit residuals rather than silent side effects.
 
