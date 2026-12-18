@@ -2,13 +2,13 @@
 id: fleet-product-investment-options
 title: "Fleet product investment options"
 createdAt: 2026-12-18
-status: open
+status: collapsed
 related: []
 ---
 
 # Exploration: Fleet product investment options
 
-**Date:** 2026-12-18 · **Invocation point:** pre-spec · **Status:** open
+**Date:** 2026-12-18 · **Invocation point:** pre-spec · **Status:** collapsed
 
 ## Question
 
@@ -129,10 +129,10 @@ evaluation:
       cost-efficiency: adequate
     notes: Compounds the existing control-plane investment; benefits are mostly indirect and must avoid becoming process for its own sake.
 collapse:
-  status: open
-  chosen: null
+  status: collapsed
+  chosen: all-five-variants
   rejected: []
-  rationale: null
+  rationale: "Operator command on 2026-12-18: implement everything proposed without further operator interaction, then push to GitHub after completion. The singular `chosen` field cannot represent a conjunction, so `all-five-variants` is the explicit synthetic collapse value."
 ```
 
 ## Variants
@@ -209,18 +209,20 @@ Against the pre-written rubrics:
 - `resolve-portfolio-boundaries` has the largest strategic upside but uncertain consumer value (`consumer-value: unknown`) and weak cost efficiency because external maintainers, naming, and operator product intent dominate. It is not a routine implementation task; it is a governance-and-negotiation-heavy program.
 - `automate-verification-release-operations` is uniformly strong on leverage, risk, and evidence, but its consumer value is indirect (`adequate`) and its cost efficiency depends on restraint. It should target known gaps rather than multiply ceremonial checks.
 
-No variant is collapsed here. In particular, the popularity of upstream `tiled` and `stacked_card_carousel` is evidence of opportunity, not by itself authority to fork, rename, publish, or upstream any specific change.
+At authoring time no variant was collapsed. In particular, the popularity of upstream `tiled` and `stacked_card_carousel` was evidence of opportunity, not by itself authority to fork, rename, publish, or upstream any specific change.
 
 ## Collapse record
 
-Open. No variant has been chosen or rejected by the operator.
+Collapsed on 2026-12-18 by the operator's command: «Делаем все предложенное. Не отвлекаем оператора, пока все не будет завершено. После этого делаем пуш на GitHub.» All five variants were accepted as one implementation program; no variant was rejected. The machine-readable `chosen` field uses the synthetic value `all-five-variants` because its original singular shape cannot represent a conjunction.
+
+The collapse did not authorize irreversible or externally owned actions by itself. PubDev publication, upstream PR mutation, package renames, unlisting, and hard-fork publication therefore remained outside the autonomous implementation boundary unless separately commanded.
 
 ## Handoff
 
-While open, this note is informational only. Once the operator collapses one or more variants, the handoff path is:
+The collapsed program was routed into implementation and governance artifacts rather than left as an open exploration:
 
-- product-local feature/API work → `fo-idea` classification, then ADR/RFC only where contract or architecture requires it;
-- cross-product suite composition → exploration refinement into one concrete suite brief before any implementation;
-- `thematic_images` data modernization → architecture/RFC-grade design because dataset representation, provenance, and package splitting are contract-relevant;
-- portfolio-boundary decisions → operator decision record first, with implementation deferred until explicitly commanded;
-- verification/release operations → bounded control-plane implementation planning, preserving the existing local-only/no-hosted-CI-load constraint unless the operator changes that policy.
+- product-local feature/API work → implemented in the flagship package deepening workstreams; the `pure_dart_ui` scope conflict is closed through implemented ADR-0004;
+- cross-product suite composition → implemented in `suites/` with executable workflow tests and root harness coverage; the non-published composition boundary is implemented ADR-0011;
+- `thematic_images` data modernization → implemented through deterministic provenance-audited local assets, compact generated data, manifest integrity, and dataset adapter seams; the post-hoc architecture boundary is implemented ADR-0010;
+- portfolio-boundary decisions → ADR-0008, implemented, with external residuals registered in `docs/portfolio/upstream-residuals.md`;
+- verification/release operations → ADR-0009, implemented, preserving the local-only/no-hosted-CI-load constraint.
