@@ -1,0 +1,76 @@
+diff --git a/lib/src/publish_tools_base.dart b/lib/src/publish_tools_base.dart
+index 893091c..0c6c36f 100644
+--- a/lib/src/publish_tools_base.dart
++++ b/lib/src/publish_tools_base.dart
+@@ -172,11 +172,11 @@ class PublishTools {
+         final success =
+             await github.repositories.deleteRepository(homebrewSlug);
+ 
+-        if (!success) {
+-          GrinderException('Could not delete repository - $homebrewSlug');
+-        } else {
+-          log('Removed $homebrewSlug repository.');
+-        }
++        ensureRepositoryDeletionSucceeded(
++          success: success,
++          slug: homebrewSlug,
++        );
++        log('Removed $homebrewSlug repository.');
+       } else {
+         log('Repository $homebrewSlug could not be found.');
+       }
+diff --git a/lib/src/service/repository_service.dart b/lib/src/service/repository_service.dart
+index bf9412d..a753fb4 100644
+--- a/lib/src/service/repository_service.dart
++++ b/lib/src/service/repository_service.dart
+@@ -1,4 +1,14 @@
+ import 'package:github/github.dart';
++import 'package:grinder/grinder.dart';
++
++void ensureRepositoryDeletionSucceeded({
++  required bool success,
++  required RepositorySlug slug,
++}) {
++  if (!success) {
++    throw GrinderException('Could not delete repository - $slug');
++  }
++}
+ 
+ class RepositoryService {
+   final GitHub github;
+diff --git a/test/repository_service_test.dart b/test/repository_service_test.dart
+new file mode 100644
+index 0000000..24293ca
+--- /dev/null
++++ b/test/repository_service_test.dart
+@@ -0,0 +1,30 @@
++import 'package:github/github.dart';
++import 'package:grinder/grinder.dart';
++import 'package:publish_tools/src/service/repository_service.dart';
++import 'package:test/test.dart';
++
++void main() {
++  test('failed repository deletion throws a GrinderException', () {
++    final slug = RepositorySlug('user', 'repo');
++
++    expect(
++      () => ensureRepositoryDeletionSucceeded(success: false, slug: slug),
++      throwsA(
++        isA<GrinderException>().having(
++          (error) => error.message,
++          'message',
++          'Could not delete repository - user/repo',
++        ),
++      ),
++    );
++  });
++
++  test('successful repository deletion does not throw', () {
++    final slug = RepositorySlug('user', 'repo');
++
++    expect(
++      () => ensureRepositoryDeletionSucceeded(success: true, slug: slug),
++      returnsNormally,
++    );
++  });
++}
