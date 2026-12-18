@@ -7,12 +7,13 @@ friction: Several outbox YAML files acquired the Windows read-only attribute
   could not reliably clear it because path conversion distorted its arguments,
   costing a long recovery detour before Python os.chmod proved reliable.
 signature: windows read-only attribute blocks edits attrib unreliable
-measure: "Documented in the AGENTS.md MSYS hazards section: probe and clear
-  Windows read-only bits with Python os.chmod instead of attrib, then re-verify
-  the write landed."
+measure: "Escalated mechanical obligation: add read-only-attribute detection
+  to `scripts/check-clean-trees.sh` or a companion script so governed-write setup
+  fails fast with a Python `os.chmod` remediation hint; keep the existing `AGENTS.md`
+  recovery rule until that lands."
 measureKind: docs-rule
 artifacts:
   - AGENTS.md
-status: addressed
-recurrences: 0
-lastSeen: 2026-12-15
+status: escalated
+recurrences: 1
+lastSeen: 2026-12-18
