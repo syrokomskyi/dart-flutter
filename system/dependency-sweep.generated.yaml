@@ -1,5 +1,5 @@
 schema: warpgogol/dependency-sweep@1
-generatedAt: 2026-12-18T04:29:16.486Z
+generatedAt: 2026-12-18T09:33:52.226Z
 adoptionFloorDays: 7
 mode: direct-hosted-dependencies-lockfiles-removed-stable-only
 summary:

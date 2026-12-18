@@ -3,71 +3,90 @@
 Date: 2026-12-18  
 Decision record: ADR-0008, `docs/adrs/archive/implemented/adr-0008-define-fleet-portfolio-boundaries.md`
 
-This document records the external portfolio actions that were deliberately **not** performed during the autonomous local implementation round. They involve public package identity, upstream maintainer decisions, or externally visible pull-request state and therefore remain explicit residuals rather than silent side effects.
+This document records externally visible portfolio boundaries and upstream work. It was first written during the autonomous local implementation round to separate actions that required explicit authority. After that authority was granted on 2026-12-18, the narrow `publish_tools` contribution and the first narrow `tiled_dart` upstream patch were executed. Strategic package-identity decisions remain open and must not be folded into mechanical release closure.
 
 ## Summary
 
-| Product                                                    | Local boundary                                                                 | External residual                                                                                                         |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `tiled_dart`                                               | Experimental upstream-contribution workspace; not the controlled fleet parser. | Re-evaluate remaining local parser-contract evidence against current upstream before proposing anything upstream.         |
-| `dart_tiledmap`                                            | Controlled pure-Dart Tiled parser product.                                     | None in this portfolio round; continue normal controlled-product maintenance.                                             |
-| `stacked_card_carousel`                                    | Non-published upstream fork and evaluation workspace.                          | Decide whether to update upstream PR #5 with later lifecycle/test/example work or pursue an owned hard fork.              |
-| `publish_tools`                                            | Upstream-contribution fork; no wholesale modernization push.                   | Submit the narrow Homebrew deletion patch or an equivalent upstream PR after maintainer-oriented review.                  |
-| `dart_company_lints`                                       | Deprecated legacy controlled package for existing consumers.                   | Make a separate end-of-life decision: keep listed as deprecated, unlist, or formally discontinue with migration guidance. |
-| `ai_gen`, `base_server`, `dart_helpers`, `flutter_helpers` | Internal packages; not controlled publications.                                | Productize only after concrete external demand and a product-specific candidate decision.                                 |
-| `flutter_grpc_demo`                                        | Non-published full-stack demo.                                                 | Optionally use as an integration showcase after its ownership and verification expectations are explicitly accepted.      |
-| `dart_flutter_fresher`                                     | Fleet maintenance infrastructure.                                              | None; it is internal infrastructure by design.                                                                            |
+| Product                                                    | Local boundary                                                                 | Current external state                                                                                                                            |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tiled_dart`                                               | Experimental upstream-contribution workspace; not the controlled fleet parser. | First narrow upstream patch submitted as PR #104. Remaining parser-contract gaps are evidence-backed split candidates, not a wholesale fork push. |
+| `dart_tiledmap`                                            | Controlled pure-Dart Tiled parser product.                                     | `1.2.0` published and release-proven; continue normal controlled-product maintenance.                                                             |
+| `stacked_card_carousel`                                    | Non-published upstream fork and evaluation workspace.                          | Still requires an explicit strategic choice: update upstream PR #5 or pursue an owned hard fork.                                                  |
+| `publish_tools`                                            | Upstream-contribution fork; no wholesale modernization push.                   | Narrow Homebrew deletion patch submitted as upstream PR #2. Residual is maintainer review and follow-through.                                     |
+| `dart_company_lints`                                       | Deprecated legacy controlled package for existing consumers.                   | Still requires a separate end-of-life decision: keep listed as deprecated, unlist, or formally discontinue with migration guidance.               |
+| `ai_gen`, `base_server`, `dart_helpers`, `flutter_helpers` | Internal packages; not controlled publications.                                | Productize only after concrete external demand and a product-specific candidate decision.                                                         |
+| `flutter_grpc_demo`                                        | Non-published full-stack demo.                                                 | Optionally use as an integration showcase after its ownership and verification expectations are explicitly accepted.                              |
+| `dart_flutter_fresher`                                     | Fleet maintenance infrastructure.                                              | None; it is internal infrastructure by design.                                                                                                    |
 
-## Evidence snapshot
+## `tiled_dart`
 
-### `tiled_dart`
+Detailed evidence: `docs/portfolio/tiled-upstream-reevaluation.md`
 
-- Upstream: `flame-engine/tiled.dart`, `main` at `d40b1fb` (`ci: Disallow AI attribution in commits and PR descriptions (#102)`).
-- Local branch: `parse_multilinetext_fix`, 15 commits ahead and 19 commits behind upstream `main` on 2026-12-18.
-- The original multiline-text fix is already represented upstream (`7878381 fix: Fixed parsing of multiline text from Obje...`).
-- Current upstream includes substantial parser work after the local fork point, including external tileset/template resolution and JSON parsing fixes.
-- The local fork still carries fleet modernization and parsing-contract test evidence, but applying the old patch directly to current upstream does not apply cleanly and may no longer be the correct semantic contribution.
+- Upstream evaluated: `flame-engine/tiled.dart` `main` at `d40b1fb0960af9b8c0b151a4495ecae935481473`.
+- Local evidence branch: `parse_multilinetext_fix` at `7363d078d15df86ecca0372d9fe5e5838ba6ccd8`.
+- The original multiline-text fix and the empty-image-layer behavior are already represented upstream.
+- The unmodified upstream suite passes 168/168 tests; the adapted local contract harness exposed 15 failing expectations out of 18 against that baseline.
+- Some expectations are architectural feature gaps rather than narrow bugs, so wholesale patch transplantation remains inappropriate.
 
-Residual action: before any upstream contribution, port the behavioral expectations in `packages/tiled/test/format_contract_regression_test.dart` into a current-upstream test harness and identify which expectations still fail. Do not spend controlled-product effort here unless a real upstream defect remains; controlled Tiled parser investment belongs in `dart_tiledmap`.
+Executed narrow contribution:
 
-### `stacked_card_carousel`
+- Issue: <https://github.com/flame-engine/tiled.dart/issues/103>
+- PR: <https://github.com/flame-engine/tiled.dart/pull/104>
+- Fork branch: `syrokomskyi/tiled.dart` `fix/text-attribute-casing` at `27ba475f72936e95284288945b5c896a55923d40`
+- Scope: parse the lowercase text-object fields used by both TMX and JSON (`fontfamily`, `pixelsize`, `halign`, `valign`).
+- Verification before submission: `dart analyze` clean, focused tests 2/2, full upstream tests 170/170.
+- Hosted PR checks after submission: No AI Attribution, title validation, dartdoc, analyze, format, and test all succeeded.
+
+Remaining residual: monitor PR #104 and respond to maintainer feedback. If the approach is accepted, split the remaining evidence into separate maintainer-facing issues/PRs in this order:
+
+1. object/group correctness (`Group.type`, recursive `objectById`, `ObjectGroup.defaultColorHex`);
+2. Wang parsing (`List<int>` casting, direct TMX `<wangtile>` children, legacy hexadecimal wangids), with unified modern `colors` treated as a separate API-design discussion;
+3. tileset geometry/defaults (generated rectangles, margin/spacing, `<terraintypes>`, default grid orientation);
+4. unencoded TMX tile-child layer/chunk data;
+5. typed parse-failure contract after an explicit API decision.
+
+The upstream repository disallows AI attribution in commits and PR descriptions. The upstream commit and PR intentionally omit the fleet's normal generated-by attribution; the control-plane re-evaluation document is the provenance record.
+
+## `stacked_card_carousel`
 
 - Upstream: `grihlo/stacked_card_carousel`, `master` at `603307b` (`doc: update changelog`).
 - Upstream publication remains old relative to current Dart/Flutter SDKs.
 - Upstream PR #5 (`Inverted direction, Upgraded SDK & dependencies`) is open since 2024-02-13. Its head is `syrokomskyi:inverted_direction` at `d807253`, not the current local `master`.
 - The local fork is strictly 16 commits ahead of upstream master. Later local work includes PageController lifecycle management, real widget smoke tests, dependency modernization, and a web example scaffold.
 
-Residual action: choose one of two explicit paths:
+Residual action: choose one of two explicit strategic paths:
 
 1. upstream-first renewal — rebase or cherry-pick the lifecycle/test/example fixes onto the `inverted_direction` PR branch and update PR #5; or
 2. owned hard fork — choose a new package identity, migration story, maintenance policy, and publication version before publishing anything.
 
-Neither path was executed in this round because both create externally visible package or pull-request state.
+Neither path was executed because this is a distinct externally visible package-identity and maintainer-relations decision, not a mechanical release residual.
 
-### `publish_tools`
+## `publish_tools`
 
-- Upstream: `faithoflifedev/publish_tools`, `main` at `5cf8a0f` (`feat: rename skill to publish-tools-commit-message`).
-- Local fork: 11 commits ahead and 17 commits behind upstream `main` on 2026-12-18.
-- The fork mixes fleet-specific modernization with narrow behavioral fixes. Wholesale upstreaming is not appropriate.
+- Upstream: `faithoflifedev/publish_tools`, `main` at `5cf8a0f28b8e2666798445db752ea6ccb0d7114f` (`feat: rename skill to publish-tools-commit-message`).
+- Local fork `syrokomskyi/publish_tools` mixes fleet-specific modernization with narrow behavioral fixes. Wholesale upstreaming is not appropriate.
 
-Prepared extraction artifact:
+Executed narrow contribution:
 
-- `docs/portfolio/publish_tools-homebrew-delete-failure.patch`
-- Upstream base used for preparation: `5cf8a0f28b8e2666798445db752ea6ccb0d7114f`
-- Behavioral scope: when GitHub Homebrew repository deletion returns `false`, throw a `GrinderException` instead of constructing it without throwing; add regression tests for false and true deletion outcomes.
-- Local verification during preparation: the patch passed `git apply --check` against a pristine clone of upstream `5cf8a0f`; after applying it there, `dart pub get` succeeded and `dart test` passed both regression tests.
+- PR: <https://github.com/faithoflifedev/publish_tools/pull/2>
+- Fork branch: `syrokomskyi/publish_tools` `fix/homebrew-delete-failure` at `3487b831d8d04f7271ed6b121c7dbd9ac4a11c8b`
+- Scope: when GitHub Homebrew repository deletion returns `false`, throw the constructed `GrinderException` instead of silently dropping it; regression coverage covers false and true deletion outcomes.
+- Verification before submission: `dart pub get` successful, `dart analyze` clean, `dart test` 2/2.
+- Hosted state after submission: PR open and mergeable; GitGuardian Security Checks succeeded.
 
-Residual action: review the patch as an upstream maintainer would, then open an upstream pull request or issue with the patch. No external PR was opened in this round.
+Remaining residual: monitor PR #2, respond to maintainer feedback, and let the maintainer decide merge timing. Do not upstream the rest of the fork wholesale.
 
-### `dart_company_lints`
+The earlier preparation artifact remains `docs/portfolio/publish_tools-homebrew-delete-failure.patch` for audit comparison.
+
+## `dart_company_lints`
 
 - Current state: controlled published package, legacy lifecycle, fork ownership, Fresher maintenance.
 - The README already deprecates the package and tells new projects to copy rules or use maintained lint packages directly.
 - No new feature investment is justified.
 
-Residual action: make a separate end-of-life decision. Options are to keep the package listed as deprecated, unlist it while keeping versions available, or formally discontinue it with a migration endpoint. This decision affects existing consumers and pub.dev presentation, so it was not folded into the local implementation round.
+Residual action: make a separate end-of-life decision. Options are to keep the package listed as deprecated, unlist it while keeping versions available, or formally discontinue it with a migration endpoint. This decision affects existing consumers and pub.dev presentation, so it was not folded into release automation.
 
-### Internal and demo products
+## Internal and demo products
 
 - `ai_gen`: internal experimental package; real AI backends remain extension points. Productization requires implemented backends, demand evidence, and a controlled-publication review.
 - `base_server`: internal experimental server building blocks. Productization requires a stable service contract and consumer evidence.

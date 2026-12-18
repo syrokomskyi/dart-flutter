@@ -64,7 +64,12 @@ describe("portfolio boundaries", () => {
       expect(residuals).toContain(`\`${id}\``);
     }
     expect(residuals).toContain("Neither path was executed");
-    expect(residuals).toContain("No external PR was opened");
+    expect(residuals).toContain("publish_tools/pull/2");
+    expect(residuals).toContain("tiled.dart/pull/104");
+
+    const reevaluation = readFileSync("docs/portfolio/tiled-upstream-reevaluation.md", "utf8");
+    expect(reevaluation).toContain("15 failed");
+    expect(reevaluation).toContain("Remaining upstream split candidates");
 
     const patch = readFileSync(
       "docs/portfolio/publish_tools-homebrew-delete-failure.patch",
