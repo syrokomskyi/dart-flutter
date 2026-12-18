@@ -1,0 +1,18 @@
+id: F-0079
+created: 2026-12-18
+session: 2026-12-18-02-05-00-2c530d
+category: environment
+friction: Synthetic release-tag fixtures passed locally because the workstation
+  had global git identity, then failed on control-plane-only hosted CI where
+  annotated tag creation had no committer identity; the mismatch surfaced only
+  after the first root push and forced a follow-up review and push cycle.
+signature: git fixtures depend on ambient committer identity
+measure: Annotated-tag fixture creation now passes command-scoped user.name and
+  user.email, and AGENTS.md requires identity-hermetic git fixtures.
+measureKind: code-change
+artifacts:
+  - test/release-tags.test.mjs
+  - AGENTS.md
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-18

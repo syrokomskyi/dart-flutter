@@ -1,0 +1,17 @@
+id: F-0077
+created: 2026-12-18
+session: 2026-12-18-02-05-00-2c530d
+category: docs
+friction: Newly added outbox entries were valid individually but absent from the
+  README evidence index, so cold handoffs could miss requested upstream
+  capabilities until documentation drift was found manually.
+signature: versioned outbox entries missing evidence index
+measure: The outbox index was synchronized and a root mechanical test now fails
+  when a versioned docs/outbox/OB-*.yaml entry is missing from the index.
+measureKind: validator
+artifacts:
+  - docs/outbox/README.md
+  - test/outbox-index.test.mjs
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-18

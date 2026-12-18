@@ -1,0 +1,20 @@
+id: F-0076
+created: 2026-12-18
+session: 2026-12-18-02-05-00-2c530d
+category: self
+friction: "Initial suite and adapter tests were too loose: composition evidence
+  could pass through indirect imports, broad substring assertions, or a dataset
+  fixture that did not prove the caller-supplied adapter seam was used,
+  requiring corrective review cycles."
+signature: agent written composition evidence passes vacuously
+measure: Suites now import public product APIs directly, workflow assertions use
+  exact deterministic artifacts, and the thematic_images adapter test selects a
+  distinguishable non-default asset.
+measureKind: code-change
+artifacts:
+  - suites
+  - suites/test/suite_workflows_test.dart
+  - products/thematic_images/test/local_images_test.dart
+status: addressed
+recurrences: 0
+lastSeen: 2026-12-18
