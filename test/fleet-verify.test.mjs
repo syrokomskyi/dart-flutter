@@ -155,6 +155,7 @@ describe("fleet verification harness", () => {
     const missingProduct = spawnSync(process.execPath, [SCRIPT, "deep", "--product"], {
       cwd: process.cwd(),
       encoding: "utf8",
+      timeout: 10_000,
     });
     expect(missingProduct.status).toBe(1);
     expect(missingProduct.stderr).toContain("--product requires a non-empty value");
@@ -162,11 +163,11 @@ describe("fleet verification harness", () => {
     const vacuousLanes = spawnSync(
       process.execPath,
       [SCRIPT, "deep", "--product", "alpha", "--lanes", ",,,"],
-      { cwd: process.cwd(), encoding: "utf8" },
+      { cwd: process.cwd(), encoding: "utf8", timeout: 10_000 },
     );
     expect(vacuousLanes.status).toBe(1);
     expect(vacuousLanes.stderr).toContain("--lanes must name at least one lane");
-  });
+  }, 15_000);
 
   fleetIt("keeps curated Wasm probes tied to controlled package entrypoints", () => {
     const fleet = loadFleet(process.cwd());

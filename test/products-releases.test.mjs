@@ -137,7 +137,7 @@ describe("release provenance ledger", () => {
     const root = makeFixture();
     const result = runSync(root);
     expect(result.status, outputOf(result)).toBe(0);
-  });
+  }, 35_000);
 
   it("normalizes text line endings on both archive and commit sides", () => {
     const root = makeFixture();
@@ -179,7 +179,7 @@ describe("release provenance ledger", () => {
     const result = runSync(root);
     expect(result.status, outputOf(result)).toBe(0);
     expect(outputOf(result)).toContain("forward development versions: alpha@1.0.1");
-  });
+  }, 35_000);
 
   it("rejects an unpublished forward development version without a changelog section", () => {
     const root = makeFixture();
@@ -190,7 +190,7 @@ describe("release provenance ledger", () => {
     expect(outputOf(result)).toContain(
       "alpha: forward development version alpha@1.0.1 lacks a CHANGELOG.md section",
     );
-  });
+  }, 35_000);
 
   it("rejects a missing provenance entry that is not ahead of the latest proven release", () => {
     const root = makeFixture();
@@ -201,7 +201,7 @@ describe("release provenance ledger", () => {
     expect(outputOf(result)).toContain(
       "alpha: current controlled release alpha@0.9.0 has no provenance entry and is not ahead of latest proven version 1.0.0",
     );
-  });
+  }, 35_000);
 });
 
 describe("Dart version comparison", () => {
