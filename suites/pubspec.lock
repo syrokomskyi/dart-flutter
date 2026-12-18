@@ -131,7 +131,7 @@ packages:
       path: "../products/domain_available"
       relative: true
     source: path
-    version: "1.1.0"
+    version: "1.1.1"
   domain_price:
     dependency: "direct main"
     description:
