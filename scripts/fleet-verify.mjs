@@ -679,6 +679,18 @@ function hasTestDirectory(path) {
   return existsSync(join(path, "test"));
 }
 
+// Fleet lanes are local verification evidence. A product-owned `network` test
+// tag marks live-service smoke coverage, so it is excluded from hermetic lanes;
+// product CI or an operator can still opt into those tests explicitly.
+export function productTestArguments(cwd, extraArgs = []) {
+  const tags = readYamlIfExists(join(cwd, "dart_test.yaml"))?.tags;
+  const hasNetworkTag =
+    typeof tags === "object" &&
+    tags !== null &&
+    Object.prototype.hasOwnProperty.call(tags, "network");
+  return ["test", ...extraArgs, ...(hasNetworkTag ? ["--exclude-tags", "network"] : [])];
+}
+
 function runBaselineLane(copy) {
   const cwd = copy.target.destination;
   const pm = packageManagerFor(copy.target.product);
@@ -687,7 +699,7 @@ function runBaselineLane(copy) {
     steps.push(step("analyze", pm, ["analyze"], cwd));
   }
   if (steps.at(-1).ok && hasTestDirectory(cwd)) {
-    steps.push(step("test", pm, ["test"], cwd, 300_000));
+    steps.push(step("test", pm, productTestArguments(cwd), cwd, 300_000));
   }
   return { lane: "baseline", ok: steps.every((candidate) => candidate.ok), steps };
 }
@@ -1065,7 +1077,7 @@ export function runLowerDependenciesLane(copy) {
     steps.push(step("analyze", pm, ["analyze"], cwd, 180_000, { captureOutput: true }));
   }
   if (steps.at(-1).ok && hasTestDirectory(cwd)) {
-    steps.push(step("test", pm, ["test"], cwd, 300_000, { captureOutput: true }));
+    steps.push(step("test", pm, productTestArguments(cwd), cwd, 300_000, { captureOutput: true }));
   }
   const ok = steps.every((candidate) => candidate.ok);
   const result = { lane: "lower-deps", ok, steps };
@@ -1200,8 +1212,14 @@ function runCoverageLane(copy, minimumPercent) {
   if (steps.at(-1).ok) {
     steps.push(
       flutter
-        ? step("test-coverage", pm, ["test", "--coverage"], cwd, 300_000)
-        : step("test-coverage", pm, ["test", "--coverage=coverage/vm"], cwd, 300_000),
+        ? step("test-coverage", pm, productTestArguments(cwd, ["--coverage"]), cwd, 300_000)
+        : step(
+            "test-coverage",
+            pm,
+            productTestArguments(cwd, ["--coverage=coverage/vm"]),
+            cwd,
+            300_000,
+          ),
     );
   }
 

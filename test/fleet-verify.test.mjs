@@ -25,6 +25,7 @@ import {
   parseDartVmCoverageDocuments,
   parseLcovCoverage,
   parsePubDepsDocument,
+  productTestArguments,
   readWasmSmokeProbes,
   renderPubspecOverrides,
   selectFailingPackage,
@@ -125,6 +126,29 @@ describe("fleet verification harness", () => {
     });
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     expect(result.stdout).toContain("fleet-verify static: pass");
+  });
+
+  it("excludes a product-declared network tag from hermetic test lanes", () => {
+    const root = mkdtempSync(join(tmpdir(), "fleet-verify-test-tags-"));
+    tempRoots.push(root);
+    writeFileSync(join(root, "dart_test.yaml"), "tags:\n  network:\n");
+
+    expect(productTestArguments(root)).toEqual(["test", "--exclude-tags", "network"]);
+    expect(productTestArguments(root, ["--coverage=coverage/vm"])).toEqual([
+      "test",
+      "--coverage=coverage/vm",
+      "--exclude-tags",
+      "network",
+    ]);
+  });
+
+  it("leaves product test arguments unchanged without a network tag declaration", () => {
+    const root = mkdtempSync(join(tmpdir(), "fleet-verify-test-tags-"));
+    tempRoots.push(root);
+
+    expect(productTestArguments(root)).toEqual(["test"]);
+    writeFileSync(join(root, "dart_test.yaml"), "tags:\n  integration:\n");
+    expect(productTestArguments(root)).toEqual(["test"]);
   });
 
   it("rejects missing or vacuous CLI values instead of failing ambiguously", () => {
