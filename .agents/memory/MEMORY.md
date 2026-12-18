@@ -4,20 +4,20 @@ Curated project context (RFC-0664). This file is versioned — daily logs in `da
 
 ## Current focus
 
-- The 2026-12-16 fleet remediation and release wave are complete: ADR-0007 lifecycle catalog/README projection, exact release provenance, Uni Color web/Wasm decoupling, explicit fresh dependency constraints, synchronized GitHub presentation metadata, and the local fleet verification harness.
-- Published in the release wave: `wfile` 1.1.1; `uni_color_model` 1.2.0; `animation_tools` 1.1.1; `datapipe` and `id_gen` 1.1.2. Follow-up lower-deps patch releases published `cross_file_manager` 1.1.2 and `fresher` 1.1.3. `system/products-releases.generated.yaml` proves all 23 current controlled PubDev releases; refresh it after future publications with `node scripts/sync-products-releases.mjs` and use `--check` offline.
-- The controlled PubDev fleet was verified 23/23 at 160/160 after the release wave and the lower-deps patch publications, with publisher `warpgogol.com`. PubDev state is volatile — re-query the API before relying on it.
-- `scripts/fleet-verify.mjs` is local-only: `static` offline invariants run in root tests; `presentation` is an explicit online public-GitHub audit; `deep` lanes run in disposable product copies with temporary internal dependency overrides. Do not move these lanes into GitHub Actions without operator direction.
-- F-0072 is addressed: failing `lower-deps` lanes now emit schema-tagged diagnostics (`warpgogol/fleet-verify-lower-deps-diagnostics@1`) with the shortest resolved failing chain, direct lower-bound changes since the latest proven release commit, and `legacy-debt`/`candidate-regression`/`inconclusive` classification.
-- The Uni Color family passes baseline, lower-deps, coverage, and Wasm lanes in the local closure. The `uni_color_model` web/Wasm decoupling is now published; use local overrides only for later unreleased cross-product changes.
-- `cross_file_manager` and `fresher` lower-deps debt is fixed and published by direct `platform: ^3.2.0` floors in `cross_file_manager` 1.1.2 and `fresher` 1.1.3; deep baseline/lower-deps pass.
-- GitHub presentation is synchronized for 30 policy-covered public repositories. `thematic_images` remains operator-excluded; `base_server` is nonpublic; `dart_tiledmap` is public now — the older invisibility note is obsolete.
+- The 2026-12-18 fleet investment round is complete locally and on GitHub: all five exploration directions were implemented, reviews `REVIEW-CODE-2026-12-18-01` and `REVIEW-CODE-2026-12-18-02` are approved, 14 product branches were exact-remote verified, and 23 proven annotated release tags peel to the ledger commits. Root `main` reached `a6247f9` before session-end artifacts.
+- `system/products-releases.generated.yaml` proves all 23 currently published controlled PubDev releases; refresh it after future publications with `node scripts/sync-products-releases.mjs` and use `--check` offline. Seven forward versions are GitHub-only until an explicit PubDev decision: `dart_tiledmap@1.2.0`, `domain_available@1.1.1`, `flutter_image_converter@1.1.0`, `id_gen@1.1.3`, `pure_dart_ui@1.1.0`, `thematic_images@1.2.0`, `uni_color_model@1.3.0`.
+- The controlled PubDev fleet was verified 23/23 at 160/160 after the release wave, with publisher `warpgogol.com`. PubDev state is volatile — re-query the API before relying on it.
+- `scripts/fleet-verify.mjs` is local-only: `static` offline invariants run in root tests; `presentation` is an explicit online public-GitHub audit; `deep` lanes run in disposable copies with temporary internal dependency overrides. Hermetic lanes exclude product-declared `network` tags; curated Wasm probes execute on the VM before compilation. Do not broaden coverage/Wasm policy or move lanes into GitHub Actions without operator direction.
+- F-0072 is addressed: failing `lower-deps` lanes emit schema-tagged diagnostics with the shortest failing chain, direct lower-bound changes since the latest proven release commit, and `legacy-debt`/`candidate-regression`/`inconclusive` classification.
+- `suites/` is a non-published pure-Dart executable composition harness; ADR-0011 accepts its initial non-exhaustive seams. `thematic_images` now has a deterministic procedural CC0 dataset contract, not pixel-stable compatibility with the old unprovenanced corpus.
 - Control-plane remote is `git@github.com:syrokomskyi/dart-flutter.git`; push explicit `HEAD:main` after authorization and verify exact hash equality with `git ls-remote`. Do not add a convenience remote.
 
 ## Decisions in flight
 
+- PubDev release-wave ordering and downstream patch policy for the seven forward versions.
 - Whether to mark `dart_company_lints` discontinued in the PubDev Admin UI; its README and pubspec already declare deprecation.
-- Long-term upstream contribution or transfer posture for `publish_tools`, `stacked_card_carousel`, and `tiled_dart`. ADR-0007 classifies them as upstream/fork experimental; it does not execute the contribution decision.
+- Upstream contribution, fork-renewal, or transfer posture for `publish_tools`, `stacked_card_carousel`, and `tiled_dart`; see `docs/portfolio/upstream-residuals.md`.
+- Whether a separate Flutter-bound composition harness is needed for Flutter-only products, or suites should remain pure-Dart initial seams until consumer demand appears.
 - Whether non-publishable/internal or upstream products without Fresher overlays should enter the documentation-standard scope.
 
 ## Environment notes
