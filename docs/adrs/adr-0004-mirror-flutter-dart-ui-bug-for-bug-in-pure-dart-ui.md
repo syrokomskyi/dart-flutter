@@ -5,12 +5,12 @@ title: "Mirror Flutter dart:ui bug-for-bug in pure_dart_ui"
 #   proposed → reviewing → accepted → implemented
 #   any → superseded (requires supersededBy)
 #   any → rejected
-status: accepted
+status: implemented
 scope: package
 decider: architecture
 createdAt: 2026-12-14
 updatedAt: 2026-12-18
-implementedAt:
+implementedAt: 2026-12-18
 closedAt:
 supersedes: []
 supersededBy:
