@@ -5,12 +5,12 @@ title: "Keep fleet suites as non-published executable composition evidence"
 #   proposed → reviewing → accepted → implemented
 #   any → superseded (requires supersededBy)
 #   any → rejected
-status: accepted
+status: implemented
 scope: workspace
 decider: architecture
 createdAt: 2026-12-18
 updatedAt: 2026-12-18
-implementedAt:
+implementedAt: 2026-12-18
 closedAt:
 supersedes: []
 supersededBy:
