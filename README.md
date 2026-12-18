@@ -132,6 +132,10 @@ dart pub get
 dart test
 ```
 
+## Portfolio boundaries
+
+ADR-0008 defines the boundary between controlled products, internal packages, demos/infrastructure, and upstream-controlled forks. The external actions intentionally left for explicit upstream/product decisions are registered in [`docs/portfolio/upstream-residuals.md`](docs/portfolio/upstream-residuals.md); the prepared narrow `publish_tools` extraction patch is kept beside that register in [`docs/portfolio/`](docs/portfolio/).
+
 ## Stack
 
 - Engine: @warpgogol/forge
