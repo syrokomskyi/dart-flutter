@@ -5,7 +5,7 @@ title: "Define fleet portfolio boundaries"
 #   proposed → reviewing → accepted → implemented
 #   any → superseded (requires supersededBy)
 #   any → rejected
-status: proposed
+status: accepted
 scope: workspace
 decider: architecture
 createdAt: 2026-12-18
@@ -20,7 +20,8 @@ related:
 # Set by the deciding human together with the status change.
 # Draft scaffolds must keep this empty; do not prefill a default identity.
 # Format: human:<handle>
-reviewers: []
+reviewers:
+  - human:syrokomskyi
 ---
 
 # ADR-0008: Define fleet portfolio boundaries
