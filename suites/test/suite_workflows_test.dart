@@ -49,8 +49,7 @@ void main() {
     expect(report['suite'], 'game-tooling');
     expect(report['mapSize'], '2x1');
     expect(report['firstTileRect'], '0.0,0.0 16.0x16.0');
-    expect(
-        report['spineFiles'], containsAll(<dynamic>['atlas', 'json', 'webp']));
+    expect(report['spineFiles'], <dynamic>['atlas', 'json', 'webp']);
   });
 
   test(
