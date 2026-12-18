@@ -122,6 +122,16 @@ node scripts/probe-lower-deps-diagnostics.mjs --product cross_file_manager --rem
 
 The probe copies the closure exactly as in `deep` mode, removes one direct dependency line from the disposable copy's `pubspec.yaml` only, and then runs the real lower-deps lane on the mutated copy. The mutation never touches the real product working tree or the release ledger, so the reproduction needs no patch/restore dance and leaves no repository trace.
 
+## Cross-product suites
+
+Executable fleet-composition examples live in [`suites/`](suites/README.md). They cover color/image, file/data, game-tooling, and naming/domain workflows through public product APIs. In a complete local fleet checkout with Dart on PATH, `pnpm test` includes their `dart test` harness; they can also be run directly:
+
+```sh
+cd suites
+dart pub get
+dart test
+```
+
 ## Stack
 
 - Engine: @warpgogol/forge

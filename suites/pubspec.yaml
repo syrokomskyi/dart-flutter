@@ -1,0 +1,52 @@
+name: dart_flutter_fleet_suites
+description: Executable cross-product workflow suites for the local Dart and Flutter fleet control plane.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  animation_tools:
+    path: ../products/animation_tools
+  dart_tiledmap:
+    path: ../products/dart_tiledmap
+  datapipe:
+    path: ../products/datapipe
+  domain_aim:
+    path: ../products/domain_aim
+  domain_available:
+    path: ../products/domain_available
+  domain_price:
+    path: ../products/domain_price
+  id_gen:
+    path: ../products/id_gen
+  image: ^4.13.1
+  pure_dart_ui:
+    path: ../products/pure_dart_ui
+  replace_palette:
+    path: ../products/replace_palette
+  thematic_names:
+    path: ../products/thematic_names
+  uni_color_model:
+    path: ../products/uni_color_model
+  uni_color_name:
+    path: ../products/uni_color_name
+  uni_color_palette:
+    path: ../products/uni_color_palette
+  wfile:
+    path: ../products/wfile
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.34.0
+
+dependency_overrides:
+  pure_dart_ui:
+    path: ../products/pure_dart_ui
+  uni_color_model:
+    path: ../products/uni_color_model
+  uni_color_name:
+    path: ../products/uni_color_name
+  uni_color_palette:
+    path: ../products/uni_color_palette
